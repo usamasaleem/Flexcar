@@ -1,0 +1,57 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Telemetry · Hi-fi UI exploration · Car Studio</title>
+<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Inter+Tight:wght@400;600&family=Martian+Mono:wdth,wght@75,400&family=Instrument+Serif:ital@1&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}html{background:#050506;color:#e6e7e9}
+body{max-width:1360px;margin:auto;padding:28px clamp(16px,4vw,64px) 56px;font:15px/1.55 'Inter Tight',system-ui}
+.mono,header,footer,th,.tag{font:400 11px/1.5 'Martian Mono',monospace;font-stretch:condensed;letter-spacing:.12em;text-transform:uppercase;color:#8b8f96}
+header,footer{display:flex;justify-content:space-between;border-top:1px dashed #54565b;padding-top:14px}
+h1,h2{font:700 clamp(56px,10vw,132px)/.92 'Barlow Condensed';letter-spacing:-.03em;text-transform:uppercase}
+h1{margin:30px 0 8px}h1 em{font:italic .3em 'Instrument Serif';text-transform:none;letter-spacing:0;margin-left:.3em}
+h2{font-size:clamp(44px,6vw,84px);margin:0 0 6px}
+.lede{max-width:70ch;color:#bec2ca;margin-bottom:40px}
+section{border-top:1px dashed #575b62;padding-top:22px;margin-top:64px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,28px);margin:22px 0}
+figure img{display:block;width:100%;outline:1px solid #2a2c30}figcaption{margin-top:8px}
+.score{font:italic 800 64px/1 'Barlow Condensed';float:right}.score small{font-size:.35em;color:#8b8f96}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;color:#bec2ca}.cols b{color:#e6e7e9;font-weight:600}
+table{width:100%;border-collapse:collapse;margin:20px 0}th,td{border-bottom:1px solid #2a2c30;padding:10px 0;text-align:right}
+th:first-child,td:first-child{text-align:left}td{font:italic 800 28px/1 'Barlow Condensed'}td:first-child{font:700 22px 'Barlow Condensed';text-transform:uppercase}
+tr:last-child td{border:0}.x{display:grid;grid-template-columns:120px repeat(3,1fr);gap:0}.x div{border-bottom:1px solid #2a2c30;padding:10px 12px 10px 0;color:#bec2ca}.x .tag{padding-top:13px}
+@media(max-width:760px){.row{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.x{grid-template-columns:1fr}}
+</style></head><body>
+<header><span>Car Studio · Telemetry v2</span><span>Hi-fi UI exploration · 2026-12-15 · not approved</span></header>
+<h1>Three instruments<em>one car, nine screens</em></h1>
+<p class=lede>Three interface compositions inside the approved Telemetry direction (D8), with the approved full-width Title block Apply (D10–D12). Same 390×844 frame, same imagery and same three screens: Studio, Editor, Scene library. Scores come from an independent critic after three refinement rounds (v1 → v2 → v3). No winner is selected.</p>
+
+<section><span class=score>82<small>/100</small></span><h2>01 Ledger</h2><p class=mono>Vertical · numbered log · ruled rows</p>
+<div class=row><figure><img src="ledger/home.png"><figcaption class=tag>Studio</figcaption></figure><figure><img src="ledger/editor.png"><figcaption class=tag>Editor</figcaption></figure><figure><img src="ledger/library.png"><figcaption class=tag>Scene library</figcaption></figure></div>
+<div class=cols><p><b>Rationale.</b> Every photo is a numbered entry; controls are ruled ledger rows with a large Barlow value. A data rail under every header (0042 · SC 5600K · SH 64 · LT 34° · RF 12) makes each setting a readout. <b>Interaction.</b> Accordion rows, one open; drag the open row to scrub, tap ghosts for ±1; bottom index 01 Studio / 02 Edit / 03 Scenes.</p>
+<p><b>Strengths.</b> Most complete and usable flow; the data rail ties the screens together. <b>Weaknesses.</b> Least original, close to a settings list; dense editor (~30% empty vs the 70% rule); bright Salt flat swatch and mixed thumbnail styles.</p></div></section>
+
+<section><span class=score>80<small>/100</small></span><h2>02 Protractor</h2><p class=mono>Radial · angles as data and control</p>
+<div class=row><figure><img src="protractor/home.png"><figcaption class=tag>Studio</figcaption></figure><figure><img src="protractor/editor.png"><figcaption class=tag>Editor</figcaption></figure><figure><img src="protractor/library.png"><figcaption class=tag>Scene library</figcaption></figure></div>
+<div class=cols><p><b>Rationale.</b> The 34° protractor becomes the control grammar: values and choices are angles, each drawn true. <b>Interaction.</b> Pick a parameter row, set it on a thumb-anchored arc dial (44 pt thumb, ±1 ghosts, tap numeral for entry); scenes on a rotary coded by sun elevation; left/right dial-hand setting.</p>
+<p><b>Strengths.</b> Most original; angles carry real data on every screen and match their numbers. <b>Weaknesses.</b> Weakest layout: empty bands, clipped stray scene plates; dial-hand toggle crowds the arc; studio-lit car on a dusk scene.</p></div></section>
+
+<section><span class=score>81<small>/100</small></span><h2>03 Contact Strip</h2><p class=mono>Horizontal · one tape ruler drives everything</p>
+<div class=row><figure><img src="strip/home.png"><figcaption class=tag>Studio</figcaption></figure><figure><img src="strip/editor.png"><figcaption class=tag>Editor</figcaption></figure><figure><img src="strip/library.png"><figcaption class=tag>Scene library</figcaption></figure></div>
+<div class=cols><p><b>Rationale.</b> A photographer's contact strip: frames in a row, one selected, judged and signed off. <b>Interaction.</b> A horizontal tape under a fixed index line scrubs projects, values and scenes; the tape also forms the editor's tab selector; only one thing swipes per screen.</p>
+<p><b>Strengths.</b> Most consistent control model; true readouts (index exactly on 64). <b>Weaknesses.</b> Uneven spacing and empty floor on home; small car; library preview still looks pasted on; scene values are placeholders.</p></div></section>
+
+<section><h2>Evaluation</h2><p class=mono>Independent critic · v3 final · target 90 · not reached</p>
+<table><tr><th></th><th>Telemetry /25</th><th>Type &amp; comp /20</th><th>Originality /20</th><th>Mobile /20</th><th>Craft /15</th><th>Total</th><th>v2</th><th>v1</th></tr>
+<tr><td>Ledger</td><td>22</td><td>17</td><td>14</td><td>17</td><td>12</td><td>82</td><td>78</td><td>75</td></tr>
+<tr><td>Protractor</td><td>22</td><td>15</td><td>17</td><td>15</td><td>11</td><td>80</td><td>77</td><td>71</td></tr>
+<tr><td>Strip</td><td>21</td><td>16</td><td>15</td><td>17</td><td>12</td><td>81</td><td>77</td><td>70</td></tr></table>
+<h2 style="margin-top:40px">Meaningful differences</h2>
+<div class=x><span class=tag></span><div class=tag>Ledger</div><div class=tag>Protractor</div><div class=tag>Strip</div>
+<span class=tag>Axis</span><div>Vertical, top to bottom</div><div>Radial, angular</div><div>Horizontal, scrub</div>
+<span class=tag>Set a value</span><div>Drag the open row</div><div>Arc dial, thumb corner</div><div>Tape under index line</div>
+<span class=tag>Pick a scene</span><div>Numbered specimen list</div><div>Rotary by sun angle</div><div>Expanding tape</div>
+<span class=tag>Navigation</span><div>Index strip 01/02/03</div><div>Rows + rotary</div><div>One tape per screen</div>
+<span class=tag>Best at</span><div>Clarity, completeness</div><div>Originality, DNA as data</div><div>Consistency of gesture</div>
+<span class=tag>Main risk</span><div>Reads as settings list</div><div>Layout and reach</div><div>Spacing, pasted preview</div></div>
+<p class=lede style="margin-top:24px">Shared gaps: scene thumbnails need real environment plates (source photos contain cars); shadows are 2–3 CSS layers, not the three-pass render; scene data values are placeholders; the concepts still share surface styling (Title block, headers, dark plates).</p></section>
+<footer><span>Sources: ui-hifi/{ledger,protractor,strip} · CRITIQUE.md · _v1/_v2 snapshots</span><span>Awaiting creative approval</span></footer>
+</body></html>

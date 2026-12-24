@@ -1,0 +1,85 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+.top{position:absolute;top:44px;left:16px;right:16px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.btn44{width:44px;height:44px;border:1px solid var(--graph);display:grid;place-items:center;font:600 18px 'Inter Tight'}
+.ctl{position:absolute;left:16px;top:356px;width:150px}
+.ctl a{display:flex;align-items:baseline;justify-content:space-between;height:64px;border-top:1px dashed var(--graph);padding-top:12px;color:var(--alloy);text-decoration:none}
+.ctl a .bc{font-size:24px}
+.ctl a.on{color:var(--bone)}
+.ctl .v{font:800 italic 24px "Barlow Condensed";color:inherit}
+.ctl a.on .bc::before{content:'';display:inline-block;width:7px;height:7px;background:var(--bone);margin-right:8px;vertical-align:4px}
+.apply{position:absolute;left:16px;right:16px;bottom:24px;height:56px;display:flex;border:1px solid var(--bone)}
+.apply .c1{flex:1;display:flex;align-items:center;gap:10px;padding-left:14px;font:400 12px 'Martian Mono';letter-spacing:.04em}
+.apply .c2{width:150px;background:var(--bone);color:#050506;display:flex;align-items:center;justify-content:center;font:700 22px 'Barlow Condensed';letter-spacing:.04em}
+</style></head><body>
+<div class="sb"><span>9:41</span><span class="mono" style="color:var(--bone)">100%</span></div>
+<div class="top"><div class="btn44">&larr;</div>
+<div style="text-align:center"><div class="bc" style="font-size:18px">Shadow</div><div class="mono">CS-0412 · FRONT 3/4</div></div>
+<div class="btn44" style="font-size:20px">&#8599;</div></div>
+
+<!-- stage -->
+<svg width="390" height="360" style="top:6px;left:0">
+ <defs><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><line x1="0" y1="0" x2="0" y2="6" stroke="#8B8F96" stroke-width="1"/></pattern></defs>
+ <filter id="b1"><feGaussianBlur stdDeviation="2"/></filter><filter id="b2"><feGaussianBlur stdDeviation="7"/></filter><filter id="b3"><feGaussianBlur stdDeviation="14"/></filter>
+ <rect x="16" y="270" width="358" height="22" fill="#2A2C30" opacity=".7"/><ellipse cx="185" cy="274" rx="160" ry="10" fill="#050506" opacity=".8" filter="url(#b3)"/>
+ <ellipse cx="170" cy="272" rx="130" ry="7" fill="#000" opacity=".9" filter="url(#b2)"/>
+ <ellipse cx="160" cy="268" rx="118" ry="4" fill="#000" filter="url(#b1)"/>
+ <!-- ground line -->
+ <line x1="16" y1="270" x2="374" y2="270" stroke="#E6E7E9" stroke-width="1" opacity=".6"/>
+ <g stroke="#8B8F96">
+  <line x1="16" y1="266" x2="16" y2="274"/><line x1="105" y1="267" x2="105" y2="273"/><line x1="195" y1="267" x2="195" y2="273"/><line x1="285" y1="267" x2="285" y2="273"/><line x1="374" y1="266" x2="374" y2="274"/>
+ </g>
+ <!-- shadow wedge 34° from contact point -->
+ <path d="M300 270 L300 270 A110 110 0 0 0 391 208 Z" fill="none"/>
+ <path d="M318 270 L374 270 A56 56 0 0 0 364.4 238.7 Z" fill="url(#h)" stroke="#8B8F96"/>
+ <line x1="318" y1="270" x2="384" y2="225.5" stroke="#E6E7E9" stroke-dasharray="3 3"/>
+ <text x="300" y="320" font-family="Martian Mono" font-size="9" fill="#8B8F96">LIGHT 34°</text>
+ <!-- shadow length measure -->
+ <line x1="25" y1="300" x2="345" y2="300" stroke="#8B8F96" stroke-dasharray="2 3"/>
+ <line x1="25" y1="295" x2="25" y2="305" stroke="#8B8F96"/><line x1="345" y1="295" x2="345" y2="305" stroke="#8B8F96"/>
+ <text x="25" y="320" font-family="Martian Mono" font-size="9" fill="#8B8F96">SHADOW SPREAD 2.31 M</text>
+</svg>
+
+<img src="../../img/cutout-front34.png" class="abs" style="left:16px;top:155px;width:290px;object-fit:contain">
+<div class="tick" style="left:16px;top:110px"></div><div class="tick" style="right:16px;top:110px"></div>
+<div class="mono abs" style="left:30px;top:109px">STAGE 01 · GROUND 0.00</div>
+
+<!-- control list -->
+<div class="ctl">
+ <a><span class="bc">Scene</span><span class="v">CYC</span></a>
+ <a class="on"><span class="bc">Shadow</span><span class="v">64</span></a>
+ <a><span class="bc">Light</span><span class="v">34°</span></a>
+ <a><span class="bc">Reflect</span><span class="v">20</span></a>
+</div>
+
+<div class="abs" style="left:16px;top:650px;width:120px">
+ <div class="mono" style="margin-bottom:6px">DIAL HAND</div>
+ <div style="display:flex;height:44px;border:1px solid var(--graph)">
+  <div style="flex:1;display:grid;place-items:center;font:700 16px 'Barlow Condensed';color:var(--alloy)">LEFT</div>
+  <div style="flex:1;display:grid;place-items:center;font:700 16px 'Barlow Condensed';background:var(--graph)">RIGHT</div></div>
+</div>
+<!-- arc dial lower right: center at (390,764) -->
+<svg width="390" height="844" style="top:0;left:0;pointer-events:none">
+ <g transform="translate(352,748)">
+  <path d="M-222 0 A222 222 0 0 1 0 -222" fill="none" stroke="#2A2C30"/><path d="M-178 0 A178 178 0 0 1 0 -178" fill="none" stroke="#2A2C30" stroke-dasharray="3 4"/>
+  <path d="M-200 0 A200 200 0 0 1 -91.4 -177.9" fill="none" stroke="#E6E7E9" stroke-width="3"/>
+  <path d="M-200 0 A200 200 0 0 1 0 -200" fill="none" stroke="#8B8F96" stroke-width="1" stroke-dasharray="1 9.47" transform="scale(1.11)"/>
+  <!-- labels 0 / 50 / 100 -->
+  <text x="-238" y="4" font-family="Martian Mono" font-size="9" fill="#8B8F96">0</text>
+  <text x="-168" y="-168" font-family="Martian Mono" font-size="9" fill="#8B8F96">50</text>
+  <text x="-10" y="-212" font-family="Martian Mono" font-size="9" fill="#8B8F96">100</text>
+  <!-- ghost -1/+1 ticks -->
+  <line x1="-81" y1="-160" x2="-100" y2="-197" stroke="#8B8F96" stroke-dasharray="2 2" transform="rotate(-1.8)"/>
+  <line x1="-81" y1="-160" x2="-100" y2="-197" stroke="#8B8F96" stroke-dasharray="2 2" transform="rotate(1.8)"/>
+  <!-- thumb -->
+  <rect x="-113" y="-200" width="44" height="44" fill="#050506" stroke="#E6E7E9" transform="rotate(-27.2 -91.4 -177.9) translate(0,0)"/>
+  <line x1="-91.4" y1="-177.9" x2="0" y2="0" stroke="#2A2C30" stroke-dasharray="3 4"/>
+ </g>
+</svg>
+<div class="abs" style="right:44px;top:640px;text-align:right">
+ <div class="mono">SOFTNESS</div>
+ <div class="num" style="font-size:72px;line-height:.9">64</div>
+ <div class="mono">63 · <span style="color:var(--bone)">64</span> · 65</div>
+</div>
+
+<div class="apply"><div class="c1"><span style="width:7px;height:7px;background:var(--datum);display:inline-block"></span>SOFTNESS 52 → 64</div><div class="c2">APPLY →</div></div>
+</body></html>

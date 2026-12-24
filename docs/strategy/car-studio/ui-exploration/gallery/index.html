@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang=en><head>
+<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Telemetry v2 — Shadow editor / Car Studio</title>
+<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Martian+Mono:wdth,wght@75,400&family=Instrument+Serif:ital@1&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}html{background:#050506;color:#e6e7e9;color-scheme:dark}
+body{max-width:1300px;margin:auto;padding:28px clamp(16px,4vw,64px) 48px;font:16px/1.55 system-ui}
+header,nav,footer,.label,aside,.foot,.viewer{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header,nav,footer,button,a,small,.label,th,aside,.foot,.viewer{font:400 11px/1.5 'Martian Mono',monospace;font-stretch:condensed;letter-spacing:.12em;text-transform:uppercase}
+header,footer{border-top:1px dashed #54565b;padding-top:14px;color:#c1c4c9}
+h1,h2,h3{font:700 clamp(65px,11vw,146px)/.95 'Barlow Condensed',sans-serif;letter-spacing:-.035em;text-transform:uppercase}
+h1{margin:32px 0 26px}em{font:italic .3em 'Instrument Serif',serif;text-transform:none;letter-spacing:0;white-space:nowrap;margin-left:.3em}
+nav{scroll-margin-top:0;margin-bottom:24px;border-block:1px solid #2a2c30;color:#acb1b8}
+button,a{background:none;border:0;padding:0;color:inherit;cursor:pointer;text-underline-offset:5px}
+button{min-height:46px}button:hover,a:hover{color:white;text-decoration:underline}
+button[aria-pressed=true]{color:#fff;box-shadow:inset 0 -2px #e6e7e9}
+nav div{display:flex;gap:24px}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
+.label{margin-bottom:12px;color:#b3b7be}
+.label{cursor:zoom-in}.label strong{font:700 26px/1 'Barlow Condensed';letter-spacing:0;color:#e6e7e9}
+.open{display:block;width:100%;overflow:hidden;outline:1px solid #2a2c30;cursor:zoom-in}
+.open:hover,.open:focus-visible{outline-color:#e6e7e9}img{display:block;width:100%}
+.detail .open{aspect-ratio:393/310}.detail img{transform:translateY(-44.25%)}
+.foot{margin:18px 0;color:#b3b7be}h3{font-size:clamp(30px,3.3vw,48px);margin:24px 0 12px}
+p{max-width:64ch;color:#bec2ca;font-size:15px}article p+p{margin-top:12px;color:#a5aab2}
+section{margin-top:68px;border-top:1px dashed #575b62;padding-top:22px}
+h2{font-size:clamp(48px,6vw,80px);margin-bottom:20px}
+table{width:100%;border-collapse:collapse;margin:24px 0}
+th,td{border-bottom:1px solid #2a2c30;text-align:right;padding:11px 0}
+th:first-child{text-align:left;color:#bfc3cc}td{font:italic 800 30px/1 'Barlow Condensed';width:17%}tr:last-child td{font-size:46px}
+footer{margin-top:64px;flex-wrap:wrap}
+dialog{max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;background:#0e0f11;border:none;padding:0;color:#e6e7e9}
+dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center}
+dialog img{height:calc(100dvh - 122px);object-fit:contain;width:auto;max-width:100%}
+.viewer,aside{width:min(100%,620px);padding:4px 16px}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:720px){main{grid-template-columns:1fr;gap:54px}h1{font-size:18vw}em{display:block;font-size:31px;margin:5px 0 0}nav span{display:none}nav div{width:100%;justify-content:space-between}nav{position:sticky;top:0;background:#050506;z-index:1}th,header,small,a,button{font-size:10px;letter-spacing:.06em}header span:last-child{text-align:right}article{max-width:440px;margin:auto;width:100%}.detail article{display:contents}.detail .copy{display:none}.detail{gap:10px}.detail .label{margin:12px 0 0}.detail .label{cursor:zoom-in}.label strong{font-size:21px}h3{font-size:38px}}
+</style></head>
+<body>
+<header><span>Car Studio / Telemetry v2</span><span>UI study &nbsp; 01</span></header>
+<h1>Shadow <em>Three ways to set softness.</em></h1>
+<nav><div><button aria-pressed=true id=full>Full screens</button><button aria-pressed=false id=trim>Controls only</button></div><span>Frame 07 · Sedan &nbsp; / &nbsp; 1179 × 2556 px</span><a href="#scores">Scores ↓</a></nav>
+<main></main>
+<section id=scores><h2>Visual review</h2>
+<p>Each study uses the same sedan, light, contact shadow and 64% setting. The independent review estimates usability from static screens. Gesture accuracy still needs testing on a phone.</p>
+<table><thead><tr><th>Criterion</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody>
+<tr><th>Telemetry / 25</th><td>24</td><td>23</td><td>24</td></tr>
+<tr><th>Type &amp; layout / 25</th><td>23</td><td>23</td><td>23</td></tr>
+<tr><th>Originality / 20</th><td>16</td><td>19</td><td>19</td></tr>
+<tr><th>Usability / 20</th><td>19</td><td>17</td><td>17</td></tr>
+<tr><th>Craft / 10</th><td>9</td><td>9</td><td>9</td></tr>
+<tr><th>Total / 100</th><td>91</td><td>91</td><td>92</td></tr>
+</tbody></table>
+<p>Roll comes closest to the original poster’s numeral hierarchy. Bench makes the gesture easiest to infer. Sector carries the machining and reflected light of the instrument studies into the editor.</p>
+</section>
+<footer><span>GPT Image Generation + typesetting</span><span>Concepts pending selection</span><a href="#">Back to top ↑</a></footer>
+<dialog aria-label="Screen comparison"><aside><span id=name></span><button id=closeView>Close ×</button></aside><img id=large alt=""><div class=viewer><button id=prev>← Prev</button><a id=download download>Save PNG</a><button id=next>Next →</button></div></dialog>
+<script>
+const entries=[
+['A','Bench','Slide the ruler','Tap the scale to jump, then drag left or right. The outlined neighbours show the next step on either side of 64.','The straight scale is easy to read but gives this option the most familiar silhouette.'],
+['B','Sector','Turn the dial','Trace the knurled edge from Hard to Soft. The orange square sits 25.2° clockwise from the top, exactly 64% of the sweep.','A thumb can cover the marker. The large central value stays visible during the turn.'],
+['C','Roll','Swipe the digits','Swipe up to advance to 65 or down to return to 63. Drag the lower scale for a larger change. Both gestures adjust the same value.','The rolling digits make single steps clear. The second gesture may take longer to discover.']]
+const q=s=>document.querySelector(s),main=q('main'),dialog=q('dialog')
+for(let [i,[id,title,verb,copy,risk]] of entries.entries()){
+let a=document.createElement('article')
+a.innerHTML='<div class=label><strong>'+id+' / '+title+'</strong><span>Enlarge ↗</span></div><button class=open aria-label="Enlarge '+title+'"><img width=1179 style="height:auto" src="'+id+'.png" alt="Shadow editor, graphite sedan, '+title+' control at 64%"></button><div class=copy><h3>'+verb+'</h3><p>'+copy+'</p><p>'+risk+'</p><div class=foot><a href="'+id+'.png" download>Save PNG ↓</a></div></div>'
+a.querySelector('.open').onclick=()=>show(i)
+a.querySelector('.label').onclick=()=>show(i)
+main.append(a)}
+for(let id of ['full','trim'])q('#'+id).onclick=()=>{main.classList.toggle('detail',id==='trim');for(let b of q('nav').querySelectorAll('button'))b.setAttribute('aria-pressed',b.id===id);if(window.scrollY>100)window.scrollTo(0,main.offsetTop-68)}
+let n=0
+function show(i){n=(i+3)%3;let [id,title]=entries[n];q('#name').textContent=id+' / '+title;q('#large').src=q('#download').href=id+'.png';q('#large').alt=title+' editor';if(!dialog.open)dialog.showModal()}
+q('#prev').onclick=()=>show(n-1);q('#next').onclick=()=>show(n+1);q('#closeView').onclick=()=>dialog.close()
+dialog.onkeydown=e=>{if(e.key==='ArrowRight')show(n+1);if(e.key==='ArrowLeft')show(n-1)}
+</script></body></html>

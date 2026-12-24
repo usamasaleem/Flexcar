@@ -1,0 +1,61 @@
+{
+  "round1": {
+    "A": 75,
+    "B": 80,
+    "C": 77
+  },
+  "table": [
+    [
+      "Before · O13 three-slide intro",
+      19,
+      8,
+      14,
+      9,
+      13,
+      63
+    ],
+    [
+      "A · The Unveiling",
+      18,
+      16,
+      15,
+      15,
+      11,
+      75
+    ],
+    [
+      "B · One take",
+      19,
+      17,
+      17,
+      16,
+      11,
+      80
+    ],
+    [
+      "C · Calibration",
+      18,
+      17,
+      14,
+      17,
+      11,
+      77
+    ],
+    [
+      "D · Final (merged)",
+      21,
+      17,
+      19,
+      17,
+      13,
+      87
+    ]
+  ],
+  "verdict": "Independent critic (Opus, did not design): 87 / 100, below the 95 target. 9 of 12 round-1 defects fixed, 2 partly. Ceiling on stills with stand-in imagery is about 90; reaching 95 needs the generated key-light exposures, the fixes below and a real motion prototype of 02 → 09.",
+  "remaining": [
+    "TEMP CSS lighting on 04–06. Generated exposures shift the car. A fixed camera and identical geometry are still needed.",
+    "The generated photo and cutout differ at the wheels and roof. Keep the original stand-ins until a pixel-matched pair is available.",
+    "AUTO stays until E-04 confirms whether a measured edge value exists.",
+    "Verify the lift, lighting and masthead movement in a timed motion prototype."
+  ]
+}

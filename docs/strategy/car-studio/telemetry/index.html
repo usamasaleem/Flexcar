@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Car Studio — Telemetry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,500;1,700;1,800&family=Martian+Mono:wdth,wght@75..112.5,300..600&family=Instrument+Serif:ital@1&display=block" rel="stylesheet">
+<style>
+:root{
+  --void:#050506; --carbon:#0E0F11; --graphite:#2A2C30; --alloy:#8B8F96; --bone:#E6E7E9; --signal:#FF4F12;
+  --line:rgba(230,231,233,.16); --line2:rgba(230,231,233,.32);
+  --disp:'Barlow Condensed',sans-serif; --mono:'Martian Mono',monospace; --note:'Instrument Serif',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--void);color:var(--bone)}
+body{width:1600px;font-family:var(--disp);-webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.035;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.mono{font-family:var(--mono);font-variation-settings:'wdth' 80;text-transform:uppercase;letter-spacing:.14em;font-size:10px;color:var(--alloy)}
+.note{font-family:var(--note);font-style:italic;color:var(--bone)}
+.abs{position:absolute}
+.dh{position:absolute;left:0;right:0;height:0;border-top:1px dashed var(--line)}
+.dv{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed var(--line)}
+.tick{position:absolute;width:7px;height:7px;background:var(--bone);transform:translate(-50%,-50%)}
+.tick.o{background:transparent;border:1px solid var(--bone)}
+.sig{color:var(--signal)}
+.sq{display:inline-block;width:6px;height:6px;background:var(--signal);vertical-align:middle;margin-right:8px}
+
+/* section frame */
+section{position:relative;width:1600px;overflow:hidden}
+.shead{position:absolute;left:80px;top:64px;right:80px;display:flex;align-items:baseline;gap:24px}
+.shead .no{font-family:var(--mono);font-variation-settings:'wdth' 80;font-size:11px;letter-spacing:.2em;color:var(--alloy)}
+.shead h2{font-family:var(--disp);font-weight:700;font-size:44px;letter-spacing:.01em;text-transform:uppercase;line-height:1}
+.shead h2 .note{font-weight:400;text-transform:none;font-size:34px;margin-left:10px;color:var(--alloy)}
+.shead .rule{flex:1;border-top:1px dashed var(--line2);transform:translateY(-8px)}
+.shead .ref{font-family:var(--mono);font-variation-settings:'wdth' 80;font-size:10px;letter-spacing:.16em;color:var(--alloy)}
+
+/* ========= COVER ========= */
+#cover{height:1060px}
+#cover .bgcar{position:absolute;left:-120px;top:120px;width:1840px;height:900px;background:url(../img/shadowed-performance-car.png) center 40%/cover;filter:grayscale(1) brightness(.32) contrast(1.25);opacity:.55;
+  -webkit-mask:radial-gradient(ellipse 60% 55% at 50% 50%,#000 30%,transparent 75%)}
+#cover .brand{position:absolute;top:58px;left:0;right:0;text-align:center}
+#cover .brand b{display:block;font-weight:700;font-size:30px;letter-spacing:.32em;text-transform:uppercase;padding-left:.32em}
+#cover .brand .note{font-size:24px;color:var(--alloy);margin-top:2px;display:block}
+#cover .phone{left:620px;top:210px}
+.giant{font-family:var(--disp);font-style:italic;font-weight:800;line-height:.8;letter-spacing:-.02em}
+.ghost{font-family:var(--disp);font-style:italic;font-weight:300;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(230,231,233,.7)}
+.phone .mono,.phone .cap{font-size:10px !important}
+
+/* ========= PHONE ========= */
+.phone{position:absolute;width:390px;height:844px;border-radius:56px;background:#000;box-shadow:0 0 0 1px #2A2C30,0 0 0 9px #0b0c0d,0 0 0 10px #34363b,0 60px 120px rgba(0,0,0,.8);overflow:hidden;font-family:var(--disp)}
+.phone.s{transform:scale(.9);transform-origin:top left}
+.sbar{position:absolute;top:0;left:0;right:0;height:54px;display:flex;justify-content:space-between;align-items:center;padding:12px 34px 0 40px;font-weight:600;font-size:17px;z-index:5}
+.sbar i{display:inline-block;width:24px;height:11px;border:1px solid var(--bone);border-radius:3px;position:relative;margin-left:6px}
+.sbar i:after{content:'';position:absolute;inset:1.5px 5px 1.5px 1.5px;background:var(--bone);border-radius:1px}
+.island{position:absolute;top:11px;left:50%;width:120px;height:34px;margin-left:-60px;background:#000;border-radius:20px;z-index:6}
+.homeind{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--bone);opacity:.85}
+.tbar{position:absolute;top:58px;left:0;right:0;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.tbar .mono{font-size:9px}
+.ruler{position:absolute;height:34px;background:repeating-linear-gradient(90deg,rgba(230,231,233,.45) 0 1px,transparent 1px 6px);-webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.ruler:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(230,231,233,.9) 0 1px,transparent 1px 30px);clip-path:inset(0 0 40% 0)}
+.ruler{clip-path:inset(30% 0 0 0)}
+
+/* stage (studio) */
+.stage{position:absolute;overflow:hidden;background:
+   radial-gradient(ellipse 70% 55% at 62% 30%,#3a3c41 0%,#18191c 55%,#0b0b0c 100%)}
+.stage .floor{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#141517,#060607)}
+.cshadow{position:absolute;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.95) 0%,rgba(0,0,0,.6) 40%,transparent 72%);filter:blur(6px)}
+
+/* ========= GENERIC ========= */
+.cap{font-family:var(--mono);font-variation-settings:'wdth' 80;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--alloy);line-height:1.6}
+.cap b{color:var(--bone);font-weight:500}
+.crop{position:absolute;width:14px;height:14px;border-color:var(--bone);border-style:solid;border-width:0}
+.crop.tl{border-top-width:1px;border-left-width:1px}.crop.tr{border-top-width:1px;border-right-width:1px}
+.crop.bl{border-bottom-width:1px;border-left-width:1px}.crop.br{border-bottom-width:1px;border-right-width:1px}
+.odo{-webkit-mask:linear-gradient(transparent 0,#000 22%,#000 80%,transparent 100%)}
+.img{position:absolute;background-size:cover;background-position:center}
+.mg{filter:grayscale(1) contrast(1.18) brightness(.92)}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- ======================= COVER ======================= -->
+<section id="cover">
+  <div class="bgcar"></div>
+  <div class="dv" style="left:400px"></div><div class="dv" style="left:1200px"></div>
+  <div class="dh" style="top:300px"></div><div class="dh" style="top:930px"></div>
+  <svg class="abs" style="left:0;top:0" width="1600" height="1060">
+    <line x1="400" y1="300" x2="0" y2="760" stroke="rgba(230,231,233,.16)" stroke-dasharray="4 6"/>
+    <line x1="1200" y1="930" x2="1600" y2="470" stroke="rgba(230,231,233,.16)" stroke-dasharray="4 6"/>
+    <!-- protractor right -->
+    <g transform="translate(1200 560)">
+      <path d="M0 0 L120 0 A120 120 0 0 0 99.5 -67.1 Z" fill="url(#hatch)"/>
+      <path d="M120 0 A120 120 0 0 0 99.5 -67.1" fill="none" stroke="#E6E7E9" stroke-width="1"/>
+      <line x1="0" y1="0" x2="160" y2="-108" stroke="#E6E7E9" stroke-width="1"/>
+    </g>
+    <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="rgba(230,231,233,.55)" stroke-width="1"/></pattern></defs>
+  </svg>
+  <div class="tick" style="left:400px;top:300px"></div><div class="tick" style="left:1200px;top:300px"></div>
+  <div class="tick" style="left:400px;top:930px"></div><div class="tick" style="left:1200px;top:930px"></div>
+  <div class="tick o" style="left:560px;top:930px"></div><div class="tick o" style="left:1040px;top:930px"></div>
+  <div class="abs mono" style="left:1330px;top:500px;color:var(--bone);font-size:11px">34°</div>
+  <div class="abs cap" style="left:1240px;top:580px">KEY LIGHT<br>AZIMUTH 34.0°<br>ELEV. 18.5°</div>
+
+  <div class="brand"><b>Car Studio</b><span class="note">telemetry, for the photographed car</span></div>
+
+  <!-- giant readout left -->
+  <div class="abs odo" style="left:96px;top:350px;width:420px;height:470px;overflow:hidden">
+    <div class="ghost" style="font-size:240px;position:absolute;left:30px;top:-90px">63</div>
+    <div class="giant" style="font-size:300px;position:absolute;left:0;top:130px">64<span style="font-size:60px;font-style:normal;font-weight:500;vertical-align:top;margin-left:8px;position:relative;top:22px">%</span></div>
+    <div class="ghost" style="font-size:240px;position:absolute;left:30px;top:388px">65</div>
+  </div>
+  <div class="abs" style="left:100px;top:330px"><span class="sq"></span><span class="mono" style="color:var(--bone)">SHADOW · SOFTNESS</span></div>
+  <div class="abs cap" style="left:100px;top:842px">CONTACT PASS 02 / 03<br>FALL-OFF 1.8 M · OPACITY 0.71</div>
+
+  <!-- cover phone -->
+  <div class="phone" style="left:605px;top:196px;height:720px;width:390px">
+    <div class="island"></div>
+    <div class="sbar"><span>9:41</span><span style="font-size:12px;letter-spacing:.1em">5G <i></i></span></div>
+    <div class="tbar"><span class="mono">‹ Roll</span><span class="mono" style="color:var(--bone)">CS-0417 · 911 overhead</span><span class="mono">Menu</span></div>
+    <div class="img" style="left:0;top:100px;width:390px;height:620px;background-image:url(../img/rain-overhead.png);background-position:center 52%;background-size:520px auto;filter:grayscale(1) contrast(1.25) brightness(.95)"></div>
+    <svg class="abs" style="left:0;top:100px" width="390" height="660">
+      <line x1="195" y1="0" x2="195" y2="660" stroke="rgba(230,231,233,.35)" stroke-dasharray="3 5"/>
+      <line x1="0" y1="250" x2="390" y2="250" stroke="rgba(230,231,233,.35)" stroke-dasharray="3 5"/>
+      <!-- wheelbase dimension -->
+      <line x1="318" y1="210" x2="318" y2="470" stroke="#E6E7E9"/>
+      <line x1="311" y1="210" x2="325" y2="210" stroke="#E6E7E9"/><line x1="311" y1="470" x2="325" y2="470" stroke="#E6E7E9"/>
+      <!-- track width -->
+      <line x1="120" y1="560" x2="270" y2="560" stroke="#E6E7E9"/>
+      <line x1="120" y1="553" x2="120" y2="567" stroke="#E6E7E9"/><line x1="270" y1="553" x2="270" y2="567" stroke="#E6E7E9"/>
+      <circle cx="195" cy="250" r="5" fill="none" stroke="#FF4F12"/><circle cx="195" cy="250" r="1.5" fill="#FF4F12"/>
+    </svg>
+    <div class="abs mono" style="left:330px;top:430px;font-size:8.5px;color:var(--bone);writing-mode:vertical-rl">WB 2 450</div>
+    <div class="abs mono" style="left:160px;top:670px;font-size:8.5px;color:var(--bone)">TRACK 1 486</div>
+    <div class="abs mono" style="left:22px;top:118px;font-size:8.5px">X 0412<br>Y 0880</div>
+    <div class="crop tl" style="left:16px;top:112px"></div><div class="crop tr" style="right:16px;top:112px"></div>
+    <div class="homeind"></div>
+  </div>
+
+  <!-- title block -->
+  <div class="abs" style="left:1012px;top:806px;width:260px;border:1px solid var(--bone);background:#050506;display:grid;grid-template-columns:1fr 1fr;font-family:var(--mono);font-variation-settings:'wdth' 78;font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--alloy)">
+    <div style="grid-column:1/3;background:var(--bone);color:#050506;padding:10px 12px 8px;display:flex;justify-content:space-between;align-items:flex-end">
+      <span style="font-family:var(--disp);font-weight:800;font-style:italic;font-size:34px;line-height:.82;letter-spacing:-.01em">CALIBRATED</span><span style="font-size:7px">REV. C</span></div>
+    <div style="padding:7px 12px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2)">DWG<br><b style="color:var(--bone);font-weight:500">CS-TLM-01</b></div>
+    <div style="padding:7px 12px;border-bottom:1px solid var(--line2)">SCALE<br><b style="color:var(--bone);font-weight:500">1 : 18</b></div>
+    <div style="padding:7px 12px;border-right:1px solid var(--line2)">UNIT<br><b style="color:var(--bone);font-weight:500">MM · DEG · K</b></div>
+    <div style="padding:4px 12px;position:relative">CHECKED<br><span class="note" style="font-size:17px;text-transform:none;letter-spacing:0;color:var(--bone)">approved</span></div>
+  </div>
+
+  <div class="abs mono" style="left:80px;top:962px">DWG. CS-TLM-01</div>
+  <div class="abs mono" style="left:0;right:0;top:962px;text-align:center;color:var(--bone);font-size:11px">2026©</div>
+  <div class="abs mono" style="right:80px;top:962px">DIRECTION A / TELEMETRY</div>
+</section>
+
+<!-- ======================= 01 CONCEPT ======================= -->
+<section id="concept" style="height:530px;border-top:1px dashed var(--line)">
+  <div class="shead"><span class="no">01</span><h2>Concept<span class="note">the drawing board</span></h2><span class="rule"></span><span class="ref">SHEET 1 / 8</span></div>
+  <div class="abs" style="left:80px;top:150px;width:820px">
+    <div style="font-weight:700;font-size:96px;line-height:.86;text-transform:uppercase;letter-spacing:-.01em">Editing is<br><span style="color:var(--alloy);font-weight:300;font-style:italic">calibration</span><span class="sig">.</span></div>
+  </div>
+  <div class="abs" style="left:80px;top:370px;width:700px;font-size:22px;line-height:1.32;font-weight:400;color:#c9cacd">
+    A car photo is a specimen on a homologation sheet. Telemetry treats every edit as a measurement: light has an azimuth, a shadow has a fall-off, a background has a colour temperature. Nothing is a filter. Every control reads out a number you could hand to a photographer.
+  </div>
+  <div class="abs" style="left:980px;top:150px;width:540px">
+    <div class="cap" style="margin-bottom:18px">PRINCIPLES</div>
+    <div style="display:grid;grid-template-columns:60px 1fr;row-gap:22px;font-size:22px;line-height:1.15">
+      <span class="mono" style="color:var(--bone)">P.01</span><span><b style="font-weight:600">Measure, don't decorate.</b><br><span style="color:var(--alloy);font-size:18px">Lines exist only where they carry a value.</span></span>
+      <span class="mono" style="color:var(--bone)">P.02</span><span><b style="font-weight:600">The car is the only object.</b><br><span style="color:var(--alloy);font-size:18px">UI is construction around it, never on top of it.</span></span>
+      <span class="mono" style="color:var(--bone)">P.03</span><span><b style="font-weight:600">One signal.</b><br><span style="color:var(--alloy);font-size:18px">Orange marks the datum you are adjusting. Nothing else.</span></span>
+      <span class="mono" style="color:var(--bone)">P.04</span><span><b style="font-weight:600">Numbers are the hero.</b><br><span style="color:var(--alloy);font-size:18px">Values are set huge; labels whisper.</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 02 MOODBOARD ======================= -->
+<section id="mood" style="height:900px;border-top:1px dashed var(--line)">
+  <div class="shead"><span class="no">02</span><h2>Moodboard<span class="note">wind tunnel, night shift</span></h2><span class="rule"></span><span class="ref">SHEET 2 / 8</span></div>
+  <!-- col A tall -->
+  <div class="img mg" style="left:80px;top:150px;width:330px;height:490px;background-image:url(../img/rain-overhead.png);background-position:center 45%"></div>
+  <div class="abs cap" style="left:80px;top:650px"><b>A · Overhead</b> — plan view</div>
+  <!-- B -->
+  <div class="img mg" style="left:430px;top:150px;width:420px;height:300px;background-image:url(../img/shadowed-performance-car.png);background-position:center 52%;background-size:110%"></div>
+  <div class="abs cap" style="left:430px;top:460px"><b>B · Raking key</b> — one source, 34°</div>
+  <!-- C taillight crop -->
+  <div class="img" style="left:870px;top:150px;width:200px;height:300px;background-image:url(../img/taillight-in-mist.png);background-position:center 30%;background-size:260%;filter:grayscale(1) contrast(1.3) brightness(1.05)"></div>
+  <div class="abs cap" style="left:870px;top:460px"><b>C · Line</b> — ruled light</div>
+  <!-- D orange motion (only colour) -->
+  <div class="img" style="left:1090px;top:150px;width:430px;height:300px;background-image:url(../img/orange-motion.png);background-position:center 55%;background-size:120%;filter:saturate(.9) contrast(1.15) brightness(.8)"></div>
+  <div class="abs cap" style="left:1090px;top:460px"><b>D · Signal</b> — the only warm hue in the system</div>
+  <!-- type crop -->
+  <div class="abs" style="left:430px;top:500px;width:420px;height:300px;background:var(--carbon);overflow:hidden">
+    <div class="giant" style="position:absolute;left:-14px;top:30px;font-size:330px;color:var(--bone)">34°</div>
+    <div class="abs mono" style="left:14px;top:14px;color:var(--bone)">TYPE CROP · BARLOW COND. 800 ITALIC</div>
+  </div>
+  <!-- future tourer with dimension overlay -->
+  <div class="abs" style="left:870px;top:500px;width:650px;height:300px;overflow:hidden;background:#000">
+    <div class="img" style="inset:0;background-image:url(../img/future-tourer.png);background-position:center 55%;filter:grayscale(1) contrast(1.35) brightness(.62) invert(1) hue-rotate(180deg);mix-blend-mode:normal;opacity:.0"></div>
+    <div class="img" style="inset:0;background-image:url(../img/future-tourer.png);background-position:center 55%;filter:grayscale(1) contrast(1.4) brightness(.55)"></div>
+    <svg class="abs" style="left:0;top:0" width="650" height="300">
+      <line x1="0" y1="232" x2="650" y2="232" stroke="rgba(230,231,233,.4)" stroke-dasharray="3 5"/>
+      <line x1="102" y1="60" x2="102" y2="300" stroke="rgba(230,231,233,.4)" stroke-dasharray="3 5"/>
+      <line x1="372" y1="60" x2="372" y2="300" stroke="rgba(230,231,233,.4)" stroke-dasharray="3 5"/>
+      <line x1="102" y1="270" x2="372" y2="270" stroke="#E6E7E9"/>
+      <path d="M102 270 l8 -4 v8z M372 270 l-8 -4 v8z" fill="#E6E7E9"/>
+    </svg>
+    <div class="abs mono" style="left:420px;top:263px;color:var(--bone);font-size:9px">WHEELBASE 3 040</div>
+    <div class="abs mono" style="left:14px;top:14px;color:var(--bone)">E · ELEVATION, DIMENSIONED</div>
+  </div>
+  <!-- textures -->
+  <div class="abs" style="left:80px;top:700px;width:330px;height:100px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+    <div style="background:repeating-linear-gradient(45deg,rgba(230,231,233,.5) 0 1px,transparent 1px 6px),#0E0F11"></div>
+    <div style="background-image:linear-gradient(rgba(230,231,233,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(230,231,233,.22) 1px,transparent 1px);background-size:12px 12px;background-color:#0E0F11"></div>
+    <div style="background:repeating-linear-gradient(90deg,#3a3c41 0 1px,#1a1b1e 1px 3px),#1a1b1e;box-shadow:inset 0 10px 20px rgba(0,0,0,.6)"></div>
+  </div>
+  <div class="abs cap" style="left:80px;top:810px;width:330px;display:flex;justify-content:space-between"><span>Hatch 45°</span><span>Datum grid 12</span><span>Knurl / dial</span></div>
+  <div class="abs cap" style="left:430px;top:810px"><b>F · Numerals as image</b></div>
+  <div class="abs cap" style="left:870px;top:810px"><b>Treatment</b> — grayscale · contrast +18 · crushed blacks · overlays at 35% bone</div>
+</section>
+
+<!-- ======================= 03 TYPOGRAPHY ======================= -->
+<section id="type" style="height:790px;border-top:1px dashed var(--line)">
+  <div class="shead"><span class="no">03</span><h2>Typography<span class="note">readouts over prose</span></h2><span class="rule"></span><span class="ref">SHEET 3 / 8</span></div>
+  <!-- left: specimens -->
+  <div class="abs" style="left:80px;top:150px;width:860px">
+    <div class="cap">DISPLAY / NUMERALS — BARLOW CONDENSED · 300 / 700 / 800 ITALIC</div>
+    <div style="display:flex;align-items:flex-end;gap:28px;margin-top:6px">
+      <div class="giant" style="font-size:250px">1:18</div>
+      <div style="padding-bottom:26px">
+        <div style="font-weight:700;font-size:64px;line-height:.9;text-transform:uppercase">Light<br>angle</div>
+        <div class="note" style="font-size:30px;color:var(--alloy);margin-top:6px">as drawn, not guessed</div>
+      </div>
+    </div>
+    <div style="font-weight:300;font-size:30px;letter-spacing:.02em;color:#c9cacd;margin-top:22px">ABCDEFGHIJKLMNOPQRSTUVWXYZ &nbsp;0123456789 ° % K EV ±</div>
+    <div style="border-top:1px dashed var(--line2);margin:30px 0 22px"></div>
+    <div class="cap">LABELS / DATA — MARTIAN MONO · WIDTH 75–80 · 400 · TRACK +14%</div>
+    <div style="font-family:var(--mono);font-variation-settings:'wdth' 78;font-size:15px;letter-spacing:.14em;margin-top:12px;line-height:1.9">
+      HIDE &nbsp;·&nbsp; MASK &nbsp;·&nbsp; KEY 5600K &nbsp;·&nbsp; FALL-OFF 1.8 M<br><span style="color:var(--alloy)">X 0412 &nbsp;Y 0880 &nbsp;Δ +0.40 EV &nbsp;PASS 02/03</span>
+    </div>
+    <div style="border-top:1px dashed var(--line2);margin:24px 0 18px"></div>
+    <div class="cap">ANNOTATION — INSTRUMENT SERIF ITALIC · THE ENGINEER'S HAND · MAX ONE PER VIEW</div>
+    <div class="note" style="font-size:44px;margin-top:6px">checked, initialled, ready to publish</div>
+  </div>
+  <!-- right: scale -->
+  <div class="abs" style="left:1010px;top:150px;width:510px">
+    <div class="cap" style="margin-bottom:14px">SCALE · 1.333 · BASE 13 PX MOBILE</div>
+    <div style="display:grid;grid-template-columns:110px 1fr;align-items:baseline;row-gap:16px;border-left:1px dashed var(--line2);padding-left:18px">
+      <span class="mono">R-1 · 120</span><span class="giant" style="font-size:96px;line-height:.85">64</span>
+      <span class="mono">D-1 · 40</span><span style="font-weight:700;font-size:40px;text-transform:uppercase;line-height:1">Shadow</span>
+      <span class="mono">D-2 · 24</span><span style="font-weight:600;font-size:24px;text-transform:uppercase">Wet asphalt, night</span>
+      <span class="mono">B-1 · 17</span><span style="font-size:17px;color:#c9cacd">Soft contact shadow, three passes</span>
+      <span class="mono">L-1 · 9</span><span class="mono" style="color:var(--bone);font-size:9px">PASS 02 / 03 · OPACITY 0.71</span>
+      <span class="mono">N-1 · 22</span><span class="note" style="font-size:22px">approved</span>
+    </div>
+    <div class="cap" style="margin-top:34px;line-height:1.9">
+      <b>Rules</b><br>
+      — Values in italic 800; words upright 700.<br>
+      — Labels never above 11 px, always uppercase mono.<br>
+      — Ghost numerals ±1 in outline 300 = rolling dial.<br>
+      — Serif italic only for a human sign-off.
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 04 PALETTE ======================= -->
+<section id="palette" style="height:460px;border-top:1px dashed var(--line)">
+  <div class="shead"><span class="no">04</span><h2>Colour<span class="note">one signal, the rest is metal</span></h2><span class="rule"></span><span class="ref">SHEET 4 / 8</span></div>
+  <!-- ratio bar -->
+  <div class="abs" style="left:80px;top:150px;width:1440px;height:22px;display:flex">
+    <div style="width:62%;background:#050506;outline:1px solid var(--line2);outline-offset:-1px"></div>
+    <div style="width:18%;background:#0E0F11"></div><div style="width:9%;background:#2A2C30"></div>
+    <div style="width:6%;background:#8B8F96"></div><div style="width:4.5%;background:#E6E7E9"></div><div style="width:.5%;background:#FF4F12"></div>
+  </div>
+  <div class="abs cap" style="left:80px;top:180px">USAGE RATIO BY SURFACE AREA</div>
+  <div class="abs" style="left:80px;top:230px;width:1440px;display:grid;grid-template-columns:repeat(6,1fr);gap:16px">
+    <div><div style="height:130px;background:#050506;border:1px solid var(--line2)"></div><div style="font-weight:700;font-size:26px;text-transform:uppercase;margin-top:12px">Void</div><div class="cap">#050506 · 62%<br>canvas, phone chrome</div></div>
+    <div><div style="height:130px;background:#0E0F11"></div><div style="font-weight:700;font-size:26px;text-transform:uppercase;margin-top:12px">Carbon</div><div class="cap">#0E0F11 · 18%<br>panels, sheets</div></div>
+    <div><div style="height:130px;background:#2A2C30"></div><div style="font-weight:700;font-size:26px;text-transform:uppercase;margin-top:12px">Graphite</div><div class="cap">#2A2C30 · 9%<br>hairlines, studio cyc</div></div>
+    <div><div style="height:130px;background:#8B8F96"></div><div style="font-weight:700;font-size:26px;text-transform:uppercase;margin-top:12px">Alloy</div><div class="cap">#8B8F96 · 6%<br>labels, ghost values</div></div>
+    <div><div style="height:130px;background:#E6E7E9"></div><div style="font-weight:700;font-size:26px;text-transform:uppercase;margin-top:12px">Bone</div><div class="cap">#E6E7E9 · 4.5%<br>values, primary action</div></div>
+    <div style="position:relative"><div style="height:130px;background:#050506;border:1px solid var(--line2);position:relative"><div style="position:absolute;left:18px;top:18px;width:10px;height:10px;background:#FF4F12"></div><div class="giant" style="position:absolute;right:14px;bottom:10px;font-size:60px">0.5<span class="sig">%</span></div></div><div style="font-weight:700;font-size:26px;text-transform:uppercase;margin-top:12px" class="sig">Datum</div><div class="cap">#FF4F12 · 0.5%<br>active value marker only</div></div>
+  </div>
+</section>
+
+<!-- ======================= 05 IMAGERY ======================= -->
+<section id="imagery" style="height:810px;border-top:1px dashed var(--line)">
+  <div class="shead"><span class="no">05</span><h2>Imagery &amp; light<span class="note">from snapshot to studio plate</span></h2><span class="rule"></span><span class="ref">SHEET 5 / 8</span></div>
+  <!-- before -->
+  <div class="abs" style="left:80px;top:150px;width:520px;height:520px;overflow:hidden">
+    <div class="img" style="inset:0;background-image:url(../img/hero-front34.png);filter:grayscale(1) contrast(1.05)"></div>
+    <div class="crop tl" style="left:12px;top:12px"></div><div class="crop br" style="right:12px;bottom:12px"></div>
+  </div>
+  <div class="abs" style="left:80px;top:690px"><div class="mono" style="color:var(--bone)">A · SOURCE</div><div class="cap" style="margin-top:6px">Phone capture, forecourt, 13:10<br>Noon sun, flat top light, wall clutter · proof mode</div></div>
+  <!-- arrow -->
+  <svg class="abs" style="left:610px;top:395px" width="60" height="30"><line x1="4" y1="15" x2="52" y2="15" stroke="#E6E7E9" stroke-dasharray="3 4"/><path d="M52 9 L60 15 L52 21z" fill="#FF4F12"/></svg>
+  <!-- after -->
+  <div class="abs stage" style="left:680px;top:150px;width:840px;height:520px">
+    <div class="floor" style="top:360px"></div>
+    <div class="dh" style="top:360px;border-color:rgba(230,231,233,.25)"></div>
+    <div class="cshadow" style="left:180px;top:388px;width:520px;height:48px"></div>
+    <div class="cshadow" style="left:330px;top:370px;width:320px;height:34px;filter:blur(2px)"></div>
+    <img src="../img/cutout-front34.png" class="abs" style="left:150px;top:118px;width:600px;filter:grayscale(1) contrast(1.32) brightness(.98)">
+    <img src="../img/cutout-front34.png" class="abs" style="left:150px;top:520px;width:600px;transform:scaleY(-1);transform-origin:top;opacity:.12;filter:grayscale(1) blur(1px);-webkit-mask:linear-gradient(to top,#000,transparent 40%)">
+    <svg class="abs" style="left:0;top:0" width="840" height="520">
+      <g transform="translate(700 70)">
+        <circle r="9" fill="none" stroke="#E6E7E9"/><line x1="-14" x2="14" stroke="#E6E7E9"/><line y1="-14" y2="14" stroke="#E6E7E9"/>
+        <line x1="0" y1="0" x2="-300" y2="200" stroke="rgba(230,231,233,.5)" stroke-dasharray="3 5"/>
+        <path d="M-90 0 A90 90 0 0 0 -74.6 50.3" fill="none" stroke="#E6E7E9"/>
+        <line x1="0" y1="0" x2="-110" y2="0" stroke="rgba(230,231,233,.5)"/>
+      </g>
+    </svg>
+    <div class="abs mono" style="left:550px;top:96px;color:var(--bone)">34°</div>
+    <div class="abs mono" style="left:724px;top:62px;color:var(--bone);font-size:9px">KEY<br>5600K</div>
+    <div class="abs cap" style="left:20px;top:18px"><b>B · Calibrated</b> · Studio 04 graphite cyc</div>
+    <div class="abs cap" style="left:20px;top:470px">L01 CUTOUT &nbsp; L02 CONTACT SHADOW ×3 &nbsp; L03 FLOOR REFLECT. 12% &nbsp; L04 KEY 34°</div>
+    <div class="crop tl" style="left:12px;top:12px"></div><div class="crop br" style="right:12px;bottom:12px"></div>
+  </div>
+  <!-- notes -->
+  <div class="abs" style="left:680px;top:690px;width:840px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+    <div><div class="mono" style="color:var(--bone)">01 · Mask</div><div class="cap" style="margin-top:6px;text-transform:none;letter-spacing:.04em">Edge-aware cutout keeps antennae, mirrors and tyre sidewall texture.</div></div>
+    <div><div class="mono" style="color:var(--bone)">02 · Key</div><div class="cap" style="margin-top:6px;text-transform:none;letter-spacing:.04em">One raking source, 34° azimuth. Highlights follow the shoulder line.</div></div>
+    <div><div class="mono" style="color:var(--bone)">03 · Ground</div><div class="cap" style="margin-top:6px;text-transform:none;letter-spacing:.04em">Contact shadow in three passes: occlusion, core, soft fall-off.</div></div>
+    <div><div class="mono" style="color:var(--bone)">04 · Proof</div><div class="cap" style="margin-top:6px;text-transform:none;letter-spacing:.04em">Boards render in graphite proof; the app keeps true paint colour.</div></div>
+  </div>
+</section>
+
+<!-- ======================= 06 COMPOSITION ======================= -->
+<section id="comp" style="height:610px;border-top:1px dashed var(--line)">
+  <div class="shead"><span class="no">06</span><h2>Composition<span class="note">every line carries a value</span></h2><span class="rule"></span><span class="ref">SHEET 6 / 8</span></div>
+  <svg class="abs" style="left:80px;top:150px" width="1440" height="380" font-family="Martian Mono" font-size="9" letter-spacing="1.4">
+    <defs><pattern id="h2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="rgba(230,231,233,.4)" stroke-width="1"/></pattern></defs>
+    <!-- D1 grid -->
+    <g>
+      <rect x="0.5" y="0.5" width="330" height="330" fill="#0E0F11" stroke="rgba(230,231,233,.2)"/>
+      <g stroke="rgba(230,231,233,.18)" stroke-dasharray="2 4">
+        <line x1="55" y1="0" x2="55" y2="330"/><line x1="110" y1="0" x2="110" y2="330"/><line x1="165" y1="0" x2="165" y2="330" stroke="rgba(230,231,233,.6)"/><line x1="220" y1="0" x2="220" y2="330"/><line x1="275" y1="0" x2="275" y2="330"/>
+        <line x1="0" y1="110" x2="330" y2="110"/><line x1="0" y1="220" x2="330" y2="220"/>
+      </g>
+      <rect x="110" y="70" width="110" height="200" fill="none" stroke="#E6E7E9"/>
+      <rect x="160" y="150" width="10" height="10" fill="#FF4F12"/>
+      <g fill="#E6E7E9"><rect x="52" y="107" width="6" height="6"/><rect x="272" y="107" width="6" height="6"/><rect x="52" y="217" width="6" height="6"/><rect x="272" y="217" width="6" height="6"/></g>
+    </g>
+    <!-- D2 axes -->
+    <g transform="translate(370 0)">
+      <rect x="0.5" y="0.5" width="330" height="330" fill="#0E0F11" stroke="rgba(230,231,233,.2)"/>
+      <line x1="0" y1="205" x2="330" y2="205" stroke="#E6E7E9"/>
+      <line x1="165" y1="0" x2="165" y2="330" stroke="rgba(230,231,233,.4)" stroke-dasharray="3 5"/>
+      <path d="M60 205 C 80 160, 120 140, 165 138 S 250 150, 275 205" fill="none" stroke="rgba(230,231,233,.6)"/>
+      <circle cx="95" cy="205" r="18" fill="none" stroke="rgba(230,231,233,.6)"/><circle cx="240" cy="205" r="18" fill="none" stroke="rgba(230,231,233,.6)"/>
+      <line x1="95" y1="250" x2="240" y2="250" stroke="#E6E7E9"/><line x1="95" y1="244" x2="95" y2="256" stroke="#E6E7E9"/><line x1="240" y1="244" x2="240" y2="256" stroke="#E6E7E9"/>
+      <text x="135" y="270" fill="#8B8F96">WHEELBASE</text>
+      <text x="10" y="198" fill="#E6E7E9">GROUND 62%</text>
+    </g>
+    <!-- D3 annotation -->
+    <g transform="translate(740 0)">
+      <rect x="0.5" y="0.5" width="330" height="330" fill="#0E0F11" stroke="rgba(230,231,233,.2)"/>
+      <path d="M165 165 L275 165 A110 110 0 0 0 256.2 103.5 Z" fill="url(#h2)"/>
+      <path d="M275 165 A110 110 0 0 0 256.2 103.5" fill="none" stroke="#E6E7E9"/>
+      <line x1="165" y1="165" x2="295" y2="77" stroke="#E6E7E9"/>
+      <line x1="165" y1="165" x2="300" y2="165" stroke="rgba(230,231,233,.4)" stroke-dasharray="3 5"/>
+      <rect x="161" y="161" width="8" height="8" fill="#E6E7E9"/>
+      <line x1="295" y1="77" x2="295" y2="40" stroke="#E6E7E9"/><line x1="295" y1="40" x2="230" y2="40" stroke="#E6E7E9"/>
+      <text x="230" y="32" fill="#E6E7E9">KEY 34°</text>
+      <text x="20" y="300" fill="#8B8F96">VALUE · LEADER · TICK · LABEL</text>
+    </g>
+    <!-- D4 space ratio -->
+    <g transform="translate(1110 0)">
+      <rect x="0.5" y="0.5" width="330" height="330" fill="#0E0F11" stroke="rgba(230,231,233,.2)"/>
+      <rect x="0" y="0" width="330" height="230" fill="url(#h2)" opacity=".35"/>
+      <rect x="115" y="60" width="100" height="210" fill="#050506" stroke="#E6E7E9"/>
+      <text x="14" y="22" fill="#E6E7E9">NEGATIVE 70%</text>
+      <text x="14" y="318" fill="#8B8F96">OBJECT + UI 30%</text>
+      <line x1="0" y1="230" x2="330" y2="230" stroke="rgba(230,231,233,.4)" stroke-dasharray="3 5"/>
+    </g>
+  </svg>
+  <div class="abs" style="left:80px;top:500px;width:1440px;display:grid;grid-template-columns:repeat(4,330px);column-gap:40px">
+    <div><div style="font-weight:700;font-size:24px;text-transform:uppercase">6-col datum grid</div><div class="cap" style="text-transform:none;letter-spacing:.04em;margin-top:6px">Centre axis is sacred. Ticks mark the intersections that hold content.</div></div>
+    <div><div style="font-weight:700;font-size:24px;text-transform:uppercase">Ground at 62%</div><div class="cap" style="text-transform:none;letter-spacing:.04em;margin-top:6px">Horizon sits on the golden line; wheelbase is centred on the axis.</div></div>
+    <div><div style="font-weight:700;font-size:24px;text-transform:uppercase">Annotate, don't box</div><div class="cap" style="text-transform:none;letter-spacing:.04em;margin-top:6px">Values hang from leader lines. No cards, no pills, no containers.</div></div>
+    <div><div style="font-weight:700;font-size:24px;text-transform:uppercase">70 / 30 silence</div><div class="cap" style="text-transform:none;letter-spacing:.04em;margin-top:6px">At least 70% of any frame is void. The object earns the rest.</div></div>
+  </div>
+</section>
+
+<!-- ======================= 07 INTERFACE ======================= -->
+<section id="ui" style="height:1040px;border-top:1px dashed var(--line)">
+  <div class="shead"><span class="no">07</span><h2>Interface<span class="note">the instrument panel</span></h2><span class="rule"></span><span class="ref">SHEET 7 / 8</span></div>
+  
+  <!-- PHONE A: editor -->
+  <div class="phone s" style="left:120px;top:160px">
+    <div class="island"></div>
+    <div class="sbar"><span>9:41</span><span style="font-size:12px;letter-spacing:.1em">5G <i></i></span></div>
+    <div class="tbar"><span class="mono">‹ Roll</span><span class="mono" style="color:var(--bone)">CS-0417.HEIC</span><span class="mono" style="color:var(--bone)"><span class="sq" style="width:5px;height:5px;margin-right:6px"></span>Export</span></div>
+    <div class="stage" style="left:0;top:100px;width:390px;height:380px">
+      <div class="floor" style="top:262px"></div>
+      <div class="dh" style="top:262px;border-color:rgba(230,231,233,.25)"></div>
+      <div class="dv" style="left:195px;border-color:rgba(230,231,233,.18)"></div>
+      <div class="cshadow" style="left:40px;top:278px;width:320px;height:34px"></div>
+      <img src="../img/cutout-front34.png" class="abs" style="left:25px;top:130px;width:340px;filter:grayscale(1) contrast(1.32) brightness(.98)">
+      <svg class="abs" style="left:0;top:0" width="390" height="380">
+        <g transform="translate(330 52)"><circle r="7" fill="none" stroke="#E6E7E9"/><line x1="-11" x2="11" stroke="#E6E7E9"/><line y1="-11" y2="11" stroke="#E6E7E9"/>
+        <path d="M-70 0 A70 70 0 0 0 -58 39.1 L0 0Z" fill="url(#hatch)"/><path d="M-70 0 A70 70 0 0 0 -58 39.1" fill="none" stroke="#E6E7E9"/>
+        <line x1="0" y1="0" x2="-120" y2="81" stroke="rgba(230,231,233,.5)" stroke-dasharray="3 4"/></g>
+      </svg>
+      <div class="abs mono" style="left:226px;top:62px;font-size:8.5px;color:var(--bone)">34°</div>
+      <div class="abs mono" style="left:16px;top:14px;font-size:8px">BG REMOVED · STUDIO 04</div>
+      <div class="abs mono" style="left:16px;top:350px;font-size:8px">X 0412 · Y 0880</div>
+      <div class="abs mono" style="right:16px;top:350px;font-size:8px">1:1 · 4032×3024</div>
+      <div class="crop tl" style="left:8px;top:8px"></div><div class="crop br" style="right:8px;bottom:8px"></div>
+    </div>
+    <!-- readout -->
+    <div class="abs" style="left:24px;top:500px;width:342px;height:170px">
+      <div class="mono" style="font-size:9px;color:var(--bone)"><span class="sq" style="width:5px;height:5px;margin-right:6px"></span>Shadow · softness</div>
+      <div class="abs odo" style="left:0;top:14px;width:220px;height:146px;overflow:hidden">
+        <div class="giant" style="position:absolute;left:0;top:30px;font-size:120px">64</div>
+      </div>
+      <div class="abs" style="left:150px;top:42px;font-weight:500;font-size:22px">%</div>
+      <div class="abs cap" style="right:0;top:44px;text-align:right;font-size:8.5px">Pass 02 / 03<br>Fall-off 1.8 m<br>Opacity 0.71</div>
+    </div>
+    <div class="ruler" style="left:24px;top:676px;width:342px"></div>
+    <div class="abs" style="left:195px;top:668px;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #FF4F12;margin-left:-5px"></div>
+    <div class="abs mono" style="left:24px;top:714px;font-size:8px;width:342px;display:flex;justify-content:space-between"><span>0</span><span>Hard</span><span style="color:var(--bone)">64</span><span>Soft</span><span>100</span></div>
+    <!-- instrument tabs -->
+    <div class="abs" style="left:0;right:0;top:748px;border-top:1px dashed var(--line);display:flex;justify-content:space-around;padding-top:14px">
+      <span class="mono" style="font-size:8.5px">+ Light</span>
+      <span class="mono" style="font-size:8.5px;color:var(--bone);border-bottom:1px solid var(--bone);padding-bottom:5px">◐ Shadow</span>
+      <span class="mono" style="font-size:8.5px">▭ Floor</span>
+      <span class="mono" style="font-size:8.5px">◎ Env</span>
+      <span class="mono" style="font-size:8.5px">⌗ Mask</span>
+    </div>
+    <div class="homeind"></div>
+  </div>
+
+  <!-- PHONE B: environment -->
+  <div class="phone s" style="left:625px;top:160px">
+    <div class="island"></div>
+    <div class="sbar"><span>9:41</span><span style="font-size:12px;letter-spacing:.1em">5G <i></i></span></div>
+    <div class="tbar"><span class="mono">‹ Edit</span><span class="mono" style="color:var(--bone)">Environment</span><span class="mono">03 / 12</span></div>
+    <div class="stage" style="left:0;top:100px;width:390px;height:300px;background:radial-gradient(ellipse 80% 70% at 50% 20%,#26282c,#0a0a0b 70%)">
+      <div class="floor" style="top:205px;background:linear-gradient(#1b1c1f,#050506)"></div>
+      <div class="dh" style="top:205px;border-color:rgba(230,231,233,.25)"></div>
+      <div class="cshadow" style="left:30px;top:214px;width:330px;height:24px"></div>
+      <img src="../img/cutout-side-red.png" class="abs" style="left:25px;top:112px;width:340px;filter:grayscale(1) contrast(1.32) brightness(.98)">
+      <img src="../img/cutout-side-red.png" class="abs" style="left:25px;top:330px;width:340px;transform:scaleY(-1);transform-origin:top;opacity:.22;filter:grayscale(1) blur(1.5px);-webkit-mask:linear-gradient(to top,#000,transparent 55%)">
+      <div class="abs mono" style="left:16px;top:14px;font-size:8px;color:var(--bone)">Wet asphalt · night</div>
+      <div class="abs mono" style="right:16px;top:14px;font-size:8px">Reflect 0.22</div>
+      <div class="crop tl" style="left:8px;top:8px"></div><div class="crop br" style="right:8px;bottom:8px"></div>
+    </div>
+    <div class="abs" style="left:24px;top:420px;right:24px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-weight:700;font-size:26px;text-transform:uppercase">Environments</span><span class="mono" style="font-size:8px">Sort · Kelvin</span></div>
+    </div>
+    <div class="abs" style="left:24px;right:24px;top:462px;font-size:17px">
+      <!-- rows -->
+      <div style="display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px dashed var(--line2)">
+        <div style="height:36px;background:radial-gradient(ellipse at 50% 0,#4a4c51,#141517)"></div>
+        <div><div style="font-weight:600;text-transform:uppercase">Graphite cyc</div><div class="mono" style="font-size:7.5px;margin-top:2px">Studio 04 · 5600K · Gloss 0.10</div></div><span class="mono" style="font-size:8px">01</span>
+      </div>
+      <div style="display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px dashed var(--line2);position:relative">
+        <div style="height:36px;background:linear-gradient(#1a1b1e 55%,#0a0a0b 55%),#000;outline:1px solid var(--bone);outline-offset:2px"></div>
+        <div><div style="font-weight:600;text-transform:uppercase;color:var(--bone)">Wet asphalt, night</div><div class="mono" style="font-size:7.5px;margin-top:2px;color:var(--bone)">Ext · 4300K · Refl 0.22</div></div><span class="mono" style="font-size:8px;color:var(--bone)"><span class="sq" style="width:5px;height:5px;margin-right:6px"></span>03</span>
+      </div>
+      <div style="display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px dashed var(--line2)">
+        <div style="height:36px;background:linear-gradient(#e8e8e6 60%,#c9c9c6 60%)"></div>
+        <div><div style="font-weight:600;text-transform:uppercase">White infinity</div><div class="mono" style="font-size:7.5px;margin-top:2px">Studio 01 · 6500K · Gloss 0.04</div></div><span class="mono" style="font-size:8px">04</span>
+      </div>
+      <div style="display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px dashed var(--line2);border-bottom:1px dashed var(--line2)">
+        <div style="height:36px;background:linear-gradient(#2c2e33,#5e5a55 62%,#1b1b1c 62%)"></div>
+        <div><div style="font-weight:600;text-transform:uppercase">Concrete dusk</div><div class="mono" style="font-size:7.5px;margin-top:2px">Exterior · 3200K · Gloss 0.15</div></div><span class="mono" style="font-size:8px">05</span>
+      </div>
+    </div>
+    <div class="abs" style="left:24px;right:24px;top:752px;height:50px;background:var(--bone);color:#050506;display:flex;align-items:center;justify-content:space-between;padding:0 18px">
+      <span style="font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:.04em">Apply to 14 photos</span><span style="font-family:var(--mono);font-size:9px;letter-spacing:.14em">→</span>
+    </div>
+    <div class="homeind"></div>
+  </div>
+
+  <!-- PHONE C: compare / export -->
+  <div class="phone s" style="left:1130px;top:160px">
+    <div class="island"></div>
+    <div class="sbar"><span>9:41</span><span style="font-size:12px;letter-spacing:.1em">5G <i></i></span></div>
+    <div class="tbar"><span class="mono">‹ Edit</span><span class="mono" style="color:var(--bone)">Compare &amp; export</span><span class="mono">Share</span></div>
+    <!-- split compare -->
+    <div class="abs" style="left:0;top:100px;width:390px;height:300px;overflow:hidden">
+      <div class="stage" style="inset:0">
+        <div class="floor" style="top:228px"></div>
+        <div class="cshadow" style="left:40px;top:236px;width:320px;height:26px"></div>
+        <img src="../img/cutout-front34.png" class="abs" style="left:20px;top:96px;width:350px;filter:grayscale(1) contrast(1.32) brightness(.98)">
+      </div>
+      <div class="img" style="left:0;top:0;width:150px;height:300px;background-image:url(../img/hero-front34.png);background-size:372px;background-position:5px -71px;filter:grayscale(1)"></div>
+      <div class="abs" style="left:150px;top:0;bottom:0;width:1px;background:var(--bone)"></div>
+      <div class="abs" style="left:139px;top:139px;width:23px;height:23px;border:1px solid var(--bone);background:#050506;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8px">⇆</div>
+      <div class="abs mono" style="left:12px;top:12px;font-size:8px;color:#050506;background:var(--bone);padding:3px 6px">A · Source</div>
+      <div class="abs mono" style="right:12px;top:12px;font-size:8px;color:var(--bone)">B · Calibrated</div>
+    </div>
+    <!-- delta -->
+    <div class="abs" style="left:24px;right:24px;top:418px">
+      <div class="cap" style="font-size:8px">Δ Changes · 4 instruments</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;margin-top:8px;border-top:1px dashed var(--line2)">
+        <div style="padding:10px 0;border-bottom:1px dashed var(--line2)"><div class="giant" style="font-size:44px">34°</div><div class="mono" style="font-size:7.5px">Key azimuth</div></div>
+        <div style="padding:10px 0 10px 16px;border-bottom:1px dashed var(--line2);border-left:1px dashed var(--line2)"><div class="giant" style="font-size:44px">+0.4</div><div class="mono" style="font-size:7.5px">Exposure EV</div></div>
+        <div style="padding:10px 0;border-bottom:1px dashed var(--line2)"><div class="giant" style="font-size:44px">64</div><div class="mono" style="font-size:7.5px">Shadow softness</div></div>
+        <div style="padding:10px 0 10px 16px;border-bottom:1px dashed var(--line2);border-left:1px dashed var(--line2)"><div class="giant" style="font-size:44px">5600<span style="font-size:22px">K</span></div><div class="mono" style="font-size:7.5px">Studio 04</div></div>
+      </div>
+    </div>
+    <div class="abs" style="left:24px;right:24px;top:608px;font-size:15px">
+      <div style="display:flex;justify-content:space-between;padding:8px 0"><span><span class="sq" style="width:5px;height:5px"></span><b style="font-weight:600">LISTING</b> &nbsp;<span style="color:var(--alloy)">2400×1600 JPG</span></span><span class="mono" style="font-size:8px;color:var(--bone)">On</span></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-top:1px dashed var(--line)"><span><b style="font-weight:600;padding-left:14px">SOCIAL</b> &nbsp;<span style="color:var(--alloy)">1080×1350 · 4:5</span></span><span class="mono" style="font-size:8px">Off</span></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-top:1px dashed var(--line)"><span><b style="font-weight:600;padding-left:14px">PRINT</b> &nbsp;<span style="color:var(--alloy)">6000×4000 TIFF</span></span><span class="mono" style="font-size:8px">Off</span></div>
+    </div>
+    <div class="abs" style="left:24px;right:24px;top:752px;height:50px;background:var(--bone);color:#050506;display:flex;align-items:center;justify-content:space-between;padding:0 18px">
+      <span style="font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:.04em">Export 1 file</span><span style="font-family:var(--mono);font-size:9px;letter-spacing:.14em">2.4 MB</span>
+    </div>
+    <div class="homeind"></div>
+  </div>
+
+  <div class="abs" style="left:120px;top:940px;width:351px"><div class="mono" style="color:var(--bone)">A · Editor</div><div class="cap" style="margin-top:6px;text-transform:none;letter-spacing:.04em">Background removed, car on Studio 04. The active instrument's value rolls like a dial; drag the ruler or the light gizmo.</div></div>
+  <div class="abs" style="left:625px;top:940px;width:351px"><div class="mono" style="color:var(--bone)">B · Environment</div><div class="cap" style="margin-top:6px;text-transform:none;letter-spacing:.04em">Sets are specified, not named moods: Kelvin, gloss and reflection per backdrop. Batch-apply across a stock roll.</div></div>
+  <div class="abs" style="left:1130px;top:940px;width:351px"><div class="mono" style="color:var(--bone)">C · Compare &amp; export</div><div class="cap" style="margin-top:6px;text-transform:none;letter-spacing:.04em">Split A/B with a measured change log, then export presets for listings and social.</div></div>
+</section>
+
+<!-- ======================= 08 SIGNATURES ======================= -->
+<section id="sig" style="height:680px;border-top:1px dashed var(--line)">
+  <div class="shead"><span class="no">08</span><h2>Signatures<span class="note">five marks you'd recognise</span></h2><span class="rule"></span><span class="ref">SHEET 8 / 8</span></div>
+  <div class="abs" style="left:80px;top:150px;width:1440px;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)">
+    <!-- 1 rolling readout -->
+    <div style="height:330px;position:relative;border-right:1px dashed var(--line2)"><div class="odo abs" style="inset:0;overflow:hidden">
+      <div class="ghost" style="position:absolute;left:40px;top:-40px;font-size:150px">33</div>
+      <div class="giant" style="position:absolute;left:34px;top:92px;font-size:170px">34°</div>
+      <div class="ghost" style="position:absolute;left:40px;top:236px;font-size:150px">35</div>
+    </div></div>
+    <!-- 2 protractor -->
+    <div style="height:330px;position:relative;border-right:1px dashed var(--line2)">
+      <svg width="288" height="330" class="abs" style="left:0;top:0">
+        <g transform="translate(60 230)">
+          <path d="M0 0 L170 0 A170 170 0 0 0 140.9 -95.1 Z" fill="url(#hatch)"/>
+          <path d="M170 0 A170 170 0 0 0 140.9 -95.1" fill="none" stroke="#E6E7E9"/>
+          <line x1="0" y1="0" x2="200" y2="0" stroke="rgba(230,231,233,.5)" stroke-dasharray="3 5"/>
+          <line x1="0" y1="0" x2="190" y2="-128" stroke="#E6E7E9"/>
+          <rect x="-4" y="-4" width="8" height="8" fill="#E6E7E9"/>
+        </g>
+      </svg>
+      <div class="abs mono" style="left:190px;top:170px;color:var(--bone)">34°</div>
+    </div>
+    <!-- 3 crop & coords -->
+    <div style="height:330px;position:relative;border-right:1px dashed var(--line2)">
+      <div class="img mg" style="left:44px;top:70px;width:200px;height:200px;background-image:url(../img/taillight-in-mist.png);background-position:center 30%;background-size:240%"></div>
+      <div class="crop tl" style="left:34px;top:60px"></div><div class="crop tr" style="left:240px;top:60px"></div>
+      <div class="crop bl" style="left:34px;top:262px"></div><div class="crop br" style="left:240px;top:262px"></div>
+      <div class="abs mono" style="left:34px;top:36px;font-size:8.5px">X 0412 · Y 0880</div>
+      <div class="abs mono" style="left:34px;top:290px;font-size:8.5px">W 2400 · H 2400</div>
+    </div>
+    <!-- 4 tolerance ruler -->
+    <div style="height:330px;position:relative;border-right:1px dashed var(--line2)">
+      <div class="ruler" style="left:24px;top:150px;width:240px;height:40px"></div>
+      <div class="abs" style="left:144px;top:140px;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid #FF4F12;margin-left:-5px"></div>
+      <div class="abs mono" style="left:24px;top:205px;width:240px;display:flex;justify-content:space-between;font-size:8.5px"><span>−2.0</span><span style="color:var(--bone)">+0.4 EV</span><span>+2.0</span></div>
+    </div>
+    <!-- 5 datum -->
+    <div style="height:330px;position:relative">
+      <div class="dh" style="top:165px;border-color:var(--line2)"></div><div class="dv" style="left:144px;border-color:var(--line2)"></div>
+      <div class="abs" style="left:139px;top:160px;width:10px;height:10px;background:#FF4F12"></div>
+      <div class="abs" style="left:126px;top:147px;width:36px;height:36px;border:1px solid rgba(230,231,233,.4);border-radius:50%"></div>
+    </div>
+  </div>
+  <div class="abs" style="left:80px;top:500px;width:1440px;display:grid;grid-template-columns:repeat(5,1fr);column-gap:28px">
+    <div><div style="font-weight:700;font-size:24px;text-transform:uppercase">Rolling readout</div><div class="cap" style="text-transform:none;letter-spacing:.04em;margin-top:6px">Active value in italic 800, neighbours ±1 as outline ghosts. Scrolls like an odometer.</div></div>
+    <div><div style="font-weight:700;font-size:24px;text-transform:uppercase">Hatched protractor</div><div class="cap" style="text-transform:none;letter-spacing:.04em;margin-top:6px">Light is an angle. The hatched sector is the on-canvas light gizmo.</div></div>
+    <div><div style="font-weight:700;font-size:24px;text-transform:uppercase">Crop marks &amp; coords</div><div class="cap" style="text-transform:none;letter-spacing:.04em;margin-top:6px">Every image is a plate with registration corners and pixel coordinates.</div></div>
+    <div><div style="font-weight:700;font-size:24px;text-transform:uppercase">Tolerance ruler</div><div class="cap" style="text-transform:none;letter-spacing:.04em;margin-top:6px">Sliders are engraved scales, major tick every 5, fading at the ends.</div></div>
+    <div><div style="font-weight:700;font-size:24px;text-transform:uppercase">The datum<span class="sig">.</span></div><div class="cap" style="text-transform:none;letter-spacing:.04em;margin-top:6px">A 6 px orange square marks what you're touching. It is the only colour.</div></div>
+  </div>
+  <div class="abs mono" style="left:80px;top:630px">CAR STUDIO · DIRECTION A · TELEMETRY</div>
+  <div class="abs mono" style="left:0;right:0;top:630px;text-align:center;color:var(--bone);font-size:11px">2026©</div>
+  <div class="abs mono" style="right:80px;top:630px">CONCEPT BOARD · NOT FOR PRODUCTION</div>
+</section>
+<script>document.title='H'+document.body.scrollHeight</script>
+</body>
+</html>

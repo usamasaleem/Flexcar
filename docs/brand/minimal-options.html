@@ -1,0 +1,261 @@
+<title>Garnet Minimal Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+/* Layout: one band per direction; idea and steps on the left, two phones on the right */
+:root{
+  --red:#E5333B; --ink:#121214; --showroom:#F4F3F1;
+  --bg:var(--showroom); --fg:var(--ink); --muted:#6E6E73; --band:#FFFFFF; --rule:#E3E1DD;
+  --font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121214;--fg:#F4F3F1;--muted:#9A9AA0;--band:#1B1B1E;--rule:#2C2C30;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121214;--fg:#F4F3F1;--muted:#9A9AA0;--band:#1B1B1E;--rule:#2C2C30;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-weight:500;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{padding-block:56px 32px;display:grid;gap:12px;max-width:64ch}
+.eb{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:0;text-wrap:balance}
+header p{margin:0;color:var(--muted);font-size:17px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.flow span{padding:6px 12px;border-radius:999px;border:1px solid var(--rule);font-size:13px;font-weight:700;background:var(--band)}
+.flow em{font-style:normal;color:var(--muted);font-weight:600}
+.opt{background:var(--band);border:1px solid var(--rule);border-radius:24px;padding:32px;margin-bottom:24px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:start}
+.about{display:grid;gap:14px;min-width:0;max-width:44ch}
+.letter{width:44px;height:44px;border-radius:12px;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:20px}
+.about h2{margin:0;font-size:28px;font-weight:800;letter-spacing:-.015em;line-height:1.15}
+.about p{margin:0;color:var(--muted)}
+.about ol,.about ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.about li{padding-left:18px;position:relative}
+.about ul li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--muted)}
+.about ol{counter-reset:s}
+.about ol li{padding-left:24px}
+.about ol li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:.15em;font-size:12px;font-weight:800;color:var(--muted)}
+.about .k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.pair{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.foot{color:var(--muted);font-size:14px;padding-block:8px 48px;max-width:70ch}
+@media (max-width:900px){.opt{grid-template-columns:minmax(0,1fr);padding:22px}.about{max-width:none}}
+
+/* ---- phone: the app screen is always the light app ---- */
+.ph{width:292px;max-width:100%;height:600px;border-radius:40px;background:#FFFFFF;color:#121214;
+  border:8px solid #121214;overflow:hidden;position:relative;display:flex;flex-direction:column;font-size:14px}
+.sb{display:flex;justify-content:space-between;padding:12px 22px 4px;font-size:12px;font-weight:700}
+.sb i{font-style:normal;letter-spacing:2px}
+.scr{flex:1;padding:8px 18px 0;display:flex;flex-direction:column;gap:14px;min-height:0;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:14px}
+.top .x{width:32px;height:32px;border-radius:50%;background:#F4F3F1;display:grid;place-items:center}
+.top .x svg{width:14px;height:14px}
+.ph .t1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0}
+.ph .sub{color:#6E6E73;font-size:13px;margin:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:14px;background:#E5333B;color:#FFFFFF;font-weight:700;font-size:15px}
+.btn2{display:flex;align-items:center;justify-content:center;height:46px;border-radius:14px;background:#F4F3F1;color:#121214;font-weight:700;font-size:14px}
+.cta{padding:12px 18px 20px;display:grid;gap:8px}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.smp{font-size:10px;color:#9A9AA0;text-align:center;padding:0 0 4px}
+.lbl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6E6E73}
+
+/* the photo canvas: background layer + cut-out car */
+.cv{position:relative;border-radius:18px;overflow:hidden;flex:none;height:230px;background:#F4F3F1}
+.cv .car{position:absolute;left:6%;bottom:12%;width:88%;height:auto;filter:drop-shadow(0 10px 8px rgba(0,0,0,.28))}
+.bg-show{background:linear-gradient(#ECEAE6 0 64%,#DAD7D1 64% 100%)}
+.bg-ink{background:radial-gradient(60% 50% at 50% 38%,#3A3A40,#121214 70%)}
+.bg-dusk{background:linear-gradient(#2B2740 0%,#7A4A55 42%,#E08A5A 60%,#3A2E2C 60.5%,#211B1A 100%)}
+.bg-white{background:#FFFFFF;box-shadow:inset 0 0 0 1px #EEECE8}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sw span{display:grid;gap:4px;font-size:11px;font-weight:700;color:#6E6E73;text-align:center}
+.sw i{display:block;height:46px;border-radius:12px}
+.sw .on{color:#121214}
+.sw .on i{box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #121214}
+.done{display:flex;gap:8px;align-items:center;font-weight:700;font-size:13px}
+.done svg{width:16px;height:16px;color:#1F8A4C}
+
+/* A: step control */
+.seg{display:flex;background:#F4F3F1;border-radius:12px;padding:3px}
+.seg span{flex:1;white-space:nowrap;text-align:center;padding:8px 0;border-radius:9px;font-weight:700;font-size:12px;color:#6E6E73}
+.seg .on{background:#FFFFFF;color:#121214;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.seg .ok{color:#121214}
+.post{border-radius:16px;overflow:hidden;border:1px solid #EEECE8;flex:none}
+.post .cv{border-radius:0;height:200px}
+.post .cap{padding:10px 12px;font-size:12px;line-height:1.4}
+.post .cap b{font-weight:800}
+.chips{display:flex;gap:8px}
+.chips span{padding:7px 12px;border-radius:10px;border:1px solid #E3E1DD;font-weight:700;font-size:12px}
+.chips .on{border-color:#121214;box-shadow:inset 0 0 0 1px #121214}
+
+/* B: first screen */
+.drop{flex:1;border:2px dashed #D8D6D2;border-radius:22px;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:20px;max-height:300px}
+.drop .ic{width:56px;height:56px;border-radius:16px;background:#F4F3F1;display:grid;place-items:center}
+.drop .ic svg{width:26px;height:26px}
+.drop b{font-size:16px;font-weight:800}
+.drop small{color:#6E6E73;font-size:12px;max-width:22ch}
+.prog{display:flex;gap:6px}
+.prog span{flex:1;height:4px;border-radius:2px;background:#E3E1DD}
+.prog .on{background:#121214}
+
+/* C: library + compare */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 .cv{height:96px;border-radius:14px}
+.grid2 .cv .car{bottom:14%}
+.cmp .half{position:absolute;inset:0;width:50%;overflow:hidden}
+.cmp{height:200px}
+.cmp .half .car{width:176%;max-width:none;left:12%}
+.bg-check{background:repeating-conic-gradient(#E4E2DE 0 25%,#FFFFFF 0 50%) 0 0/14px 14px}
+.cmp .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#FFFFFF;transform:translateX(-1px)}
+.cmp .knob{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#FFFFFF;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.cmp .knob svg{width:16px;height:16px}
+.tag{position:absolute;top:10px;padding:3px 8px;border-radius:8px;background:rgba(18,18,20,.7);color:#FFFFFF;font-size:10px;font-weight:700}
+.row3{display:flex;gap:8px}
+.row3 i{flex:1;height:40px;border-radius:10px}
+.row3 .on{box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #121214}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eb">FlexRate Cars · Garnet photo app</div>
+  <h1>Three ways to keep the photo app simple</h1>
+  <p>The app does one job. You add a car photo, it removes the background, you pick a new one, and if you want it makes a social post. Each direction below runs that flow with as little on screen as possible. Pick A, B or C and I will apply it to the brand guideline.</p>
+  <div class="flow"><span>1 Add photo</span><span>2 Remove background</span><span>3 New background</span><span>4 Post <em>optional</em></span></div>
+</header>
+
+<!-- ================= A ================= -->
+<section class="opt" aria-labelledby="a-h">
+  <div class="about">
+    <div class="letter">A</div>
+    <h2 id="a-h">One editor, three tabs</h2>
+    <p>After you add a photo, everything happens on one screen. The photo stays in the middle. A small switch under it moves between Cut out, Background and Post, and only the options for that step show.</p>
+    <div class="k">Steps</div>
+    <ol><li>Add a photo, the cut-out runs on its own</li><li>Tap a background</li><li>Open Post, or just save</li></ol>
+    <div class="k">Good for</div>
+    <ul><li>Doing many cars in a row</li><li>Going back to change a background without losing your place</li></ul>
+  </div>
+  <div class="pair">
+    <div class="ph">
+      <div class="sb"><span>9:41</span><i>•••</i></div>
+      <div class="scr">
+        <div class="top"><span class="x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span>Edit photo</span><span style="width:32px"></span></div>
+        <div class="cv bg-show"><img class="car" src="photos/cutout/front34.png" alt=""></div>
+        <div class="seg"><span class="ok">Cut out ✓</span><span class="on">Background</span><span>Post</span></div>
+        <div class="sw">
+          <span class="on"><i class="bg-show"></i>Showroom</span>
+          <span><i class="bg-white"></i>White</span>
+          <span><i class="bg-ink"></i>Studio</span>
+          <span><i class="bg-dusk"></i>Dusk</span>
+        </div>
+      </div>
+      <div class="smp">AI stand-in photo.</div>
+      <div class="cta"><div class="btn">Next</div></div>
+    </div>
+    <div class="ph">
+      <div class="sb"><span>9:41</span><i>•••</i></div>
+      <div class="scr">
+        <div class="top"><span class="x"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span><span>Edit photo</span><span style="width:32px"></span></div>
+        <div class="seg"><span class="ok">Cut out ✓</span><span class="ok">Background ✓</span><span class="on">Post</span></div>
+        <div class="post">
+          <div class="cv bg-dusk"><img class="car" src="photos/cutout/front34.png" alt=""></div>
+          <div class="cap"><b>Just in: 2019 Dodge Charger R/T.</b> Come see it at FlexRate Cars, Wynn Rd.</div>
+        </div>
+        <div class="chips"><span class="on">Square</span><span>Story</span><span>Edit text</span></div>
+      </div>
+      <div class="smp">Sample caption. AI stand-in photo.</div>
+      <div class="cta"><div class="btn">Share post</div><div class="btn2">Save photo only</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= B ================= -->
+<section class="opt" aria-labelledby="b-h">
+  <div class="about">
+    <div class="letter">B</div>
+    <h2 id="b-h">One question per screen</h2>
+    <p>A guided flow. Each screen asks one thing and has one button. A thin bar at the top shows how far along you are. The post screen comes last and has a Skip.</p>
+    <div class="k">Steps</div>
+    <ol><li>Take or choose a photo</li><li>Check the cut-out</li><li>Pick a background</li><li>Make a post, or skip</li></ol>
+    <div class="k">Good for</div>
+    <ul><li>First-time users and staff who use it now and then</li><li>Nothing to learn, every screen says what to do</li></ul>
+  </div>
+  <div class="pair">
+    <div class="ph">
+      <div class="sb"><span>9:41</span><i>•••</i></div>
+      <div class="scr">
+        <div class="prog"><span class="on"></span><span></span><span></span><span></span></div>
+        <div><h3 class="t1">Add a car photo</h3><p class="sub">We remove the background for you.</p></div>
+        <div class="drop">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+          <b>Take a photo</b>
+          <small>Whole car in frame, side or front corner works best.</small>
+        </div>
+      </div>
+      <div class="cta"><div class="btn">Open camera</div><div class="btn2">Choose from photos</div></div>
+    </div>
+    <div class="ph">
+      <div class="sb"><span>9:41</span><i>•••</i></div>
+      <div class="scr">
+        <div class="prog"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+        <div><h3 class="t1">Pick a background</h3><p class="sub">Step 3 of 4</p></div>
+        <div class="cv bg-ink"><img class="car" src="photos/cutout/side-red.png" alt=""></div>
+        <div class="sw">
+          <span><i class="bg-show"></i>Showroom</span>
+          <span><i class="bg-white"></i>White</span>
+          <span class="on"><i class="bg-ink"></i>Studio</span>
+          <span><i class="bg-dusk"></i>Dusk</span>
+        </div>
+      </div>
+      <div class="smp">AI stand-in photo.</div>
+      <div class="cta"><div class="btn">Next</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= C ================= -->
+<section class="opt" aria-labelledby="c-h">
+  <div class="about">
+    <div class="letter">C</div>
+    <h2 id="c-h">Your photos, then before and after</h2>
+    <p>Home is your finished photos and one New photo button. The editor shows the plain cut-out and the new background side by side with a slider, so you can check the edges are clean before you post.</p>
+    <div class="k">Steps</div>
+    <ol><li>Tap New photo</li><li>Slide to check, tap a background</li><li>Make a post or save</li></ol>
+    <div class="k">Good for</div>
+    <ul><li>Finding last week's photos again</li><li>Showing customers or the owner what changed</li></ul>
+  </div>
+  <div class="pair">
+    <div class="ph">
+      <div class="sb"><span>9:41</span><i>•••</i></div>
+      <div class="scr">
+        <div><h3 class="t1">Your photos</h3><p class="sub">6 cars this week</p></div>
+        <div class="grid2">
+          <div class="cv bg-show"><img class="car" src="photos/cutout/front34.png" alt=""></div>
+          <div class="cv bg-ink"><img class="car" src="photos/cutout/side-red.png" alt=""></div>
+          <div class="cv bg-dusk"><img class="car" src="photos/cutout/side-red.png" alt=""></div>
+          <div class="cv bg-white"><img class="car" src="photos/cutout/front34.png" alt=""></div>
+          <div class="cv bg-ink"><img class="car" src="photos/cutout/front34.png" alt=""></div>
+          <div class="cv bg-show"><img class="car" src="photos/cutout/side-red.png" alt=""></div>
+        </div>
+      </div>
+      <div class="smp">AI stand-in photos.</div>
+      <div class="cta"><div class="btn"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 5v14M5 12h14"/></svg>New photo</div></div>
+    </div>
+    <div class="ph">
+      <div class="sb"><span>9:41</span><i>•••</i></div>
+      <div class="scr">
+        <div class="top"><span class="x"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span><span>New photo</span><span style="width:32px"></span></div>
+        <div class="cv cmp bg-show">
+          <img class="car" src="photos/cutout/front34.png" alt="">
+          <div class="half bg-check"><img class="car" src="photos/cutout/front34.png" alt=""></div>
+          <span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span>
+          <span class="tag" style="left:10px">Cut out</span><span class="tag" style="right:10px">New background</span>
+        </div>
+        <div class="done"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Background removed</div>
+        <div class="lbl">New background</div>
+        <div class="row3"><i class="bg-show on"></i><i class="bg-white"></i><i class="bg-ink"></i><i class="bg-dusk"></i></div>
+      </div>
+      <div class="smp">AI stand-in photo.</div>
+      <div class="cta"><div class="btn">Make a post</div><div class="btn2">Save photo</div></div>
+    </div>
+  </div>
+</section>
+
+<p class="foot">All three use Garnet red #E5333B for the one main button only, ink for text, showroom grey for surfaces and Manrope throughout. The cut-outs were made from AI-generated stand-in photos with the Mac's built-in subject removal, to show the result. The caption is a sample.</p>
+</div>

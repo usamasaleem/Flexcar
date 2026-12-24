@@ -1,0 +1,485 @@
+{
+ "lead": "Thirteen hi-fi states of the core loop: cutout, tune shadow, light and reflection, compare, Apply and Undo, and choose a scene. They follow the approved Ledger Refined Final identity (D14) and UX architecture (D15). Click a thumbnail, or tap the dashed areas on a screen to move through the journey as a user would. Orange follows D16: it marks what has changed or is live, at most 3 marks per screen, all about the same thing.",
+ "extra": {
+  "base-editor": "_baseline-editor.png",
+  "base-library": "_baseline-library.png"
+ },
+ "screens": [
+  {
+   "id": "p01",
+   "png": "flow/p01-processing.png",
+   "stage": "1 \u00b7 Cutout",
+   "code": "ST-07",
+   "title": "Cutting out",
+   "state": "Processing mode, right after the photo is chosen. The entry already exists.",
+   "why": [
+    "The photo shows as shot: nothing is promised before the cutout exists.",
+    "Step text and elapsed time in the rail. No progress bar or ETA, because neither is known (E-02, E-03).",
+    "CANCEL replaces Undo and Export (V-5). Rows 02\u201304 wait with AFTER CUTOUT, and the scene can already be chosen.",
+    "D16: the live square and elapsed time are orange, because the cutout is running now."
+   ],
+   "hot": [
+    {
+     "x": 0,
+     "y": 112,
+     "w": 390,
+     "h": 264,
+     "to": "p02",
+     "label": "Wait past 8 s"
+    },
+    {
+     "x": 16,
+     "y": 692,
+     "w": 208,
+     "h": 56,
+     "to": "p03",
+     "label": "Simulate: connection drops"
+    },
+    {
+     "x": 16,
+     "y": 88,
+     "w": 358,
+     "h": 24,
+     "to": "e01",
+     "label": "Cutout finishes"
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "png": "flow/p02-slow.png",
+   "stage": "1 \u00b7 Cutout",
+   "code": "ST-08",
+   "title": "Taking longer",
+   "state": "After 8 s the title block says the user can leave. Back keeps the timer on the Studio row.",
+   "why": [
+    "Same screen, one sentence changes, so nothing moves.",
+    "Leaving is safe: the entry and the photo are never lost to a slow step.",
+    "D16: the timer stays orange while the step is still live."
+   ],
+   "hot": [
+    {
+     "x": 16,
+     "y": 88,
+     "w": 358,
+     "h": 24,
+     "to": "e01",
+     "label": "Cutout finishes"
+    },
+    {
+     "x": 16,
+     "y": 692,
+     "w": 208,
+     "h": 56,
+     "to": "p03",
+     "label": "Simulate: failure"
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "png": "flow/p03-failed.png",
+   "stage": "1 \u00b7 Cutout",
+   "code": "ST-09",
+   "title": "Couldn't cut out the car",
+   "state": "Failure with a known cause. Plain words, no codes, no orange.",
+   "why": [
+    "Try again sits in the title block, the place every screen keeps its main action.",
+    "Choose another photo and Keep original are ledger rows directly above it, all in the thumb zone. Undo and Export are disabled; the plate shrinks to the library's 208 pt so the rows fit.",
+    "Orange marks only change or live work (D16). Nothing is running, so the timer turns grey and the error has no orange."
+   ],
+   "hot": [
+    {
+     "x": 224,
+     "y": 692,
+     "w": 150,
+     "h": 56,
+     "to": "p01",
+     "label": "Try again"
+    },
+    {
+     "x": 16,
+     "y": 568,
+     "w": 358,
+     "h": 56,
+     "to": "p01",
+     "label": "Choose another photo (picker, then cutout)"
+    },
+    {
+     "x": 16,
+     "y": 624,
+     "w": 358,
+     "h": 56,
+     "to": "e01",
+     "label": "Keep original (stand-in: returns to editor)"
+    }
+   ]
+  },
+  {
+   "id": "p04",
+   "png": "flow/p04-review.png",
+   "stage": "1 \u00b7 Cutout",
+   "code": "S-05",
+   "title": "Cutout review",
+   "state": "Sheet (V-8) from the rail CUTOUT cell: a close look at an edge and the three outcomes.",
+   "why": [
+    "The square Void sheet with a list-header title reuses ledger parts. It has no rounded corners and no grabber pill.",
+    "The edge line is a 1 pt trace of the real mask edge, so it measures the cutout.",
+    "The CHECK THE EDGES line appears only if the engine reports a problem (E-04, E-05). Without detectors, the user judges by eye."
+   ],
+   "hot": [
+    {
+     "x": 224,
+     "y": 692,
+     "w": 150,
+     "h": 56,
+     "to": "e01",
+     "label": "Keep"
+    },
+    {
+     "x": 16,
+     "y": 568,
+     "w": 358,
+     "h": 56,
+     "to": "p01",
+     "label": "Try again"
+    }
+   ]
+  },
+  {
+   "id": "e01",
+   "png": "editor/e01-ready.png",
+   "stage": "2 \u00b7 Tune",
+   "code": "S-06",
+   "title": "First result",
+   "state": "Cutout plus automatic defaults. Nothing pending, nothing to undo.",
+   "why": [
+    "Defaults are the result: scene 05 Graphite cyc, contact shadow, light 34\u00b0, reflection 12. A cutout on black is not a result.",
+    "No row is open, and the empty band is where a ruler opens, so nothing below moves when a row is tapped.",
+    "The title block is inert with a reason, and Undo is Alloy (disabled). The one-time hint points at the CUTOUT cell (V-4)."
+   ],
+   "hot": [
+    {
+     "x": 296,
+     "y": 88,
+     "w": 78,
+     "h": 44,
+     "to": "p04",
+     "label": "Check cutout"
+    },
+    {
+     "x": 16,
+     "y": 400,
+     "w": 358,
+     "h": 56,
+     "to": "p05",
+     "label": "01 Scene \u2192 library"
+    },
+    {
+     "x": 16,
+     "y": 456,
+     "w": 358,
+     "h": 56,
+     "to": "e02",
+     "label": "02 Shadow"
+    }
+   ]
+  },
+  {
+   "id": "e02",
+   "png": "editor/e02-shadow.png",
+   "stage": "2 \u00b7 Tune",
+   "code": "ST-12",
+   "title": "Shadow softness",
+   "state": "Dragging the ruler 52 \u2192 64. Orange marks the change: the ruler stretch from was to now, and the pending datum.",
+   "why": [
+    "The approved screen, now with the Undo glyph (V-1), the CUTOUT cell (V-4), caption = scene name (V-6) and 11 pt sub-lines (V-7).",
+    "The hollow marker is the was value; double-tap the 64 readout to return to it.",
+    "The plate's soft shadow widens with the value, so the annotation is the photo.",
+    "D16: the orange stretch on the ruler shows how much changed, not just the two numbers."
+   ],
+   "hot": [
+    {
+     "x": 16,
+     "y": 568,
+     "w": 358,
+     "h": 56,
+     "to": "e03",
+     "label": "03 Light"
+    }
+   ]
+  },
+  {
+   "id": "e03",
+   "png": "editor/e03-light.png",
+   "stage": "2 \u00b7 Tune",
+   "code": "ST-12",
+   "title": "Light \u00b7 key azimuth",
+   "state": "34\u00b0 \u2192 48\u00b0. Two pending changes: the title block shows the last one plus a count.",
+   "why": [
+    "The ruler runs 0\u201390 (side to front), the honest range of a 2D light adjustment. It is never called relight (E-07).",
+    "The angle annotation on the plate is the value, with the was angle beside it.",
+    "Switching rows never asks anything; the pending Shadow row shows WAS 52.",
+    "D16: 3 orange marks, all about the light change: the datum, the ruler stretch, and the current light ray with 48\u00b0 on the photo. The was ray stays grey."
+   ],
+   "hot": [
+    {
+     "x": 16,
+     "y": 624,
+     "w": 358,
+     "h": 56,
+     "to": "e04",
+     "label": "04 Reflection"
+    }
+   ]
+  },
+  {
+   "id": "e04",
+   "png": "editor/e04-reflection.png",
+   "stage": "2 \u00b7 Tune",
+   "code": "ST-11",
+   "title": "Reflection \u00b7 floor",
+   "state": "12 \u2192 24. Three pending changes; orange marks the active one on the ruler and the datum.",
+   "why": [
+    "Reflection opacity equals the value, so the floor reflection doubles visibly.",
+    "\u0394 REFLECTION 12 \u2192 24 \u00b7 +2: the last change plus a count, never a list."
+   ],
+   "hot": [
+    {
+     "x": 0,
+     "y": 112,
+     "w": 390,
+     "h": 264,
+     "to": "e05",
+     "label": "Press and hold photo"
+    },
+    {
+     "x": 224,
+     "y": 692,
+     "w": 150,
+     "h": 56,
+     "to": "e06",
+     "label": "Apply"
+    }
+   ]
+  },
+  {
+   "id": "e05",
+   "png": "editor/e05-compare.png",
+   "stage": "3 \u00b7 Compare and history",
+   "code": "Compare",
+   "title": "Hold: original as shot",
+   "state": "While the photo is held, the plate shows the original. Release returns.",
+   "why": [
+    "The caption reads ORIGINAL \u00b7 AS SHOT. Plate annotations hide because they measure the edit, not the original.",
+    "Same framing as the edit, so the comparison is about the scene, not the crop.",
+    "Pending changes stay pending; comparing never commits or discards."
+   ],
+   "hot": [
+    {
+     "x": 0,
+     "y": 112,
+     "w": 390,
+     "h": 264,
+     "to": "e04",
+     "label": "Release"
+    }
+   ]
+  },
+  {
+   "id": "e06",
+   "png": "editor/e06-applied.png",
+   "stage": "3 \u00b7 Compare and history",
+   "code": "ST-11",
+   "title": "Applied",
+   "state": "About 1.2 s after APPLY: three changes committed as one revision. All orange clears, because nothing is pending.",
+   "why": [
+    "Apply is an optional checkpoint; Export would commit the same changes anyway (D15).",
+    "Undo turns bone: there is now a group to revert."
+   ],
+   "hot": [
+    {
+     "x": 282,
+     "y": 44,
+     "w": 48,
+     "h": 44,
+     "to": "e07",
+     "label": "Undo"
+    }
+   ]
+  },
+  {
+   "id": "e07",
+   "png": "editor/e07-undone.png",
+   "stage": "3 \u00b7 Compare and history",
+   "code": "ST-21",
+   "title": "Undone \u00b7 restore window",
+   "state": "Undo reverted the last group. RESTORE is available for 6 s.",
+   "why": [
+    "The thin rule under the text is the time left in the window, so it measures something real.",
+    "Undo is disabled again: the defaults are the first revision. No redo or history in MVP.",
+    "D16: the time-left rule is orange: it is the one live thing on the screen."
+   ],
+   "hot": [
+    {
+     "x": 224,
+     "y": 692,
+     "w": 150,
+     "h": 56,
+     "to": "e06",
+     "label": "Restore"
+    }
+   ]
+  },
+  {
+   "id": "p05",
+   "png": "flow/p05-library.png",
+   "stage": "4 \u00b7 Scene",
+   "code": "S-07",
+   "title": "Scene library \u00b7 preview",
+   "state": "Tapping a scene previews it live; USE SCENE commits it as its own revision.",
+   "why": [
+    "Filter removed (V-2): six scenes in fixed Kelvin order need no filter.",
+    "The scene in use is marked IN USE with a dashed outline, not orange. Orange marks the previewed row (pending) and the datum (D16).",
+    "SC 5600 \u2192 3200K follows the same change grammar as the editor."
+   ],
+   "hot": [
+    {
+     "x": 224,
+     "y": 692,
+     "w": 150,
+     "h": 56,
+     "to": "p06",
+     "label": "Use scene"
+    },
+    {
+     "x": 0,
+     "y": 44,
+     "w": 160,
+     "h": 44,
+     "to": "e01",
+     "label": "Back (preview discarded)"
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "png": "flow/p06-scene-used.png",
+   "stage": "4 \u00b7 Scene",
+   "code": "S-06",
+   "title": "Scene used",
+   "state": "Back in the editor with Dusk forecourt; the scene brings its own reflection value.",
+   "why": [
+    "The caption is the scene name, and row 01 shows the new Kelvin.",
+    "No row opens automatically; Undo can revert the scene as one group."
+   ],
+   "hot": [
+    {
+     "x": 282,
+     "y": 44,
+     "w": 48,
+     "h": 44,
+     "to": "e01",
+     "label": "Undo (back to Graphite cyc)"
+    }
+   ]
+  }
+ ],
+ "scope": [
+  [
+   "Primary photo editor",
+   "S-06 Editor: ready, three tuning states, pending, Applied",
+   "new rows or parameters"
+  ],
+  [
+   "Background removal",
+   "Processing, slow, failed, cutout review sheet",
+   "cutout brush (S-13, later)"
+  ],
+  [
+   "Scene selection",
+   "S-07 library live preview + Use Scene",
+   "filter, sort, custom scenes"
+  ],
+  [
+   "Shadow",
+   "Row 02 softness ruler, was marker, readout reset",
+   "shadow direction or length controls"
+  ],
+  [
+   "Lighting",
+   "Row 03 key azimuth, 0\u201390\u00b0",
+   "AI relight (E-07)"
+  ],
+  [
+   "Colour grading",
+   "Not designed: not in the approved architecture",
+   "any grade or colour control"
+  ],
+  [
+   "Comparison",
+   "Hold photo = original as shot",
+   "split wipe"
+  ],
+  [
+   "Editing history",
+   "One Undo + 6 s Restore",
+   "history list, redo (S-14, later)"
+  ]
+ ],
+ "scores": [
+  [
+   "Ledger visual fidelity",
+   "25%",
+   80,
+   87,
+   "IDs, glow and step strip removed; one inactive style. p03 plate shrinks to 208 pt; e05 framed in dark margins."
+  ],
+  [
+   "Editing usability",
+   "25%",
+   66,
+   70,
+   "Shadow now reads on the photo. Light and reflection change only the numbers and angle drawing (stand-in cutout has a baked black background)."
+  ],
+  [
+   "Visual craftsmanship",
+   "20%",
+   73,
+   82,
+   "Padding, ticks, 11 pt labels and the edge line are clean. p03 caption sits on the bumper."
+  ],
+  [
+   "Interaction efficiency",
+   "20%",
+   80,
+   84,
+   "Extra strip and auto-opened row removed; recovery actions within thumb reach."
+  ],
+  [
+   "Consistency",
+   "10%",
+   60,
+   80,
+   "Inactive buttons, CUTOUT cell and timers agree. Small wording differences remain."
+  ],
+  [
+   "Weighted total",
+   "",
+   73.6,
+   80.5,
+   "Target 90 not reached."
+  ]
+ ],
+ "score_note": "Scored by an independent critic that did not design the screens, using pixel measurements where possible. Two refinement rounds were run; the third was not started because the 30-minute budget was used.",
+ "issues": [
+  "Orange (D16) applied: 0\u20133 marks per screen, max 0.15% of pixels. Checked on a grey car: the orange light ray reads better than on red.",
+  "The photo does not visibly respond to Light (34 \u2192 48) or Reflection (12 \u2192 24): measured floor change 1.2/255 and 0.5/255. The stand-in cutout has a black background baked in, so a truly transparent cutout is needed. The designers declined to fake the effect.",
+  "p03 (failed) shrinks the plate from 264 to 208 pt to fit the recovery rows, so the screen jumps. Proposed fix: keep 264 pt and put the two actions in a two-cell band.",
+  "e06 reads APPLIED twice. Proposed fix: inactive cell keeps the label APPLY, as in e01.",
+  "e04/e05 shorten the change text to \u0394 REFLECT. Proposed fix: drop the +n count rather than shorten the name.",
+  "Light sub-line reads KEY AZIMUTH on some screens and AZIMUTH on others; recovery rows are numbered in p04 but not in p03.",
+  "Not on the approved V-list and needing your sign-off: the inactive title-block style, the restore time-left rule, the dark caption tag on bright photos, outline numerals for disabled values, and the edge trace in cutout review.",
+  "Open choices: light ruler range 0\u201390\u00b0 (side to front); Export disabled after a failed cutout; library preview uses row 01 Dusk forecourt (3200K), as in the approved data."
+ ]
+}

@@ -1,0 +1,36 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Car Studio • Telemetry / 02</title>
+<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Martian+Mono:wdth,wght@75,400&family=Instrument+Serif:ital@1&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#050506;color:#e6e7e9;font:16px/1.45 system-ui;max-width:1440px;margin:auto;padding:4vw}header,footer,figcaption{display:flex;justify-content:space-between;gap:1em}header,footer,b{font:400 11px/1.6 'Martian Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#b9bcc1}header,section,footer{border-top:1px dashed #54565b;padding-top:16px}h1,h2{font:700 min(15vw,215px)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:-.035em}h1{margin:4vw 0 1vw}em{font:italic 23% 'Instrument Serif',serif;letter-spacing:0;text-transform:none;white-space:nowrap}main,article{display:grid;grid-template-columns:repeat(6,1fr);gap:3vw 1.4vw;margin:3vw 0 6vw}figure{grid-column:span 3;min-width:0}img{width:100%;display:block}figcaption{border-top:1px solid #2a2c30;padding-top:12px;justify-content:flex-start;font-size:clamp(13px,1.1vw,17px)}b{white-space:nowrap}figure:nth-child(n+3):nth-child(-n+5){grid-column:span 2}main figure:nth-child(6){grid-column:span 6}main figure:nth-child(7) img{aspect-ratio:2/3;object-fit:contain;background:black}
+.roll{background:#000;aspect-ratio:2/3;overflow:hidden;display:grid;place-content:center;position:relative;font:italic 800 min(30vw,430px)/.84 'Barlow Condensed',sans-serif;letter-spacing:-.045em}
+.roll span{color:transparent;-webkit-text-stroke:1px #53565c}.roll strong{position:relative;font-weight:inherit}.roll strong:after{content:'';position:absolute;background:#ff4f12;width:.058em;height:.058em;bottom:.073em;right:-.12em}
+section{margin:6vw 0}h2{font-size:clamp(42px,6vw,84px);margin:20px 0}p{max-width:64ch;color:#bec1c7}article{margin-bottom:2vw}a{color:inherit}article img+img{border-top:1px dashed #444}footer{margin-top:7vw}
+@media(max-width:700px){main{display:block}main figure{margin:25px 0}.roll{font-size:61vw}header,footer,b{font-size:10px}em{display:block;font-size:24px}article figcaption{display:block}article b{display:block}h1{font-size:19vw}section{margin:48px 0}}
+</style>
+<header><span>Car Studio / 02</span><span>Candidate moodboard</span></header>
+<h1>Telemetry &nbsp;<em>Editing is calibration.</em></h1>
+<main></main><section><b>Review / O1–O3</b><h2>Three comparisons</h2><p>Read each pair from left to right. These are independent studies of the same subjects. Framing and lighting vary.</p></section>
+<div id=pairs></div>
+<section><b>O4 / Selection</b><h2>Eight plates</h2><p>Keep one dark car profile. Let the drawing, tread and cast shadow show how an edit changes what we see. The wind tunnel stays out because two orange points compete for attention.</p></section>
+<section><b>O5 / Vehicle identity</b><h2>Unbadged studies</h2><p>Use the short nose, smooth canopy and broad rear shoulders in F1 and B4. Check every image for badges, lettering and identifiable models before sharing. These studies show no visible branding.</p></section>
+<footer><span>Visual discovery / AI imagery</span><span>Pending approval</span></footer>
+<script>
+const src=k=>'../references/astra-round-1/'+(['M0','D0'].includes(k)?'reference-only':'keep')+'/'+k+'.png'
+const pic=k=>'<img alt="Study '+k+'" src="'+src(k)+'">'
+const plate=(k,t,body)=>'<figure>'+body+'<figcaption><b>'+k+'</b>'+t+'</figcaption></figure>'
+document.querySelector('main').innerHTML=[
+['F1','Rain picks out the canopy against wet asphalt.'],
+['F3','The outlined neighbours put 64 in sequence.'],
+['B1','A single line cuts across the tread at the centre.'],
+['D1','The cube’s shadow reveals the direction of the key light.'],
+['B4','The model gives the measuring tools a familiar scale.'],
+['B2','Contours follow the shoulder and stop at the body edge.'],
+['F4','The wheel anchors a photograph inside the drawing.'],
+['B3','The mirrors and roofline identify a car outside the frame.']
+].map(([k,t])=>plate(k,t,k==='F3'?'<div class=roll><span>63</span><strong>64</strong><span>65</span></div>':'<a href="'+src(k)+'">'+pic(k)+'</a>')).join('')
+for(const [id,title,l,r,note] of [
+['O1','The datum',['D0','Small square'],['D1','Enamel cube'],'Use the cube when its shadow demonstrates the light. Keep the square for a precise point and the full stop for a value.'],
+['O2','The instruments',['M0','Line drawing'],['B4','Machined metal'],'Keep the material study as a supporting image. The brushed dial and stepped blocks show how the surfaces respond to light.'],
+['O3','The profile',['B2','Two dark profiles'],['B2','One dark profile'],'Limit the board to one dark side view of the car. Switching to the overhead view reveals the canopy width. The cast shadow is a separate study of the floor.']
+])document.querySelector('#pairs').innerHTML+='<section><b>'+id+'</b><h2>'+title+'</h2><article>'+[l,r].map(([k,t],i)=>plate(id==='O3'?(i?'B2 / F1':'B2 / E3'):k,t,pic(k)+(id==='O3'?(i?'<img style="aspect-ratio:2.33;object-fit:cover;object-position:50% 83%" src="'+src('F1')+'" alt="Plan detail">':'<img style="aspect-ratio:2.33;object-fit:cover" src="../references/midjourney-round-1/keep/E3-light-instrument.png" alt="Rim light">'):''))).join('')+'</article><p>'+note+'</p></section>'
+</script></html>

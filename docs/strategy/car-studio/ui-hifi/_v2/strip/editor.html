@@ -1,0 +1,87 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Inter+Tight:wght@600&family=Martian+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=block" rel="stylesheet">
+<style>
+:root{--void:#050506;--carbon:#0E0F11;--graphite:#2A2C30;--alloy:#8B8F96;--bone:#E6E7E9;--datum:#FF4F12}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:390px;height:844px;background:var(--void);color:var(--bone);overflow:hidden;font-family:'Inter Tight',sans-serif;font-weight:600}
+.mono{font-family:'Martian Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--alloy);font-weight:400}
+.bc{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase}
+.num{font-family:'Barlow Condensed';font-weight:800;font-style:italic}
+.status{height:47px;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font-size:16px;font-family:'Inter Tight';color:var(--bone)}
+.abs{position:absolute}
+.tk{position:absolute;width:5px;height:5px;border:1px solid var(--bone)}
+.sprk{position:absolute;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,var(--graphite) 0 4px,transparent 4px 12px)}
+.tape{position:relative;height:44px;background:
+ repeating-linear-gradient(90deg,var(--alloy) 0 1px,transparent 1px 8px) bottom/100% 8px no-repeat,
+ repeating-linear-gradient(90deg,var(--bone) 0 1px,transparent 1px 40px) bottom/100% 16px no-repeat}
+.dash{border-top:1px dashed var(--graphite)}
+.tb{position:absolute;left:16px;right:16px;height:56px;display:flex;border:1px solid var(--bone)}
+.tb .d{flex:6;display:flex;align-items:center;padding-left:22px;position:relative;color:var(--bone)}
+.tb .a{flex:4;background:var(--bone);color:#050506;display:flex;align-items:center;justify-content:center;gap:8px;font-size:22px;border-left:1px solid var(--bone)}
+</style></head><body><div id="ph" style="position:relative;width:390px;height:844px;overflow:hidden">
+<div class="status"><span>9:41</span><span class="mono" style="color:var(--bone)">LTE · 100%</span></div>
+<div class="abs" style="top:47px;left:16px;right:16px;height:44px;display:flex;align-items:center;justify-content:space-between">
+ <span class="bc" style="font-size:15px;color:var(--alloy)">← STRIP</span>
+ <span class="mono">FRAME 07 · SEDAN RED</span>
+ <span class="bc" style="font-size:15px">EXPORT</span>
+</div>
+<!-- frame on strip -->
+<div class="abs" style="top:100px;left:0;right:0;height:318px;background:var(--void)">
+ 
+ <div class="abs mono" style="top:22px;left:16px;font-size:8px">07</div>
+ <div class="abs mono" style="top:22px;right:16px;font-size:8px">FRAME LOCKED</div>
+ <div class="abs" style="top:36px;left:16px;right:16px;bottom:36px;background:var(--graphite)">
+  <div class="tk" style="top:-3px;left:-3px"></div><div class="tk" style="top:-3px;right:-3px"></div>
+  <div class="tk" style="bottom:-3px;left:-3px"></div><div class="tk" style="bottom:-3px;right:-3px"></div>
+  <div class="abs" style="left:0;right:0;top:178px" ><div class="dash"></div></div>
+  <div class="abs" style="left:18px;width:322px;top:160px;height:38px;background:radial-gradient(closest-side,rgba(5,5,6,.85),rgba(5,5,6,.35) 70%,rgba(5,5,6,0))"></div><div class="abs" style="left:40px;width:290px;top:168px;height:14px;background:radial-gradient(closest-side,rgba(5,5,6,1),rgba(5,5,6,0))"></div>
+  <img src="../../img/cutout-front34.png" class="abs" style="left:14px;width:330px;top:22px;height:160px;object-fit:contain">
+  <div class="abs mono" style="left:8px;top:184px;font-size:8px">GROUND Y 0</div>
+  <!-- shadow softness measure -->
+  <div class="abs" style="left:18px;width:322px;top:204px;height:10px;border-left:1px solid var(--alloy);border-right:1px solid var(--alloy)"><div style="border-top:1px dashed var(--alloy);margin-top:4px"></div></div>
+  <div class="abs mono" style="left:18px;width:322px;text-align:center;top:220px;font-size:8px;color:var(--bone)">SPREAD 322 PX · SOFTNESS 64</div>
+ </div>
+</div>
+<!-- control strip -->
+<div class="abs" style="top:436px;left:16px;right:16px;display:flex;justify-content:space-between">
+ <span class="bc" style="font-size:17px;color:var(--alloy)">SCENE</span>
+ <span class="bc" style="font-size:17px;border-bottom:2px solid var(--bone);padding-bottom:6px">SHADOW</span>
+ <span class="bc" style="font-size:17px;color:var(--alloy)">LIGHT</span>
+ <span class="bc" style="font-size:17px;color:var(--alloy)">REFLECTION</span>
+</div>
+<div class="abs dash" style="top:468px;left:16px;right:16px"></div>
+<div class="abs" style="top:500px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start">
+ <div><div style="font-size:13px;color:var(--alloy)">Softness</div>
+  <div class="mono" style="margin-top:8px">WAS 52 · Δ +12</div><div class="mono" style="margin-top:6px">PASS 02 / 03</div></div>
+ <div style="display:flex;align-items:baseline;gap:14px">
+  <span class="num" style="font-size:30px;color:var(--graphite)">63</span>
+  <span class="num" style="font-size:96px;line-height:.85">64</span>
+  <span class="num" style="font-size:30px;color:var(--graphite)">65</span>
+ </div>
+</div>
+<!-- tape ruler -->
+<div class="abs" style="top:662px;left:0;right:0;height:84px;overflow:hidden">
+ <div class="abs" style="left:-317px;width:809px;top:20px;height:44px" >
+  <div class="tape" style="width:100%"></div>
+ </div>
+ <div class="abs" style="top:20px;left:0;width:900px;transform:translateX(-73px)">
+  <div class="mono" style="position:absolute;left:0;top:0;display:flex;font-size:8px">
+  </div>
+ </div>
+ <div id="lab"></div>
+ <div class="abs" style="left:194px;top:16px;width:2px;height:54px;background:var(--bone)"></div><div class="abs mono" style="left:183px;top:2px;width:24px;text-align:center;font-size:8px;color:var(--bone)">64</div>
+ <div class="abs" style="left:0;width:110px;top:0;bottom:0;background:linear-gradient(90deg,var(--void),rgba(5,6,6,0))"></div>
+ <div class="abs" style="right:0;width:110px;top:0;bottom:0;background:linear-gradient(270deg,var(--void),rgba(5,6,6,0))"></div>
+ <div class="abs mono" style="left:16px;bottom:0;font-size:8px">◂ SCRUB</div>
+ <div class="abs mono" style="right:16px;bottom:0;font-size:8px">0–100 · 1/TICK</div>
+</div>
+<div class="tb" style="top:768px">
+ <div class="d mono" style="color:var(--bone);font-size:10px"><span style="position:absolute;left:8px;top:8px;width:6px;height:6px;background:var(--datum)"></span>Δ SOFTNESS 52 → 64</div>
+ <div class="a bc">APPLY <span>→</span></div>
+</div>
+
+<script>
+// labels every 40px = 5 units; center 195 => value 64
+const L=document.getElementById('lab');for(let v=0;v<=100;v+=5){const x=195+(v-64)*8;if(x<30||x>360||Math.abs(x-195)<12)continue;const d=document.createElement('div');d.className='abs mono';d.style.cssText=`left:${x-10}px;top:4px;width:20px;text-align:center;font-size:8px;color:${v%10?'#2A2C30':'#8B8F96'}`;d.textContent=v;L.appendChild(d)}
+</script>
+</div></body></html>

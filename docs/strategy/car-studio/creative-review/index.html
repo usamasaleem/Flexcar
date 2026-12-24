@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telemetry v2 • Joint creative review</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Martian+Mono:wdth,wght@75,400&family=Instrument+Serif:ital@1&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#050506;color:#e6e7e9;max-width:1320px;margin:auto;padding:30px 5vw 60px;font:16px/1.55 system-ui}
+header,footer,.meta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer,small,th,.meta,.cap{font:400 11px/1.6 'Martian Mono',monospace;font-stretch:condensed;letter-spacing:.12em;text-transform:uppercase;color:#bbbfc5}
+header,footer,section{border-top:1px dashed #55585e;padding-top:18px}
+a{color:#e6e7e9;text-decoration-thickness:1px;text-underline-offset:5px}
+a:hover{color:white}
+h1,h2,h3{font:700 clamp(48px,7vw,88px)/.98 'Barlow Condensed',sans-serif;letter-spacing:-.025em;text-transform:uppercase;text-wrap:balance}
+h1{font-size:min(10vw,128px);margin-top:34px}h3{font-size:clamp(28px,3vw,42px);margin:14px 0}
+h2{margin:24px 0 32px}
+em{font:italic .32em 'Instrument Serif',serif;letter-spacing:0;text-transform:none;white-space:nowrap}
+p{max-width:63ch;color:#bec2c9;text-wrap:pretty}
+p+p{margin-top:14px}
+b{color:#e6e7e9;font-weight:600}
+.hero{position:relative;background:black;isolation:isolate;padding:3.4vw;margin:32px 0 12px;overflow:hidden}
+.hero img{position:absolute;right:0;top:0;height:100%;width:53%;object-fit:cover;object-position:50% 72%;z-index:-1}
+.score{font:italic 800 min(21vw,280px)/.95 'Barlow Condensed',sans-serif;letter-spacing:.005em;margin:5px 0 16px}
+.score span{font-size:.22em;color:#8b8f96;letter-spacing:0}
+.hero p{max-width:47%;font-size:clamp(16px,1.6vw,22px)}
+section,footer{margin-top:clamp(60px,7vw,100px)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:3vw}
+.three{grid-template-columns:repeat(3,1fr);gap:20px}
+table{width:100%;border-collapse:collapse;margin:30px 0}
+td,th{text-align:right;padding:10px 0;border-bottom:1px solid #2a2c30}
+th:first-child{text-align:left}td{font:italic 800 32px/1 'Barlow Condensed';width:16%}
+tfoot td{font-size:48px}
+img{display:block;width:100%}
+.crop{overflow:hidden;aspect-ratio:393/310}
+.crop img{transform:translateY(-44.25%)}
+.strip{margin:32px 0 16px}
+.strip img{height:clamp(215px,27vw,350px);object-fit:cover;object-position:center 75%}
+figcaption{margin-top:12px;color:#bfc3ca;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:3vw;border-top:1px solid #2a2c30;padding:24px 0}
+.row h3{margin:0}
+.lead{font:italic clamp(29px,3.3vw,46px)/1.1 'Instrument Serif',serif;color:#e6e7e9;max-width:36ch;margin:32px 0}
+@media(max-width:720px){
+body{padding:18px 18px 42px}header,footer,small,th,.meta,.cap{font-size:10px;letter-spacing:.055em}
+.grid,.row{grid-template-columns:1fr;gap:24px}.row{gap:10px}h1{font-size:17vw}em{display:block;font-size:32px;margin-top:8px}
+.hero{padding:22px 12px 18px}.hero img{height:200px;width:56%;object-position:55% 68%}.score{font-size:28vw;margin-bottom:52px}.hero p{max-width:none}.score span{color:#e6e7e9}.hero small{position:relative}
+.strip img{height:auto;max-height:365px}.crop{max-width:420px;margin:auto}
+td{font-size:26px;width:14%}th:first-child{padding-right:5px}footer{align-items:start;flex-direction:column}
+}
+</style></head><body>
+<header><span>Car Studio &nbsp; / &nbsp; Creative review</span><span>15 Dec 2026</span><a href="#brief">Read the brief ↓</a></header>
+<h1>Telemetry&nbsp;v2 <em>Editing is calibration.</em></h1>
+<div class="hero"><img src="../references/astra-round-1/keep/D1.png" alt="An orange cube on engraved axes beside a wheel, casting a long shadow">
+<small>Joint assessment</small><div class="score">79<span> / 100</span></div>
+<p><b>Ready to choose a direction.</b> Before expanding beyond Shadow, prove that the numbers stay honest and the car stays readable.</p></div>
+<div class="meta"><span>D1 &nbsp; / &nbsp; The cube shows where the light falls.</span><span>Target &nbsp; 90</span></div>
+<section><small>01 &nbsp; / &nbsp; Independent readings</small>
+<h2>Same score, different concerns</h2>
+<div class="grid"><article><small>GPT-6.3 Astra &nbsp; / &nbsp; Product &amp; composition</small><h3>Can I trust the number?</h3>
+<p>The cube’s shadow tells me where the light comes from. A ruler labelled 1.4 m tells me much more than a single photograph can support without a scale reference. Every number needs an answer to “How do you know?”</p></article>
+<article><small>Claude Opus 5.5 Low &nbsp; / &nbsp; Type &amp; originality</small><h3>Does it survive a different task?</h3>
+<p>The rolling sequence holds together at 64%. All three studies use the same sedan, crop and labels. An environment list, a comparison and an export summary would expose how much of the identity depends on a single large number.</p></article></div>
+<table aria-label="Final weighted scores"><thead><tr><th>Criterion</th><th>Astra</th><th>Opus</th><th>Max</th></tr></thead><tbody>
+<tr><th>Originality</th><td>16</td><td>15</td><td>20</td></tr>
+<tr><th>Visual coherence</th><td>17</td><td>18</td><td>20</td></tr>
+<tr><th>Type &amp; composition</th><td>16</td><td>15</td><td>20</td></tr>
+<tr><th>Premium automotive</th><td>13</td><td>13</td><td>15</td></tr>
+<tr><th>Mobile potential</th><td>11</td><td>11</td><td>15</td></tr>
+<tr><th>System scalability</th><td>6</td><td>7</td><td>10</td></tr>
+</tbody><tfoot><tr><th>Weighted total</th><td>79</td><td>79</td><td>100</td></tr></tfoot></table>
+<div class="grid"><p><b>What changed during review.</b> Opus initially scored 73 from the image files. Astra pointed to the offset wheel, the wide contour study and the typeset 63–64–65 sequence. After reviewing the assembled board and existing screens, Opus raised originality by one, typography by three and mobile potential by two.</p>
+<p><b>Why the previous scores were higher.</b> The earlier 91–92 ratings judged three treatments of one screen. This review asks whether the direction can carry a whole editing workflow. Both scores are design judgments. No one has tested the gestures with users.</p></div></section>
+<section><small>02 &nbsp; / &nbsp; Shared findings</small><h2>Follow the light to the floor</h2>
+<div class="grid strip"><figure><img src="../references/astra-round-1/keep/B1.png" alt="A silver tread print crossed by an orange line"><figcaption><b>B1 / Contact.</b> One line identifies a section of tread. It cannot establish peak pressure. Keep that distinction wherever a mark looks scientific.</figcaption></figure>
+<figure><img src="../references/astra-round-1/keep/F1.png" alt="Silver coupe from above with dimensional lines"><figcaption><b>F1 / Plan.</b> The wet shoulder catches the key light. The square near the tail has a weaker connection to the angle at the nose. Tie a marker to the property it controls.</figcaption></figure></div>
+<p class="lead">A softer shadow should still leave the tyre planted on the floor.</p>
+<div class="grid"><p><b>Keep.</b> The original poster isolates a lit car and a dominant value. Round 2 adds a physical reason for the accent. The cube catches light, the section crosses rubber and the contour follows the body. These relationships distinguish Telemetry from a generic dashboard.</p>
+<p><b>Challenge.</b> A dark luxury car can hide errors in the mask, paint or shadow. Judge the edit on an ordinary coloured sedan as well. Hold the dense contact beneath each tyre while the outer shadow softens. Check the real paint against the monochrome proof.</p></div>
+</section>
+<section><small>03 &nbsp; / &nbsp; Open disagreement</small><h2>Where the instrument takes over</h2>
+<div class="grid three">
+<figure><div class="crop"><img src="../ui-exploration/gallery/A.png" alt="Existing Bench ruler detail"></div><figcaption><b>A / Bench.</b> The clearest mapping between a finger and a value. A useful control for judging whether a more distinctive idea earns its complexity.</figcaption></figure>
+<figure><div class="crop"><img src="../ui-exploration/gallery/B.png" alt="Existing Sector dial detail"></div><figcaption><b>B / Sector.</b> Astra would retain the material experiment if the rim helps users adjust the value. Opus would retire it because the half-circle reads as a speedometer.</figcaption></figure>
+<figure><div class="crop"><img src="../ui-exploration/gallery/C.png" alt="Existing Roll numeral detail"></div><figcaption><b>C / Roll.</b> The strongest link to the reference. A second scale may compete with the digits. Ask someone to move exactly one step without explaining either gesture.</figcaption></figure>
+</div>
+<p class="lead">Can the user actually land on 65?</p>
+<div class="grid"><p><b>Opus</b> questions whether the ghost numbers promise precision that a finger cannot deliver. <b>Astra</b> would keep them if a one-step action reliably reaches each value.</p><p>We agree that neighbours must be reachable. At the ends of the range, omit the impossible neighbour. If the control moves in larger steps, show the true next setting or leave the outline out.</p></div>
+</section>
+<section id="brief"><small>04 &nbsp; / &nbsp; Proposed brief · awaiting approval</small><h2>One study, five values</h2>
+<p class="lead">Help a seller soften a shadow without making the car float or changing its paint.</p>
+<div class="row"><h3>01 / Hold the frame</h3><p>After selection, test one existing Shadow direction at phone size. Keep Frame 07, the unbadged graphite sedan, 34° key, Before / After and the same tools and Apply action. Use the existing 1179 × 2556 comparison size. Keep the car and tyre contacts visible throughout the adjustment.</p></div>
+<div class="row"><h3>02 / Test the type</h3><p>Put 0, 9, 64, 99 and 100% on one sheet of the chosen study. Check the longest label, metres, kelvin, degrees and signed EV. Keep Barlow Condensed 800 italic for values, 700 upright for words and Martian Mono at 10 pt or larger for labels. Keep the unit attached and the active value stable as digits change. Reserve Instrument Serif italic for one optional note.</p></div>
+<div class="row"><h3>03 / Define the signal</h3><p>Test one 6 px orange square at the active adjustment. Try removing it while browsing. Keep selection legible through weight and a rule. Preserve the generous black space of editorial plates. Seek approval to relax the 70% empty-space rule in dense working states.</p></div>
+<div class="row"><h3>04 / Check the claims</h3><p>Treat existing values as sample copy. Keep 64% as a control setting. Require a known scale before displaying metres and a defined quality metric before claiming 98% edges. Otherwise propose relative length and a plain status such as “Background removed”. Distinguish the chosen light angle from a measurement of the source photo.</p></div>
+<div class="row"><h3>05 / Decide what passes</h3><p>At actual size, identify the active tool and value in one second. Move one step, reverse it and recover 64. Reject clipping, false neighbours, missing tyre contact or a paint change in the listing view. Only after these checks, assess the same hierarchy in Scene, Compare and Export before rescoring the system.</p></div>
+<p><b>Decision requested.</b> Choose the study to test and approve or amend this brief. The proposed exceptions for orange, spacing and proof colour remain open. No concept has been selected.</p>
+</section>
+<footer><span>Astra × Opus Low &nbsp; / &nbsp; Orca · One review cycle</span><a href="https://car-studio-telemetry-r2.vercel.app/">Round 2 ↗</a><a href="https://car-studio-telemetry-ui.vercel.app/">Existing studies ↗</a><a href="#">Top ↑</a></footer>
+</body></html>

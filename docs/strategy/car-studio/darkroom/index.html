@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Car Studio — Darkroom · Concept Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dev:#0B0A09;      /* developer black */
+  --tray:#161411;     /* tray / light-table off */
+  --selenium:#2E2A25; /* selenium toned shadow */
+  --fixer:#8C857A;    /* fixer grey */
+  --baryta:#CFC8BA;   /* baryta paper grey */
+  --fibre:#EEEAE1;    /* fibre-paper white */
+  --safe:#D2301E;     /* safelight red */
+  --disp:'Archivo',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --hand:'Caveat Brush',cursive;
+  --print:grayscale(1) sepia(.18) contrast(1.08) brightness(.96);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--dev);color:var(--fibre)}
+body{width:1600px;font-family:var(--disp);font-stretch:100%;-webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden}
+img{display:block}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.hand{font-family:var(--hand);font-weight:400;letter-spacing:0;text-transform:none}
+.cond{font-stretch:62%;font-weight:850;font-style:italic;letter-spacing:-.01em;line-height:.84;text-transform:uppercase}
+.dim{color:var(--fixer)}
+.red{color:var(--safe)}
+.print{filter:var(--print)}
+
+/* film edge rail */
+.rail{height:34px;display:flex;align-items:center;gap:0;position:relative;overflow:hidden;color:#6f6a61}
+.rail .holes{position:absolute;inset:0;display:flex;gap:14px;align-items:center;padding-left:9px}
+.rail .holes i{display:block;width:14px;height:10px;border-radius:2.5px;background:#1d1b18;flex:none}
+.rail .code{position:relative;z-index:2;display:flex;gap:120px;padding-left:60px;white-space:nowrap}
+.rail .code span{background:var(--dev);padding:0 10px}
+
+/* section frame */
+section{position:relative;padding:0 64px}
+.sec-head{display:grid;grid-template-columns:240px 1fr auto;align-items:end;padding:52px 0 22px;border-bottom:1px solid #2a2722;margin-bottom:32px}
+.sec-head .n{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--fixer)}
+.sec-head .n b{color:var(--fibre);font-weight:500}
+.sec-head h2{font-size:15px;font-weight:600;letter-spacing:.02em;text-transform:none}
+.sec-head .fr{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#5c574f}
+.cropmark{position:absolute;width:14px;height:14px;border-color:var(--fibre);border-style:solid;border-width:0}
+.cm-tl{border-top-width:1px;border-left-width:1px}.cm-tr{border-top-width:1px;border-right-width:1px}
+.cm-bl{border-bottom-width:1px;border-left-width:1px}.cm-br{border-bottom-width:1px;border-right-width:1px}
+
+/* grease pencil svg */
+.gp{position:absolute;overflow:visible;pointer-events:none}
+.gp use{fill:none;stroke:var(--fibre);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:.94}
+.gp.r use{stroke:var(--safe)}
+
+/* ============ COVER ============ */
+.cover{height:1000px;position:relative;padding:0}
+.cover .topbar{display:flex;justify-content:space-between;align-items:center;padding:28px 64px 0;color:var(--fixer)}
+.cover .topbar .brand{font-stretch:62%;font-weight:800;font-style:italic;font-size:22px;letter-spacing:.02em;color:var(--fibre);text-transform:uppercase}
+.strip{position:absolute;left:0;right:0;top:150px;height:560px;overflow:hidden;background:var(--dev)}
+.strip img{position:absolute;left:-20px;top:-360px;width:1640px;filter:grayscale(1) sepia(.22) contrast(1.25) brightness(1.25)}
+.strip .bands{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr)}
+.strip .bands div{position:relative;border-right:1px solid rgba(11,10,9,.55)}
+.strip .bands div span{position:absolute;top:18px;left:16px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:rgba(238,234,225,.75)}
+.cover .rail-top{position:absolute;top:110px;left:0;right:0}
+.cover .rail-bot{position:absolute;top:716px;left:0;right:0}
+.cover h1{position:absolute;left:58px;top:742px;font-size:236px;color:var(--fibre)}
+.cover h1 .s{color:#4a463f}
+.cover .tag{position:absolute;left:858px;top:800px;font-size:64px;color:var(--fibre);transform:rotate(-4deg)}
+.cover .meta{position:absolute;right:64px;top:780px;width:330px;color:var(--baryta);font-size:15px;line-height:1.5}
+.cover .meta .mono{color:var(--fixer);display:block;margin-bottom:12px}
+.cover .foot{position:absolute;left:64px;right:64px;bottom:30px;display:flex;justify-content:space-between;color:#5c574f}
+
+/* ============ 01 CONCEPT ============ */
+.concept{display:grid;grid-template-columns:240px 1fr 420px;gap:0}
+.concept .big{font-size:84px;font-stretch:72%;font-weight:700;line-height:1.06;letter-spacing:-.015em;text-transform:none}
+.concept .big .s{color:#5b5750}
+.concept .note{position:relative;margin-top:30px;font-size:17px;line-height:1.55;color:var(--baryta);max-width:640px}
+.chem{display:grid;grid-template-columns:repeat(5,1fr);margin-top:56px;border-top:1px solid #2a2722;grid-column:2/4}
+.chem div{padding:18px 18px 0 0;border-right:1px solid #2a2722;margin-right:18px}
+.chem div:last-child{border-right:0}
+.chem .mono{color:var(--fixer);font-size:10px}
+.chem h4{font-size:30px;font-stretch:62%;font-weight:800;font-style:italic;text-transform:uppercase;margin:10px 0 6px}
+.chem p{font-size:13px;line-height:1.45;color:var(--fixer)}
+.chem p b{color:var(--fibre);font-weight:500}
+.principles{padding-left:40px;border-left:1px solid #2a2722}
+.principles li{list-style:none;padding:0 0 22px}
+.principles li .mono{color:var(--fixer)}
+.principles li p{font-size:15px;line-height:1.45;color:var(--baryta);margin-top:6px}
+.principles li p b{color:var(--fibre);font-weight:600}
+
+/* ============ 02 MOODBOARD ============ */
+.lighttable{position:relative;height:800px;background:#12100e}
+.lt-item{position:absolute;background:#0d0c0a}
+.lt-item img{width:100%;height:100%;object-fit:cover}
+.lt-cap{position:absolute;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#6f6a61;text-transform:uppercase;white-space:nowrap}
+.contact{position:absolute;left:0;top:0;width:900px;padding:14px 0;background:#070706}
+.contact .row{display:flex;gap:10px;padding:0 14px}
+.contact .fr{flex:1;height:200px;position:relative;overflow:hidden;background:#000}
+.contact .fr img{width:100%;height:100%;object-fit:cover;filter:var(--print)}
+.contact .edge{display:flex;justify-content:space-between;padding:6px 18px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#8a6b3a}
+.swatch{position:absolute;width:150px;height:150px}
+.sw-grain{background:#3a3630}
+.sw-paper{background:#EEEAE1}
+.sw-base{background:linear-gradient(90deg,#1a1410,#2b2017)}
+
+/* ============ 03 TYPE + 04 COLOUR ============ */
+.spec-row{display:grid;grid-template-columns:170px 1fr;border-bottom:1px solid #22201c;padding:18px 0;align-items:end}
+.spec-row .mono{color:var(--fixer);font-size:10px;line-height:1.7}
+.spec-row .mono b{color:var(--fibre);font-weight:500}
+.numeral{position:relative;height:262px}
+.numeral .n{position:absolute;left:0;top:10px;font-size:280px;color:var(--fibre)}
+.numeral .ghost{position:absolute;left:0;font-size:280px;color:transparent;-webkit-text-stroke:1px #3a362f}
+.palette{display:flex;height:300px;margin-top:4px}
+.palette .chip{position:relative;height:100%;border-right:1px solid rgba(0,0,0,.25)}
+.palette .chip .lbl{position:absolute;left:14px;bottom:14px;right:10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;line-height:1.6}
+.palette .chip .pct{position:absolute;left:14px;top:12px;font-stretch:62%;font-style:italic;font-weight:850;font-size:44px;line-height:1}
+
+/* wedge */
+.wedge div{position:relative;border-bottom:1px solid rgba(0,0,0,.3)}
+.wedge .pct{position:absolute;left:14px;top:8px;font-stretch:62%;font-style:italic;font-weight:850;font-size:40px;line-height:1}
+.wedge .pct:after{content:"%";font-size:.45em;margin-left:2px}
+.wedge .lbl{position:absolute;left:92px;top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;line-height:1.6}
+.wedge div:first-child .lbl{top:auto;bottom:14px}
+/* ============ 05 IMAGERY ============ */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative}
+.ba .pane{position:relative;height:390px;overflow:hidden;background:#000}
+.ba .pane .lab{position:absolute;left:18px;top:16px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--baryta);text-transform:uppercase}
+.sweep{position:absolute;inset:0;background:
+  radial-gradient(60% 55% at 42% 18%,rgba(238,234,225,.30),rgba(238,234,225,0) 70%),
+  linear-gradient(180deg,#24211d 0%,#12110f 58%,#0b0a09 59%,#151310 100%)}
+.light-notes{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:28px;border-top:1px solid #2a2722}
+.light-notes div{padding:18px 24px 0 0}
+.light-notes h5{font-size:22px;font-stretch:62%;font-weight:800;font-style:italic;text-transform:uppercase;margin:8px 0 6px}
+.light-notes p{font-size:13px;line-height:1.5;color:var(--fixer)}
+
+/* ============ 06 COMPOSITION ============ */
+.comp{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.comp .d{height:240px;background:#100f0d;position:relative}
+.comp h5{font-size:22px;font-stretch:62%;font-weight:800;font-style:italic;text-transform:uppercase;margin:18px 0 6px}
+.comp p{font-size:13px;line-height:1.5;color:var(--fixer);max-width:420px}
+
+/* ============ 07 PHONES ============ */
+.phones{position:relative;height:930px}
+.phone{position:absolute;width:390px;height:844px;border-radius:56px;background:#050505;padding:10px;box-shadow:0 0 0 1px #2c2925,0 60px 120px rgba(0,0,0,.7)}
+.scr{position:relative;width:370px;height:824px;border-radius:46px;overflow:hidden;background:var(--dev)}
+.sb{display:flex;justify-content:space-between;padding:18px 30px 0;font-family:-apple-system,'SF Pro Text',sans-serif;font-size:15px;font-weight:600;color:var(--fibre)}
+.sb .ic{display:flex;gap:6px;align-items:center}
+.sb .ic i{display:block;background:var(--fibre)}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000}
+.appbar{display:flex;justify-content:space-between;align-items:center;padding:20px 22px 10px;color:var(--baryta)}
+.appbar .mono{font-size:10px}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:130px;height:5px;border-radius:3px;background:var(--fibre);opacity:.8}
+.tabs{display:flex;gap:0;padding:0 22px;border-bottom:1px solid #26231f}
+.tabs div{flex:1;padding:12px 0 10px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#6f6a61;position:relative}
+.tabs div.on{color:var(--fibre)}
+.tabs div.on:after{content:"";position:absolute;left:0;right:12px;bottom:-1px;height:2px;background:var(--fibre)}
+.ts{display:grid;grid-template-columns:repeat(7,1fr);height:86px;margin:0 22px;position:relative}
+.ts div{position:relative;overflow:hidden;border-right:1px solid #0b0a09}
+.ts div span{position:absolute;bottom:4px;left:5px;font-family:var(--mono);font-size:8.5px;color:var(--fibre);letter-spacing:.05em}
+.btn-fix{display:flex;align-items:center;justify-content:center;height:52px;background:var(--fibre);color:var(--dev);font-family:var(--mono);font-size:12px;letter-spacing:.16em;font-weight:600;text-transform:uppercase}
+.btn-ghost{display:flex;align-items:center;justify-content:center;height:52px;border:1px solid #3a362f;color:var(--baryta);font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.ps{position:absolute;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#6f6a61;text-transform:uppercase}
+
+/* ============ 08 SIGNATURES ============ */
+.sig{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.sig .cell{height:250px;background:#100f0d;position:relative;overflow:hidden}
+.sig h5{font-size:22px;font-stretch:62%;font-weight:800;font-style:italic;text-transform:uppercase;margin:16px 0 6px}
+.sig p{font-size:13px;line-height:1.45;color:var(--fixer)}
+.endrail{margin-top:56px}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- shared grease pencil shapes -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <path id="circ" vector-effect="non-scaling-stroke" d="M34 22 C 86 2, 176 8, 190 46 C 200 78, 140 98, 88 95 C 34 92, 4 72, 12 45 C 18 24, 56 12, 104 11"/>
+    <path id="cross" vector-effect="non-scaling-stroke" d="M10 10 L 92 90 M 88 8 C 60 40, 34 66, 12 92"/>
+    <path id="tick" vector-effect="non-scaling-stroke" d="M8 52 C 20 62, 28 74, 36 88 C 52 56, 72 30, 96 8"/>
+    <path id="arrow" vector-effect="non-scaling-stroke" d="M6 60 C 60 52, 120 40, 186 20 M 160 10 L 188 20 L 168 42"/>
+    <path id="uline" vector-effect="non-scaling-stroke" d="M4 12 C 60 6, 140 4, 196 10 C 150 14, 90 18, 40 20"/>
+  </defs>
+</svg>
+
+<!-- ===================== COVER ===================== -->
+<header class="cover">
+  <div class="topbar">
+    <div class="brand">Car Studio</div>
+    <div class="mono">Direction B / Darkroom</div>
+    <div class="mono">Concept board · Dec 2026</div>
+  </div>
+
+  <div class="rail rail-top mono" style="font-size:10px">
+    <div class="holes"></div>
+    <div class="code"><span>CS 400 ▸ 14</span><span>14A</span><span>CAR STUDIO SAFETY FILM</span><span>▸ 15</span><span>15A</span><span>CS 400 ▸ 16</span><span>16A</span></div>
+  </div>
+
+  <div class="strip">
+    <img src="../img/revealed-side.png" alt="">
+    <div class="bands">
+      <div style="backdrop-filter:brightness(0.18)"><span>2s</span></div>
+      <div style="backdrop-filter:brightness(0.32)"><span>4s</span></div>
+      <div style="backdrop-filter:brightness(0.5)"><span>6s</span></div>
+      <div style="backdrop-filter:brightness(0.72)"><span>8s</span></div>
+      <div style="backdrop-filter:brightness(0.95)"><span>12s</span></div>
+      <div style="backdrop-filter:brightness(1.22)"><span>16s</span></div>
+      <div style="backdrop-filter:brightness(1.6)"><span>24s</span></div>
+    </div>
+    <svg class="gp" style="left:1136px;top:2px;width:104px;height:54px" viewBox="0 0 200 100" preserveAspectRatio="none"><use href="#circ"/></svg>
+    <div class="mono" style="position:absolute;left:1246px;top:20px;color:var(--fibre)">◂ Selected</div>
+    <!-- crop marks on the print -->
+    <div class="cropmark cm-tl" style="left:70px;top:150px"></div>
+    <div class="cropmark cm-tr" style="right:70px;top:150px"></div>
+    <div class="cropmark cm-bl" style="left:70px;bottom:40px"></div>
+    <div class="cropmark cm-br" style="right:70px;bottom:40px"></div>
+  </div>
+
+  <div class="rail rail-bot mono" style="font-size:10px">
+    <div class="holes"></div>
+    <div class="code"><span>◂ FRAME 16A</span><span>TEST STRIP · GRADE 3</span><span>F/8 · 7 STEPS</span><span>PAPER: FIBRE · WARM TONE</span><span>CS 400</span></div>
+  </div>
+
+  <h1 class="cond"><span class="s">Dev</span>elop</h1>
+  <div class="tag hand">not edit.</div>
+  <div class="meta">
+    <span class="mono">Creative direction · Darkroom</span>
+    Car Studio treated as a darkroom, not a dashboard. Every edit is a step in the print: the car is lifted from black, exposed, toned and fixed. Decisions are marked by hand, like a contact sheet on the light table.
+  </div>
+  <div class="foot mono"><span>Silver gelatin monochrome · one safelight</span><span>01 — 08</span><span>Moodboard / not a build</span></div>
+</header>
+
+<!-- ===================== 01 CONCEPT ===================== -->
+<section>
+  <div class="sec-head"><div class="n"><b>01</b> &nbsp;Concept</div><h2>Darkroom: the photo is developed, not processed</h2><div class="fr">▸ 01A</div></div>
+  <div class="concept">
+    <div class="mono dim" style="line-height:1.8">Philosophy<br>Process<br>Principles</div>
+    <div>
+      <div class="big"><span class="s">Most car apps add chrome.</span><br>We take the noise away until only the car is left.</div>
+      <p class="note">Ordinary photos arrive like latent images: the car is there, but hidden by a car park, a bad sky or a phone flash. Car Studio brings it up out of black the way a print appears in the tray. The interface uses darkroom tools that people can read at a glance: the test strip for choosing a value, the contact sheet for comparing frames, and the grease pencil for marking a decision.</p>
+    </div>
+    <ul class="principles">
+      <li><span class="mono">I · Choose, don't slide</span><p><b>Every control is a test strip.</b> You see seven real results side by side and pick one. You never drag blind.</p></li>
+      <li><span class="mono">II · Black is the material</span><p><b>The canvas is developer black</b>, not a grey UI. Light is what the app adds.</p></li>
+      <li><span class="mono">III · The hand decides</span><p><b>Selection is a grease-pencil mark</b>, never a blue highlight. Only the human gesture is loud.</p></li>
+      <li><span class="mono">IV · One safelight</span><p><b>Red appears only while the app is working.</b> If it's lit, don't touch.</p></li>
+    </ul>
+    <div class="chem">
+      <div><span class="mono">Bath 1 · Expose</span><h4>Import</h4><p>The phone photo is the negative. <b>Auto-level</b> on the way in.</p></div>
+      <div><span class="mono">Bath 2 · Develop</span><h4>Lift</h4><p><b>Background removal</b> pulls the car out of its surroundings.</p></div>
+      <div><span class="mono">Bath 3 · Stop</span><h4>Place</h4><p>Choose an <b>environment</b>: sweep, concrete, wet asphalt, dusk.</p></div>
+      <div><span class="mono">Bath 4 · Tone</span><h4>Light</h4><p><b>Shadow and key light</b> are chosen on stepped strips.</p></div>
+      <div><span class="mono">Bath 5 · Fix</span><h4>Print</h4><p>Export from a <b>contact sheet</b>. Marked frames get printed.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 02 MOODBOARD ===================== -->
+<section>
+  <div class="sec-head"><div class="n"><b>02</b> &nbsp;Moodboard</div><h2>The light table: prints, crops, chemistry, surfaces</h2><div class="fr">▸ 02A</div></div>
+  <div class="lighttable">
+    <!-- contact sheet -->
+    <div class="contact" style="left:0;top:0">
+      <div class="edge"><span>CS 400</span><span>▸ 21</span><span>21A</span><span>▸ 22</span><span>22A</span><span>▸ 23</span></div>
+      <div class="row">
+        <div class="fr"><img src="../img/rain-overhead.png" alt=""></div>
+        <div class="fr"><img src="../img/shadowed-performance-car.png" alt=""></div>
+        <div class="fr"><img src="../img/taillight-in-mist.png" alt="" style="filter:grayscale(1) sepia(.2) contrast(1.1)"></div>
+        <div class="fr"><img src="../img/covered-side.png" alt="" style="object-position:30% 50%"></div>
+      </div>
+      <div class="edge"><span>21</span><span>22</span><span>23</span><span>24</span><span>CAR STUDIO SAFETY FILM</span><span>25</span></div>
+      <div class="row">
+        <div class="fr"><img src="../img/future-tourer.png" alt="" style="object-position:30% 50%"></div>
+        <div class="fr"><img src="../img/side-grey.png" alt="" style="object-position:20% 60%"></div>
+        <div class="fr"><img src="../img/interior.png" alt=""></div>
+        <div class="fr"><img src="../img/orange-motion.png" alt=""></div>
+      </div>
+      <div class="edge"><span>▸ 25</span><span>25A</span><span>▸ 26</span><span>26A</span><span>▸ 27</span><span>27A</span></div>
+      <!-- marks on the contact sheet -->
+      <svg class="gp" style="left:222px;top:22px;width:224px;height:226px" viewBox="0 0 200 100" preserveAspectRatio="none"><use href="#circ"/></svg>
+      <svg class="gp" style="left:690px;top:276px;width:150px;height:150px" viewBox="0 0 100 100" preserveAspectRatio="none"><use href="#cross"/></svg>
+      <svg class="gp" style="left:470px;top:276px;width:60px;height:60px" viewBox="0 0 100 100"><use href="#tick"/></svg>
+    </div>
+    <div class="hand" style="position:absolute;left:240px;top:486px;font-size:30px;color:var(--fibre);transform:rotate(-2deg)">22 — light from above, keep the black</div>
+
+    <!-- big print, rain overhead -->
+    <div class="lt-item" style="left:940px;top:0;width:332px;height:500px"><img src="../img/rain-overhead.png" alt="" class="print"></div>
+    <div class="lt-cap" style="left:940px;top:510px">Print 21 · 8×12 · grade 3 · dodged roof</div>
+    <!-- detail crop: taillight, the safelight red is motivated -->
+    <div class="lt-item" style="left:1290px;top:0;width:182px;height:240px;overflow:hidden"><img src="../img/taillight-in-mist.png" alt="" style="width:330%;height:auto;max-width:none;margin-left:-60%;margin-top:-80%;filter:contrast(1.1)"></div>
+    <div class="lt-cap" style="left:1290px;top:250px">Detail · safelight</div>
+    <div class="lt-item" style="left:1290px;top:282px;width:182px;height:218px;overflow:hidden"><img src="../img/shadowed-performance-car.png" alt="" style="width:260%;height:auto;max-width:none;margin-left:-60%;margin-top:-50%;filter:var(--print)"></div>
+    <div class="lt-cap" style="left:1290px;top:510px">Detail · edge light</div>
+
+    <!-- swatches row -->
+    <div class="swatch sw-grain" style="left:0;top:560px;width:220px;height:200px;filter:contrast(1.4)"><div class="grain" style="opacity:.9;mix-blend-mode:normal;z-index:1"></div></div>
+    <div class="lt-cap" style="left:0;top:770px">Silver grain · ISO 400</div>
+    <div class="swatch sw-paper" style="left:240px;top:560px;width:220px;height:200px">
+      <div class="mono" style="position:absolute;left:18px;top:18px;color:#5a544b;line-height:1.7">Fibre base<br>Warm tone<br>Matt</div>
+    </div>
+    <div class="lt-cap" style="left:240px;top:770px">Fibre paper</div>
+    <div class="swatch" style="left:480px;top:560px;width:420px;height:200px;display:flex">
+      <div style="flex:1;background:#0B0A09"></div><div style="flex:1;background:#1c1916"></div><div style="flex:1;background:#36312b"></div><div style="flex:1;background:#5a544b"></div><div style="flex:1;background:#8C857A"></div><div style="flex:1;background:#b7b0a2"></div><div style="flex:1;background:#EEEAE1"></div>
+    </div>
+    <div class="lt-cap" style="left:480px;top:770px">Step wedge · 7 zones, warm</div>
+    <div class="lt-item" style="left:940px;top:560px;width:532px;height:200px;overflow:hidden"><img src="../img/covered-side.png" alt="" style="width:100%;height:auto;margin-top:-60px;filter:var(--print) brightness(.9)"></div>
+    <div class="lt-cap" style="left:940px;top:770px">Latent image · the car before it is developed</div>
+    <svg class="gp r" style="left:1360px;top:610px;width:90px;height:90px" viewBox="0 0 100 100"><use href="#tick"/></svg>
+  </div>
+</section>
+
+<!-- ===================== 03 TYPE + 04 COLOUR ===================== -->
+<section>
+  <div style="display:grid;grid-template-columns:1fr 420px;gap:64px">
+  <div>
+    <div class="sec-head" style="grid-template-columns:170px 1fr auto"><div class="n"><b>03</b> &nbsp;Typography</div><h2>Condensed numbers, typewriter edge, the hand decides</h2><div class="fr">▸ 03A</div></div>
+    <div class="spec-row" style="padding-top:0">
+      <div class="mono"><b>Value / numeral</b><br>Archivo 850 italic<br>wdth 62 · 280 px</div>
+      <div class="numeral">
+        <div class="n cond">16<span style="font-size:100px;vertical-align:top;line-height:1.4;color:var(--fixer)">s</span></div>
+        <div style="position:absolute;left:384px;top:120px;font-size:22px;font-weight:600;color:var(--fibre)">Shadow density</div>
+        <div class="mono" style="position:absolute;left:384px;top:196px;color:var(--fixer)">Exposure step 6 of 7 · grade 3</div>
+      </div>
+    </div>
+    <div class="spec-row">
+      <div class="mono"><b>Display</b><br>Archivo 850 italic<br>wdth 62 · 104 px</div>
+      <div class="cond" style="font-size:104px">Wet asphalt<span class="red" style="font-style:normal">.</span></div>
+    </div>
+    <div class="spec-row">
+      <div class="mono"><b>Headline</b><br>Archivo 700 · wdth 72<br>38 px / 0.98</div>
+      <div style="font-size:38px;font-weight:700;font-stretch:72%;line-height:.98;letter-spacing:-.01em"><span style="color:#5b5750">Your car, lifted out of the car park.</span> Placed in the right light.</div>
+    </div>
+    <div class="spec-row">
+      <div class="mono"><b>Body / UI</b><br>Archivo 400<br>16 px / 1.5</div>
+      <div style="font-size:16px;line-height:1.5;color:var(--baryta);max-width:600px">Background removed. The shadow is still drawn from your original light, so the car sits on the floor instead of floating above it. Pick a density from the strip below.</div>
+    </div>
+    <div class="spec-row">
+      <div class="mono"><b>Edge code</b><br>Plex Mono 500 · 11 px<br>+14% · caps</div>
+      <div class="mono" style="font-size:13px;color:#a58650;letter-spacing:.18em">CS 400 ▸ 16 &nbsp; 16A &nbsp; F/8 · 1/125 &nbsp; 2026-12-15 &nbsp; FRAME 16/36</div>
+    </div>
+    <div class="spec-row" style="border-bottom:0">
+      <div class="mono"><b>Grease pencil</b><br>Caveat Brush · 26–64 px<br>rotate −2° to −5°</div>
+      <div class="hand" style="font-size:52px;transform:rotate(-2deg);transform-origin:left">print this one ✕ not that</div>
+    </div>
+  </div>
+  <div>
+    <div class="sec-head" style="grid-template-columns:1fr auto"><div class="n"><b>04</b> &nbsp;Colour</div><div class="fr">▸ 04A</div></div>
+    <div class="mono dim" style="margin:-10px 0 16px;line-height:1.7">A step wedge. Height = share of the screen.</div>
+    <div class="wedge">
+      <div style="height:330px;background:#0B0A09;box-shadow:inset 0 0 0 1px #2a2722"><span class="pct" style="color:#EEEAE1">52</span><span class="lbl" style="color:#8C857A"><b style="color:#EEEAE1">Developer black · #0B0A09</b><br>Canvas, phone ground,<br>the space around the car</span></div>
+      <div style="height:102px;background:#2E2A25"><span class="pct" style="color:#EEEAE1">16</span><span class="lbl" style="color:#b7b0a2"><b style="color:#EEEAE1">Selenium · #2E2A25</b><br>Rules, inactive steps</span></div>
+      <div style="height:72px;background:#8C857A"><span class="pct" style="color:#0B0A09">11</span><span class="lbl" style="color:#0B0A09"><b>Fixer · #8C857A</b><br>Secondary text</span></div>
+      <div style="height:56px;background:#CFC8BA"><span class="pct" style="color:#0B0A09">8</span><span class="lbl" style="color:#0B0A09"><b>Baryta · #CFC8BA</b><br>Body copy</span></div>
+      <div style="height:72px;background:#EEEAE1"><span class="pct" style="color:#0B0A09">11</span><span class="lbl" style="color:#0B0A09"><b>Fibre · #EEEAE1</b><br>Type, marks, primary button</span></div>
+      <div style="height:22px;background:#D2301E"><span class="lbl" style="color:#0B0A09;top:4px"><b>Safelight · #D2301E · 1%</b></span></div>
+    </div>
+    <p style="font-size:13px;line-height:1.5;color:var(--fixer);margin-top:16px">Never pure white, never pure black: paper always carries some warmth. <span style="color:var(--fibre)">Red is light, not paint.</span> It appears only while the app is processing, or as one full stop per screen.</p>
+  </div>
+  </div>
+</section>
+
+<!-- ===================== 05 IMAGERY ===================== -->
+<section>
+  <div class="sec-head"><div class="n"><b>05</b> &nbsp;Imagery &amp; light</div><h2>From a forecourt snapshot to a print on black</h2><div class="fr">▸ 05A</div></div>
+  <div class="ba">
+    <div class="pane" style="background:#ddd">
+      <img src="../img/hero-front34.png" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 58%">
+      <div class="lab" style="color:#0B0A09;background:rgba(238,234,225,.85);padding:4px 8px">Negative · as shot on a phone</div>
+    </div>
+    <div class="pane">
+      <div class="sweep"></div>
+      <div style="position:absolute;left:12%;right:10%;top:282px;height:44px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.95),rgba(0,0,0,0) 70%)"></div>
+      <img src="../img/cutout-front34.png" alt="" style="position:absolute;left:90px;top:120px;width:580px;filter:grayscale(1) sepia(.18) contrast(1.15) brightness(1.05)">
+      <div class="lab">Print · lifted, placed, toned</div>
+      <div class="lab" style="top:auto;bottom:16px;color:#6f6a61">Sweep Nº 4 · key 30° above left · shadow 16s</div>
+      <svg class="gp" style="left:430px;top:318px;width:200px;height:30px" viewBox="0 0 200 24" preserveAspectRatio="none"><use href="#uline"/></svg>
+      <div class="hand" style="position:absolute;left:560px;top:340px;font-size:28px;transform:rotate(-3deg)">contact shadow</div>
+      <svg class="gp" style="left:200px;top:36px;width:180px;height:70px" viewBox="0 0 200 60" preserveAspectRatio="none"><use href="#arrow"/></svg>
+      <div class="mono" style="position:absolute;left:60px;top:86px;color:var(--fibre)">One key light</div>
+    </div>
+    <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--fibre);color:var(--dev);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:18px">→</div>
+  </div>
+  <div class="light-notes">
+    <div><span class="mono dim">Key</span><h5>One light, from above</h5><p>A single soft key at 30° above the car. It reads as a studio, not a render, and it shapes the bodywork.</p></div>
+    <div><span class="mono dim">Shadow</span><h5>Contact, then falloff</h5><p>A dense line where tyre meets floor, then a soft fade over about 40% of the car's length. No floating cars.</p></div>
+    <div><span class="mono dim">Tone</span><h5>Warm monochrome</h5><p>Grayscale plus 18% sepia, contrast +8%. Colour photos are shown in colour only on export when the user asks.</p></div>
+    <div><span class="mono dim">Blacks</span><h5>Hold the shadows</h5><p>Shadows stay at #0B0A09 or above. Tyres and glass keep detail. Grain sits at 4% and is never added to the car body.</p></div>
+  </div>
+</section>
+
+<!-- ===================== 06 COMPOSITION ===================== -->
+<section>
+  <div class="sec-head"><div class="n"><b>06</b> &nbsp;Composition</div><h2>A light table, not a poster: off-centre, stepped, marked by hand</h2><div class="fr">▸ 06A</div></div>
+  <div class="comp">
+    <div>
+      <div class="d">
+        <svg width="100%" height="100%" viewBox="0 0 440 300">
+          <g fill="none" stroke="#3a362f" stroke-dasharray="3 4"><line x1="147" y1="0" x2="147" y2="300"/><line x1="293" y1="0" x2="293" y2="300"/><line x1="0" y1="100" x2="440" y2="100"/><line x1="0" y1="200" x2="440" y2="200"/></g>
+          <rect x="40" y="48" width="230" height="180" fill="#2E2A25"/>
+          <rect x="40" y="48" width="230" height="180" fill="none" stroke="#EEEAE1"/>
+          <rect x="300" y="48" width="100" height="56" fill="#1c1916"/><rect x="300" y="112" width="100" height="56" fill="#1c1916"/><rect x="300" y="176" width="100" height="52" fill="#1c1916"/>
+          <text x="40" y="258" fill="#8C857A" font-family="IBM Plex Mono" font-size="10" letter-spacing="1.4">PRINT · 2/3 LEFT</text>
+          <text x="300" y="258" fill="#8C857A" font-family="IBM Plex Mono" font-size="10" letter-spacing="1.4">STRIPS · 1/3</text>
+          <path d="M150 140 l6 6 m0 -6 l-6 6" stroke="#EEEAE1"/>
+        </svg>
+      </div>
+      <h5>Two-thirds print, one-third strip</h5><p>The image sits left on the thirds line. Supporting crops stack on the right like test prints pinned beside the enlarger.</p>
+    </div>
+    <div>
+      <div class="d">
+        <svg width="100%" height="100%" viewBox="0 0 440 300">
+          <rect x="30" y="40" width="380" height="16" fill="#1c1916"/>
+          <g fill="#0B0A09">
+            <rect x="40" y="44" width="10" height="8" rx="2"/><rect x="64" y="44" width="10" height="8" rx="2"/><rect x="88" y="44" width="10" height="8" rx="2"/><rect x="112" y="44" width="10" height="8" rx="2"/><rect x="136" y="44" width="10" height="8" rx="2"/><rect x="160" y="44" width="10" height="8" rx="2"/><rect x="184" y="44" width="10" height="8" rx="2"/><rect x="208" y="44" width="10" height="8" rx="2"/><rect x="232" y="44" width="10" height="8" rx="2"/><rect x="256" y="44" width="10" height="8" rx="2"/><rect x="280" y="44" width="10" height="8" rx="2"/><rect x="304" y="44" width="10" height="8" rx="2"/><rect x="328" y="44" width="10" height="8" rx="2"/><rect x="352" y="44" width="10" height="8" rx="2"/><rect x="376" y="44" width="10" height="8" rx="2"/>
+          </g>
+          <g><rect x="30" y="70" width="54" height="150" fill="#16140f"/><rect x="84" y="70" width="54" height="150" fill="#24211c"/><rect x="138" y="70" width="54" height="150" fill="#36312b"/><rect x="192" y="70" width="54" height="150" fill="#4d4740"/><rect x="246" y="70" width="54" height="150" fill="#6a645a"/><rect x="300" y="70" width="54" height="150" fill="#8C857A"/><rect x="354" y="70" width="56" height="150" fill="#b0a998"/></g>
+          <path d="M240 64 C 266 58, 306 62, 308 96 C 310 140, 300 210, 272 226 C 246 232, 236 200, 238 150 C 238 110, 238 80, 260 66" fill="none" stroke="#EEEAE1" stroke-width="2.6" stroke-linecap="round"/>
+          <text x="30" y="250" fill="#8C857A" font-family="IBM Plex Mono" font-size="10" letter-spacing="1.4">EDGE RAIL → 7 STEPS → ONE MARK</text>
+        </svg>
+      </div>
+      <h5>Rails frame, steps decide</h5><p>Film-edge rails mark the start and end of a group. Any value that can be chosen is shown as a row of hard-edged steps, and the chosen one is circled.</p>
+    </div>
+    <div>
+      <div class="d">
+        <svg width="100%" height="100%" viewBox="0 0 440 300">
+          <rect x="60" y="30" width="320" height="200" fill="#1c1916"/>
+          <rect x="100" y="60" width="240" height="140" fill="#2E2A25"/>
+          <g stroke="#EEEAE1" fill="none"><path d="M100 74 V60 H114"/><path d="M326 60 H340 V74"/><path d="M100 186 V200 H114"/><path d="M326 200 H340 V186"/></g>
+          <g stroke="#3a362f" stroke-dasharray="3 4"><line x1="60" y1="60" x2="380" y2="60"/><line x1="60" y1="200" x2="380" y2="200"/></g>
+          <text x="196" y="52" fill="#8C857A" font-family="IBM Plex Mono" font-size="9" letter-spacing="1.2">30</text>
+          <text x="196" y="222" fill="#8C857A" font-family="IBM Plex Mono" font-size="9" letter-spacing="1.2">30</text>
+          <text x="60" y="258" fill="#8C857A" font-family="IBM Plex Mono" font-size="10" letter-spacing="1.4">EASEL MARGINS · CROP MARKS, NO BOXES</text>
+        </svg>
+      </div>
+      <h5>Crop marks instead of containers</h5><p>No cards and no rounded panels. Images are held by four L-shaped crop marks and an easel margin, so the black reads as one continuous sheet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07 APP ===================== -->
+<section>
+  <div class="sec-head"><div class="n"><b>07</b> &nbsp;Interface</div><h2>Three screens: Develop, Lift, Contact sheet</h2><div class="fr">▸ 07A</div></div>
+  <div class="phones">
+
+    <!-- ---------- PHONE A : EDITOR / SHADOW STRIP ---------- -->
+    <div class="phone" style="left:0;top:40px">
+      <div class="scr">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><span class="ic"><i style="width:17px;height:10px;clip-path:polygon(0 100%,25% 70%,25% 100%,40% 100%,40% 45%,55% 45%,55% 100%,70% 100%,70% 20%,85% 20%,85% 100%,100% 100%,100% 0,85% 0)"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div>
+        <div class="appbar"><span class="mono">← Roll 14</span><span class="mono" style="color:var(--fibre)">Frame 16A</span><span class="mono">Undo</span></div>
+        <!-- image -->
+        <div style="position:relative;height:330px;margin:4px 0 0;overflow:hidden">
+          <div class="sweep" style="background:radial-gradient(70% 60% at 38% 12%,rgba(238,234,225,.28),rgba(238,234,225,0) 70%),linear-gradient(180deg,#24211d 0%,#13110f 60%,#0b0a09 61%,#171512 100%)"></div>
+          <div style="position:absolute;left:22px;right:18px;top:252px;height:30px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.92),rgba(0,0,0,0) 72%)"></div>
+          <img src="../img/cutout-front34.png" alt="" style="position:absolute;left:8px;top:120px;width:354px;filter:grayscale(1) sepia(.18) contrast(1.15) brightness(1.05)">
+          <div class="cropmark cm-tl" style="left:14px;top:14px"></div><div class="cropmark cm-tr" style="right:14px;top:14px"></div>
+          <div class="cropmark cm-bl" style="left:14px;bottom:14px"></div><div class="cropmark cm-br" style="right:14px;bottom:14px"></div>
+          <div class="mono" style="position:absolute;left:24px;bottom:22px;font-size:9px;color:#8C857A">Sweep Nº 4 · 4:5</div>
+        </div>
+        <div class="tabs"><div>Lift</div><div>Place</div><div class="on">Shadow</div><div>Light</div></div>
+        <!-- value -->
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;padding:16px 22px 12px">
+          <div>
+            <div style="font-size:15px;font-weight:600">Shadow density</div>
+            <div style="font-size:13px;color:var(--fixer);margin-top:4px">Soft, sits on the floor</div>
+          </div>
+          <div class="cond" style="font-size:78px;position:relative">16<span style="font-size:30px;color:var(--fixer)">s</span></div>
+        </div>
+        <!-- test strip stepper -->
+        <div class="ts">
+          <div style="background:url(../img/cutout-front34.png) -0.0px -36px/326px auto no-repeat,#1b1916;filter:grayscale(1) sepia(.15) brightness(.35)"><span>2</span></div>
+          <div style="background:url(../img/cutout-front34.png) -46.6px -36px/326px auto no-repeat,#1b1916;filter:grayscale(1) sepia(.15) brightness(.5)"><span>4</span></div>
+          <div style="background:url(../img/cutout-front34.png) -93.1px -36px/326px auto no-repeat,#1b1916;filter:grayscale(1) sepia(.15) brightness(.65)"><span>6</span></div>
+          <div style="background:url(../img/cutout-front34.png) -139.7px -36px/326px auto no-repeat,#1b1916;filter:grayscale(1) sepia(.15) brightness(.8)"><span>8</span></div>
+          <div style="background:url(../img/cutout-front34.png) -186.3px -36px/326px auto no-repeat,#1b1916;filter:grayscale(1) sepia(.15) brightness(.95)"><span>12</span></div>
+          <div style="background:url(../img/cutout-front34.png) -232.8px -36px/326px auto no-repeat,#1b1916;filter:grayscale(1) sepia(.15) brightness(1.05)"><span>16</span></div>
+          <div style="background:url(../img/cutout-front34.png) -279.4px -36px/326px auto no-repeat,#1b1916;filter:grayscale(1) sepia(.15) brightness(1.2)"><span>24</span></div>
+          <svg class="gp" style="left:224px;top:-12px;width:64px;height:110px" viewBox="0 0 200 100" preserveAspectRatio="none"><use href="#circ"/></svg>
+          <div class="hand" style="position:absolute;left:150px;top:94px;font-size:20px;transform:rotate(-3deg);z-index:4">this one ↗</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:10px 22px 0" class="mono"><span style="font-size:9px;color:#6f6a61">Lighter</span><span style="font-size:9px;color:#6f6a61">Denser</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:10px;padding:18px 22px 0">
+          <div class="btn-ghost">Compare</div>
+          <div class="btn-fix">Fix shadow</div>
+        </div>
+        <div class="mono" style="display:flex;gap:14px;padding:20px 22px 0;font-size:9px;color:#6f6a61;border-top:0">
+          <span style="color:var(--baryta)">✓ Lifted</span><span style="color:var(--baryta)">✓ Sweep Nº 4</span><span style="color:var(--fibre)">● Shadow</span><span>○ Light</span>
+        </div>
+        <div class="home"></div>
+      </div>
+    </div>
+    <div class="ps" style="left:0;top:0">A · Develop / shadow strip</div>
+
+    <!-- ---------- PHONE B : LIFT (BG REMOVAL IN PROGRESS) ---------- -->
+    <div class="phone" style="left:540px;top:110px">
+      <div class="scr">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><span class="ic"><i style="width:17px;height:10px;clip-path:polygon(0 100%,25% 70%,25% 100%,40% 100%,40% 45%,55% 45%,55% 100%,70% 100%,70% 20%,85% 20%,85% 100%,100% 100%,100% 0,85% 0)"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div>
+        <div class="appbar"><span class="mono">✕ Stop</span><span class="mono" style="color:var(--fibre)"><span class="red">●</span>&nbsp; Developing</span><span class="mono" style="opacity:0">x</span></div>
+        <div style="padding:10px 22px 0">
+          <div class="cond" style="font-size:66px">Lifting<br><span style="color:#4a463f">the car</span></div>
+          <div style="font-size:14px;color:var(--fixer);margin-top:10px">Out of the car park, onto black.</div>
+        </div>
+        <!-- emerging image -->
+        <div style="position:relative;height:300px;margin-top:22px;overflow:hidden;background:#0b0a09">
+          <img src="../img/hero-front34.png" alt="" style="position:absolute;left:-90px;top:-150px;width:430px;filter:grayscale(1) sepia(.2) brightness(.16) contrast(1.3)">
+          <div style="position:absolute;inset:0;background:#0b0a09;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 62%);mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 62%)"></div>
+          <img src="../img/cutout-front34.png" alt="" style="position:absolute;left:8px;top:110px;width:300px;filter:grayscale(1) sepia(.18) contrast(1.15) brightness(1.05);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 46%,rgba(0,0,0,.25) 64%,transparent 78%);mask-image:linear-gradient(90deg,#000 0%,#000 46%,rgba(0,0,0,.25) 64%,transparent 78%)">
+          <div style="position:absolute;left:0;top:0;bottom:0;width:64%;border-right:1px solid rgba(238,234,225,.5)"></div>
+          <div class="mono" style="position:absolute;right:16px;top:14px;font-size:9px;color:#6f6a61">Latent</div>
+          <div class="mono" style="position:absolute;left:16px;top:14px;font-size:9px;color:var(--baryta)">Developed</div>
+        </div>
+        <!-- progress as step wedge -->
+        <div style="padding:22px 22px 0">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <span class="mono" style="color:var(--fixer);font-size:10px">Background removal</span>
+            <span class="cond" style="font-size:44px">64<span style="font-size:20px;color:var(--fixer)">%</span></span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:10px;height:12px">
+            <i style="background:#EEEAE1"></i><i style="background:#EEEAE1"></i><i style="background:#EEEAE1"></i><i style="background:#EEEAE1"></i><i style="background:#EEEAE1"></i><i style="background:#EEEAE1"></i><i style="background:#8C857A"></i><i style="background:#2E2A25"></i><i style="background:#2E2A25"></i><i style="background:#2E2A25"></i>
+          </div>
+          <div style="margin-top:18px;font-size:13px;line-height:1.5;color:var(--fixer)">Edges found around mirrors and wheels. Reflections in the paint are kept. About 8 seconds left.</div>
+        </div>
+        <div style="position:absolute;left:22px;right:22px;bottom:34px" class="btn-ghost">Keep the original background</div>
+        <div class="home"></div>
+      </div>
+    </div>
+    <div class="ps" style="left:540px;top:70px">B · Lift / background removal</div>
+
+    <!-- ---------- PHONE C : CONTACT SHEET ---------- -->
+    <div class="phone" style="left:1082px;top:0">
+      <div class="scr">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><span class="ic"><i style="width:17px;height:10px;clip-path:polygon(0 100%,25% 70%,25% 100%,40% 100%,40% 45%,55% 45%,55% 100%,70% 100%,70% 20%,85% 20%,85% 100%,100% 100%,100% 0,85% 0)"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div>
+        <div class="appbar"><span class="mono">← Develop</span><span class="mono" style="color:var(--fibre)">Contact sheet</span><span class="mono">Select</span></div>
+        <div style="padding:6px 22px 14px;display:flex;justify-content:space-between;align-items:flex-end">
+          <div class="cond" style="font-size:58px">Roll 14</div>
+          <div class="mono" style="font-size:10px;color:var(--fixer);text-align:right;line-height:1.6">9 environments<br>2 marked</div>
+        </div>
+        <div style="background:#050504;padding:6px 0 8px">
+          <div class="mono" style="display:flex;justify-content:space-between;padding:0 14px 6px;font-size:8.5px;color:#8a6b3a"><span>CS 400 ▸ 14</span><span>14A</span><span>▸ 15</span></div>
+          <div id="sheet" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 10px">
+            <div class="cf" style="--bg:linear-gradient(180deg,#2b2823,#14120f 60%,#0b0a09 61%,#1a1815);--f:grayscale(1) sepia(.2) brightness(.55)"><span>01 Sweep</span><svg class="gp" style="left:-6px;top:30px;width:120px;height:90px" viewBox="0 0 200 100" preserveAspectRatio="none"><use href="#circ"/></svg></div>
+            <div class="cf" style="--bg:url(../img/rain-overhead.png) 50% 80%/200% auto;--f:grayscale(1) sepia(.1) contrast(1.5) brightness(.9)"><span>02 Wet</span></div>
+            <div class="cf" style="--bg:linear-gradient(180deg,#d8d2c6,#b9b2a4 60%,#a39c8e 61%,#cfc8ba);--f:none"><span style="color:#2E2A25">03 Cyc</span><svg class="gp" style="left:14px;top:22px;width:80px;height:92px" viewBox="0 0 100 100" preserveAspectRatio="none"><use href="#cross" style="stroke:#2E2A25"/></svg></div>
+            <div class="cf" style="--bg:url(../img/offer-dusk.png) 50% 50%/240% auto;--f:grayscale(1) sepia(.35) brightness(.85) contrast(1.2)"><span>04 Dusk</span></div>
+            <div class="cf" style="--bg:url(../img/shadowed-performance-car.png) 80% 10%/200% auto;--f:grayscale(1) contrast(1.6) brightness(1.2)"><span>05 Beam</span></div>
+            <div class="cf" style="--bg:url(../img/covered-side.png) 50% 50%/260% auto;--f:grayscale(1) sepia(.2) brightness(.7) blur(2px)"><span>06 Hall</span></div>
+            <div class="cf" style="--bg:url(../img/taillight-in-mist.png) 90% 20%/260% auto;--f:grayscale(1) brightness(.5) contrast(1.4)"><span>07 Mist</span></div>
+            <div class="cf" style="--bg:url(../img/future-tourer.png) 4% 40%/300% auto;--f:grayscale(1) sepia(.15) brightness(1.05) blur(3px)"><span>08 Concrete</span><svg class="gp" style="left:-6px;top:30px;width:120px;height:90px" viewBox="0 0 200 100" preserveAspectRatio="none"><use href="#circ"/></svg></div>
+            <div class="cf" style="--bg:url(../img/side-grey.png) 50% 0%/300% auto;--f:grayscale(1) sepia(.1) brightness(1.1)"><span style="color:#2E2A25">09 Daylight</span></div>
+          </div>
+          <div class="mono" style="display:flex;justify-content:space-between;padding:6px 14px 0;font-size:8.5px;color:#8a6b3a"><span>14</span><span>CAR STUDIO SAFETY FILM</span><span>15</span></div>
+        </div>
+        <style>
+          .cf{position:relative;height:136px;background:#000}
+          .cf>.gp{z-index:3}
+          .cf:before{content:"";position:absolute;inset:0;overflow:hidden;background:var(--bg);filter:var(--f,grayscale(1) sepia(.18) brightness(.75))}
+          .cf:after{content:"";position:absolute;left:5%;right:5%;top:44%;height:38%;background:url(../img/cutout-front34.png) center/contain no-repeat;filter:grayscale(1) sepia(.18) contrast(1.1) drop-shadow(0 6px 4px rgba(0,0,0,.8))}
+          .cf span{position:absolute;left:0;bottom:0;padding:3px 5px;background:rgba(11,10,9,.82);color:var(--fibre)!important;font-family:var(--mono);font-size:8px;letter-spacing:.08em;z-index:5;text-transform:uppercase}
+        </style>
+        <div style="padding:16px 22px 0;display:flex;gap:18px" class="mono">
+          <span style="font-size:10px;color:var(--fibre);border-bottom:2px solid var(--fibre);padding-bottom:4px">4:5</span>
+          <span style="font-size:10px;color:#6f6a61">1:1</span>
+          <span style="font-size:10px;color:#6f6a61">16:9</span>
+          <span style="font-size:10px;color:#6f6a61">9:16</span>
+          <span style="font-size:10px;color:#6f6a61;margin-left:auto">TIFF · 4K</span>
+        </div>
+        <div style="padding:18px 22px 0;display:flex;justify-content:space-between;align-items:flex-end">
+          <div><div style="font-size:15px;font-weight:600">08 · Concrete</div><div class="mono" style="font-size:9px;color:#6f6a61;margin-top:6px">Shadow 16s · key 30° · grade 3</div></div>
+          <div class="mono" style="font-size:9px;color:var(--baryta)">Marked ✓</div>
+        </div>
+        <div style="position:absolute;left:22px;right:22px;bottom:34px;display:grid;grid-template-columns:1fr 1.6fr;gap:10px">
+          <div class="btn-ghost">Compare 2</div>
+          <div class="btn-fix">Print 2 frames</div>
+        </div>
+        <div class="home"></div>
+      </div>
+    </div>
+    <div class="ps" style="left:1082px;top:-30px">C · Contact sheet / export</div>
+
+    <!-- annotations between phones -->
+    <div class="mono" style="position:absolute;left:412px;top:580px;width:120px;line-height:1.7;color:var(--fixer)">Tap a step.<br>See the real result.</div>
+    <div class="mono" style="position:absolute;left:950px;top:880px;width:150px;line-height:1.7;color:var(--fixer)"><span class="red">●</span> Red only while it works.</div>
+  </div>
+</section>
+
+<!-- ===================== 08 SIGNATURES ===================== -->
+<section>
+  <div class="sec-head"><div class="n"><b>08</b> &nbsp;Signatures</div><h2>Five things that make it Darkroom and nothing else</h2><div class="fr">▸ 08A</div></div>
+  <div class="sig">
+    <div>
+      <div class="cell">
+        <div style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr)">
+          <div style="background:url(../img/future-tourer.png) -160.0px -40px/600px auto no-repeat;filter:grayscale(1) sepia(.2) brightness(.3)"></div>
+          <div style="background:url(../img/future-tourer.png) -206.7px -40px/600px auto no-repeat;filter:grayscale(1) sepia(.2) brightness(.45)"></div>
+          <div style="background:url(../img/future-tourer.png) -253.3px -40px/600px auto no-repeat;filter:grayscale(1) sepia(.2) brightness(.6)"></div>
+          <div style="background:url(../img/future-tourer.png) -300.0px -40px/600px auto no-repeat;filter:grayscale(1) sepia(.2) brightness(.78)"></div>
+          <div style="background:url(../img/future-tourer.png) -346.7px -40px/600px auto no-repeat;filter:grayscale(1) sepia(.2) brightness(.95)"></div>
+          <div style="background:url(../img/future-tourer.png) -393.4px -40px/600px auto no-repeat;filter:grayscale(1) sepia(.2) brightness(1.12)"></div>
+        </div>
+        <svg class="gp" style="left:176px;top:14px;width:62px;height:222px" viewBox="0 0 200 100" preserveAspectRatio="none"><use href="#circ"/></svg>
+      </div>
+      <h5>1 · Test-strip stepper</h5><p>Replaces sliders. Seven hard-edged steps of the real image. Tap one to choose it.</p>
+    </div>
+    <div>
+      <div class="cell" style="display:flex;flex-direction:column;justify-content:center;gap:26px;padding:0 0">
+        <div class="rail mono" style="font-size:9px;color:#a58650"><div class="holes"></div><div class="code" style="gap:40px;padding-left:20px"><span style="background:#100f0d">CS 400 ▸ 14</span><span style="background:#100f0d">14A</span><span style="background:#100f0d">▸ 15</span></div></div>
+        <div class="cond" style="font-size:92px;padding-left:20px">14A</div>
+        <div class="rail mono" style="font-size:9px;color:#a58650"><div class="holes"></div><div class="code" style="gap:40px;padding-left:20px"><span style="background:#100f0d">SAFETY FILM</span><span style="background:#100f0d">▸ 16</span></div></div>
+      </div>
+      <h5>2 · Edge-code rails</h5><p>Sprocket rows and frame numbers act as section headers, so every export keeps a real frame ID.</p>
+    </div>
+    <div>
+      <div class="cell">
+        <svg class="gp" style="left:20px;top:24px;width:130px;height:80px" viewBox="0 0 200 100" preserveAspectRatio="none"><use href="#circ"/></svg>
+        <svg class="gp" style="left:180px;top:30px;width:60px;height:60px" viewBox="0 0 100 100" preserveAspectRatio="none"><use href="#cross"/></svg>
+        <svg class="gp" style="left:30px;top:140px;width:60px;height:60px" viewBox="0 0 100 100"><use href="#tick"/></svg>
+        <svg class="gp" style="left:110px;top:150px;width:150px;height:50px" viewBox="0 0 200 60" preserveAspectRatio="none"><use href="#arrow"/></svg>
+        <div class="hand" style="position:absolute;left:56px;top:46px;font-size:26px">keep</div>
+        <div class="mono" style="position:absolute;left:24px;top:214px;font-size:9px;color:var(--fixer)">Select · reject · approve · move</div>
+      </div>
+      <h5>3 · Grease-pencil states</h5><p>Selected, rejected and approved states are drawn marks. They are the only loose, human shapes in the UI.</p>
+    </div>
+    <div>
+      <div class="cell">
+        <img src="../img/revealed-side.png" alt="" style="position:absolute;left:-70px;top:20px;width:420px;filter:grayscale(1) sepia(.2) contrast(1.2) brightness(.22)">
+        <img src="../img/revealed-side.png" alt="" style="position:absolute;left:-70px;top:20px;width:420px;filter:grayscale(1) sepia(.2) contrast(1.2) brightness(1.5);-webkit-mask-image:linear-gradient(90deg,#000 30%,transparent 70%);mask-image:linear-gradient(90deg,#000 30%,transparent 70%)">
+        <div class="mono" style="position:absolute;left:14px;top:14px;font-size:9px;color:#8C857A">0.0s → 2.4s · ease-in quad</div>
+      </div>
+      <h5>4 · The develop reveal</h5><p>Every result comes up out of black over 2.4 seconds, like a print in the tray. There are no spinners.</p>
+    </div>
+    <div>
+      <div class="cell">
+        <img src="../img/revealed-side.png" alt="" style="position:absolute;left:-60px;top:30px;width:420px;filter:grayscale(1) sepia(.2) contrast(1.2) brightness(.55)">
+        <div style="position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 20%,rgba(210,48,30,.38),rgba(210,48,30,.06) 70%);mix-blend-mode:multiply"></div>
+        <div style="position:absolute;inset:0;background:radial-gradient(50% 40% at 50% 10%,rgba(210,48,30,.22),transparent 70%);mix-blend-mode:screen"></div>
+        <div style="position:absolute;left:50%;top:18px;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:var(--safe);box-shadow:0 0 22px 4px rgba(210,48,30,.75)"></div>
+        <div class="mono" style="position:absolute;left:14px;bottom:14px;font-size:9px;color:var(--fibre)"><span class="red">●</span> Developing · 00:14</div>
+      </div>
+      <h5>5 · One safelight</h5><p>The only colour in the system. It is lit only while the app is processing, then it turns off.</p>
+    </div>
+  </div>
+
+  <div class="rail endrail mono" style="font-size:10px;margin-left:-64px;margin-right:-64px">
+    <div class="holes"></div>
+    <div class="code"><span>CS 400 ▸ 36</span><span>36A</span><span>END OF ROLL</span><span>CAR STUDIO · DARKROOM</span><span>2026</span></div>
+  </div>
+  <div style="height:40px"></div>
+</section>
+
+<script>
+  // sprocket holes for every rail
+  document.querySelectorAll('.rail .holes').forEach(h=>{for(let i=0;i<70;i++)h.appendChild(document.createElement('i'))});
+  // grain covers full page height
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=390"><title>Cue 02 · Scene</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Inter+Tight:wght@400;600&family=Martian+Mono:wght@400;500&display=block');
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:390px;height:844px;background:#050506;color:#E6E7E9;overflow:hidden}
+body{position:relative;font-family:'Inter Tight',sans-serif;font-weight:600}
+.b{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase}
+.n{font-family:'Barlow Condensed';font-weight:800;font-style:italic;font-variant-numeric:tabular-nums lining-nums}
+.m{font-family:'Martian Mono';font-weight:400;text-transform:uppercase;letter-spacing:.12em}
+.sb{position:absolute;top:0;left:0;right:0;z-index:30;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 32px;font-size:15px;font-family:-apple-system,'Inter Tight';font-weight:600}
+.sb i{display:inline-block;width:24px;height:11px;border:1px solid #E6E7E9;border-radius:3px;position:relative}
+.sb i:after{content:'';position:absolute;inset:1.5px;background:#E6E7E9;border-radius:1px}
+.home{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#E6E7E9;z-index:30}
+.tq{position:absolute;width:4px;height:4px;background:#E6E7E9;z-index:6}
+/* stage */
+.stage{position:absolute;left:0;top:0;width:390px;height:508px;overflow:hidden;background:#050506}
+.stage img{position:absolute;left:0;top:248px;width:390px;height:260px;display:block}
+.stage img.ph{-webkit-mask-image:linear-gradient(#0000 0,#000 34%);mask-image:linear-gradient(#0000 0,#000 34%)}
+.stage img.co{left:12.7px;top:348.3px;width:365.6px;height:117px}
+.floor{position:absolute;left:0;right:0;top:464px;border-top:.5px dashed #2A2C30;z-index:3}
+.ray{position:absolute;height:0;border-top:1px solid #8B8F96;transform-origin:0 0;z-index:5}
+.ray.live{border-top-color:#FF4F12}
+.hit{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:#E6E7E9;z-index:6}
+.lab{position:absolute;font-size:11px;color:#8B8F96;z-index:6;white-space:nowrap}
+.lab b{color:#E6E7E9;font-weight:500}
+.top{position:absolute;left:16px;right:6px;top:44px;height:44px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#8B8F96;z-index:12}
+.top b{color:#E6E7E9;font-weight:500}
+.skip{height:44px;padding:0 10px;display:flex;align-items:center;color:#E6E7E9}
+/* rolling cue numeral */
+.roll{position:absolute;left:0;right:0;top:92px;height:196px;overflow:hidden;z-index:4}
+.roll .n{position:absolute;top:-10px;font-size:212px;line-height:200px;letter-spacing:-.03em}
+.roll .g{color:transparent;-webkit-text-stroke:1px #2A2C30}
+.roll .k{position:absolute;font-size:11px;color:#8B8F96}
+/* cue sheet */
+.lh{position:absolute;left:0;right:0;top:508px;height:24px;display:flex;align-items:center;padding:0 16px;font-size:9px;color:#8B8F96;border-top:.5px solid #2A2C30;border-bottom:.5px solid #2A2C30;background:#050506}
+.lh .c2{position:absolute;left:68px}.lh .c3{margin-left:auto}
+.rows{position:absolute;left:0;right:0;top:508px;border-top:.5px solid #2A2C30}
+.row{position:relative;height:56px;margin:0 16px;border-bottom:.5px solid #2A2C30;display:flex;align-items:center}
+.row .n{position:absolute;left:0;top:17px;font-size:22px;line-height:22px;color:transparent;-webkit-text-stroke:1px #8B8F96}
+.row .t{position:absolute;left:52px;top:10px}
+.row .ti{font-size:15px;line-height:18px;color:#8B8F96}
+.row .sub{font-size:11px;line-height:12px;color:#8B8F96;margin-top:4px;white-space:nowrap}
+.row .v{position:absolute;right:0;top:0;height:56px;display:flex;align-items:center;color:#8B8F96}
+.row .v .vn{font-family:'Barlow Condensed';font-weight:800;font-style:italic;font-size:22px;letter-spacing:0;font-variant-numeric:tabular-nums lining-nums}
+.row .v .vm{font-family:'Martian Mono';font-weight:500;font-size:11px;letter-spacing:.12em}
+.row.next .ti{color:#8B8F96}.row.next .v{color:#2A2C30}.row.next .sub{color:#8B8F96;opacity:.7}
+.row.done .n{color:#8B8F96;-webkit-text-stroke:0}.row.done .ti{color:#E6E7E9}.row.done .v{color:#8B8F96}
+.row.live .n{color:#E6E7E9;-webkit-text-stroke:0}.row.live .ti{color:#E6E7E9}.row.live .sub{color:#8B8F96}.row.live .v{color:#E6E7E9}
+.row.live:before{content:'';position:absolute;left:-16px;top:-1px;bottom:-1px;width:2px;background:#E6E7E9}
+.row .dt{position:absolute;left:34px;top:14px;width:6px;height:6px;background:#FF4F12}
+/* title block */
+.tbw{position:absolute;left:16px;right:16px;top:692px;z-index:10}
+.tb{display:grid;grid-template-columns:58% 42%;height:56px;border:.5px solid #E6E7E9;position:relative;background:#050506}
+.tb .d{display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.16em;color:#8B8F96;position:relative;white-space:nowrap}
+.tb .d b{color:#E6E7E9;font-weight:500}
+.tb .a{background:#E6E7E9;color:#050506;display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;letter-spacing:.02em;font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;white-space:nowrap}
+.tb .t1{position:absolute;top:-3px;left:-3px;width:5px;height:5px;background:#E6E7E9}
+.tb .t2{position:absolute;bottom:-3px;right:-3px;width:5px;height:5px;background:#E6E7E9}
+.hint{position:absolute;left:16px;right:16px;top:772px;font-size:10px;color:#8B8F96;display:flex;justify-content:space-between}
+.hint b{color:#E6E7E9;font-weight:500}
+/* index (studio) */
+.idx{position:absolute;left:0;right:0;top:764px;height:80px;background:#050506;border-top:.5px solid #2A2C30;display:grid;grid-template-columns:1fr 1fr 1fr}
+.idx a{display:block;padding:12px 16px 0;height:58px;color:#8B8F96;text-decoration:none;border-right:.5px solid #2A2C30;position:relative}
+.idx a:last-child{border-right:0}
+.idx a .n{font-size:22px;line-height:1;display:block;color:transparent;-webkit-text-stroke:1px #8B8F96}
+.idx a .l{font-size:12px;letter-spacing:.02em;margin-top:4px;display:block}
+.idx a.on{color:#E6E7E9}.idx a.on .n{color:#E6E7E9;-webkit-text-stroke:0}
+.idx a.on:before{content:'';position:absolute;left:0;right:0;top:-1px;height:2px;background:#E6E7E9}
+.idx a.off{color:#2A2C30}.idx a.off .n{-webkit-text-stroke:1px #2A2C30}
+
+</style></head><body>
+<div class="sb"><span>9:41</span><span style="display:flex;gap:6px;align-items:center"><svg width="17" height="11"><rect x="0" y="7" width="3" height="4" fill="#E6E7E9"/><rect x="4.5" y="5" width="3" height="6" fill="#E6E7E9"/><rect x="9" y="2.5" width="3" height="8.5" fill="#E6E7E9"/><rect x="13.5" y="0" width="3" height="11" fill="#E6E7E9"/></svg><i></i></span></div>
+<div class="stage"><img class="ph" src="../../../img/revealed-side.png" style="filter:grayscale(1) brightness(.62) contrast(1.05)"><img class="co" src="../../../img/cutout-side-red.png" style="filter:brightness(.8) saturate(.85)"></div><div class="floor"></div><span class="ray" style="left:0.0px;top:294.2px;width:167.7px;transform:rotate(34.00deg);opacity:1"></span><span class="hit" style="left:139px;top:388px;opacity:1"></span><span class='tq' style='top:92px;left:10px'></span><span class='tq' style='top:92px;right:10px'></span><span class='tq' style='top:494px;left:10px'></span><span class='tq' style='top:494px;right:10px'></span><div class="top m"><span>Cue&nbsp;<b>02</b>&nbsp;of&nbsp;03&nbsp;·&nbsp;Scene</span><span class="skip">Skip&nbsp;→</span></div><div class="roll"><span class="n" style="left:8px">02</span><span class="n g" style="left:210px">03</span></div><div class="roll" style="top:92px;height:196px;z-index:3"><span class="n g" style="left:-206px">01</span></div><div class="lab m" style="right:16px;top:474px">05&nbsp;Graphite&nbsp;cyc&nbsp;·&nbsp;<b>5600K</b></div><div class="rows"><div class="row done"><span class="n">01</span><div class="t"><div class="ti">Cutout</div><div class="sub m">Background removed</div></div><div class="v"><span class="vm">AUTO</span></div></div><div class="row live"><span class="n">02</span><span class="dt"></span><div class="t"><div class="ti">Scene</div><div class="sub m">05 Graphite cyc</div></div><div class="v"><span class="vn">5600K</span></div></div><div class="row next"><span class="n">03</span><div class="t"><div class="ti">Light</div><div class="sub m">Key light, raking</div></div><div class="v"><span class="vn">34°</span></div></div></div><div class="tbw"><div class="tb"><span class="t1"></span><span class="t2"></span><div class="d m">Standby&nbsp;·&nbsp;cue&nbsp;<b>03</b></div><div class="a">Go&nbsp;<span style="font-family:Inter Tight">→</span></div></div></div><div class="hint m"><span>Tap&nbsp;<b>Go</b></span><span>Hold&nbsp;plate&nbsp;·&nbsp;<b>compare</b></span></div><div class="home"></div></body></html>

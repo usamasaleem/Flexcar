@@ -1,0 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Inter+Tight:wght@600&family=Martian+Mono:wght@400&family=Instrument+Serif:ital@1&display=block');
+:root{--void:#050506;--carbon:#0E0F11;--graph:#2A2C30;--alloy:#8B8F96;--bone:#E6E7E9;--datum:#FF4F12}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:390px;height:844px;background:var(--void);color:var(--bone);overflow:hidden}
+body{position:relative;font-family:'Inter Tight',sans-serif;font-weight:600}
+.sb{position:absolute;top:0;left:0;right:0;height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font:600 15px 'Inter Tight'}
+.mono{font-family:'Martian Mono',monospace;font-weight:400;font-size:9px;letter-spacing:.08em;color:var(--alloy);text-transform:uppercase}
+.bc{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.num{font-family:'Barlow Condensed';font-weight:800;font-style:italic}
+.abs{position:absolute}
+.tick{position:absolute;width:7px;height:7px;border:1px solid var(--alloy)}
+.sec{font:600 12px 'Inter Tight';color:var(--alloy)}
+svg{position:absolute;overflow:visible}

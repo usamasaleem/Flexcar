@@ -1,0 +1,539 @@
+{
+  "$description": "Garnet Brand v1 design tokens. Draft for client approval, 2026-12-04.",
+  "palette": {
+    "garnet": {
+      "$type": "color",
+      "$value": "#E5333B"
+    },
+    "garnetAction": {
+      "$type": "color",
+      "$value": "#D02A33"
+    },
+    "garnetPressed": {
+      "$type": "color",
+      "$value": "#B01F28"
+    },
+    "garnetOnDark": {
+      "$type": "color",
+      "$value": "#FF6B70"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#121214"
+    },
+    "graphite": {
+      "$type": "color",
+      "$value": "#2A2A2E"
+    },
+    "showroom": {
+      "$type": "color",
+      "$value": "#F4F3F1"
+    },
+    "card": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
+    "night": {
+      "$type": "color",
+      "$value": "#0E0E10"
+    },
+    "cycWall": {
+      "$type": "color",
+      "$value": "#ECEAE7"
+    },
+    "cycFloor": {
+      "$type": "color",
+      "$value": "#D8D5D1"
+    }
+  },
+  "color": {
+    "light": {
+      "bg": {
+        "$type": "color",
+        "$value": "#F4F3F1"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      },
+      "surfaceSunken": {
+        "$type": "color",
+        "$value": "#ECEBE8"
+      },
+      "surfaceInverse": {
+        "$type": "color",
+        "$value": "#121214"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#121214"
+      },
+      "textSecondary": {
+        "$type": "color",
+        "$value": "#55565C"
+      },
+      "textTertiary": {
+        "$type": "color",
+        "$value": "#6E6F75"
+      },
+      "textInverse": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#E2E0DC"
+      },
+      "borderStrong": {
+        "$type": "color",
+        "$value": "#C9C7C2"
+      },
+      "action": {
+        "$type": "color",
+        "$value": "#D02A33"
+      },
+      "onAction": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      },
+      "actionPressed": {
+        "$type": "color",
+        "$value": "#B01F28"
+      },
+      "accentText": {
+        "$type": "color",
+        "$value": "#C4252E"
+      },
+      "money": {
+        "$type": "color",
+        "$value": "#121214"
+      },
+      "onMoney": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "#2457C5"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "#A01A58"
+      },
+      "errorContainer": {
+        "$type": "color",
+        "$value": "#FBE8F0"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "#0E7452"
+      },
+      "successContainer": {
+        "$type": "color",
+        "$value": "#E2F3EB"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "#8F5300"
+      },
+      "warningContainer": {
+        "$type": "color",
+        "$value": "#FBEFD9"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "#2457C5"
+      },
+      "infoContainer": {
+        "$type": "color",
+        "$value": "#E6EDFB"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "#12121466"
+      }
+    },
+    "dark": {
+      "bg": {
+        "$type": "color",
+        "$value": "#0E0E10"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#1C1C1F"
+      },
+      "surfaceSunken": {
+        "$type": "color",
+        "$value": "#151517"
+      },
+      "surfaceInverse": {
+        "$type": "color",
+        "$value": "#F4F3F1"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#F4F3F1"
+      },
+      "textSecondary": {
+        "$type": "color",
+        "$value": "#A2A3A8"
+      },
+      "textTertiary": {
+        "$type": "color",
+        "$value": "#8C8D93"
+      },
+      "textInverse": {
+        "$type": "color",
+        "$value": "#121214"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#2E2E33"
+      },
+      "borderStrong": {
+        "$type": "color",
+        "$value": "#45454B"
+      },
+      "action": {
+        "$type": "color",
+        "$value": "#D02A33"
+      },
+      "onAction": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      },
+      "actionPressed": {
+        "$type": "color",
+        "$value": "#E5333B"
+      },
+      "accentText": {
+        "$type": "color",
+        "$value": "#FF6B70"
+      },
+      "money": {
+        "$type": "color",
+        "$value": "#F4F3F1"
+      },
+      "onMoney": {
+        "$type": "color",
+        "$value": "#121214"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "#8AB4FF"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "#F58BB8"
+      },
+      "errorContainer": {
+        "$type": "color",
+        "$value": "#3A1528"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "#4FD1A1"
+      },
+      "successContainer": {
+        "$type": "color",
+        "$value": "#0F2C22"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "#F5B54A"
+      },
+      "warningContainer": {
+        "$type": "color",
+        "$value": "#33260C"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "#8AB4FF"
+      },
+      "infoContainer": {
+        "$type": "color",
+        "$value": "#14233F"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "#000000A6"
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "$value": [
+        "Manrope",
+        "system-ui",
+        "sans-serif"
+      ]
+    }
+  },
+  "type": {
+    "display": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Manrope",
+        "fontSize": "56px",
+        "lineHeight": "56px",
+        "fontWeight": 800,
+        "letterSpacing": "-0.045em"
+      },
+      "$description": "Model name on the car page hero"
+    },
+    "h1": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Manrope",
+        "fontSize": "40px",
+        "lineHeight": "42px",
+        "fontWeight": 800,
+        "letterSpacing": "-0.035em"
+      },
+      "$description": "Screen titles, poster headlines"
+    },
+    "h2": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Manrope",
+        "fontSize": "28px",
+        "lineHeight": "32px",
+        "fontWeight": 800,
+        "letterSpacing": "-0.03em"
+      },
+      "$description": "Section titles"
+    },
+    "h3": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Manrope",
+        "fontSize": "20px",
+        "lineHeight": "26px",
+        "fontWeight": 700,
+        "letterSpacing": "-0.015em"
+      },
+      "$description": "Card titles"
+    },
+    "title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Manrope",
+        "fontSize": "17px",
+        "lineHeight": "22px",
+        "fontWeight": 700,
+        "letterSpacing": "-0.01em"
+      },
+      "$description": "List rows, car names in lists"
+    },
+    "body": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Manrope",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 500,
+        "letterSpacing": "0em"
+      },
+      "$description": "Running text. Never smaller in the apps"
+    },
+    "bodySmall": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Manrope",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 500,
+        "letterSpacing": "0em"
+      },
+      "$description": "Secondary lines, helper text"
+    },
+    "label": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Manrope",
+        "fontSize": "14px",
+        "lineHeight": "18px",
+        "fontWeight": 700,
+        "letterSpacing": "0em"
+      },
+      "$description": "Buttons, chips, tabs"
+    },
+    "caption": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Manrope",
+        "fontSize": "12px",
+        "lineHeight": "16px",
+        "fontWeight": 600,
+        "letterSpacing": "0.01em"
+      },
+      "$description": "Spec tile labels, timestamps"
+    },
+    "eyebrow": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Manrope",
+        "fontSize": "11px",
+        "lineHeight": "14px",
+        "fontWeight": 800,
+        "letterSpacing": "0.08em"
+      },
+      "$description": "UPPERCASE kicker, e.g. JUST ARRIVED"
+    },
+    "price": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Manrope",
+        "fontSize": "24px",
+        "lineHeight": "28px",
+        "fontWeight": 800,
+        "letterSpacing": "-0.02em"
+      },
+      "$description": "Prices, tabular figures"
+    }
+  },
+  "space": {
+    "0": {
+      "$type": "dimension",
+      "$value": "0px"
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "2px"
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "4px"
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": "20px"
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "40": {
+      "$type": "dimension",
+      "$value": "40px"
+    },
+    "56": {
+      "$type": "dimension",
+      "$value": "56px"
+    },
+    "72": {
+      "$type": "dimension",
+      "$value": "72px"
+    }
+  },
+  "radius": {
+    "xs": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": "999px"
+    }
+  },
+  "shadow": {
+    "e0": {
+      "$type": "shadow",
+      "$value": "none"
+    },
+    "e1": {
+      "$type": "shadow",
+      "$value": "0 1px 2px rgba(18,18,20,.06), 0 4px 12px rgba(18,18,20,.05)"
+    },
+    "e2": {
+      "$type": "shadow",
+      "$value": "0 12px 32px rgba(18,18,20,.18)"
+    },
+    "e3": {
+      "$type": "shadow",
+      "$value": "0 -8px 40px rgba(18,18,20,.16)"
+    }
+  },
+  "motion": {
+    "duration": {
+      "instant": {
+        "$type": "duration",
+        "$value": "120ms"
+      },
+      "quick": {
+        "$type": "duration",
+        "$value": "200ms"
+      },
+      "standard": {
+        "$type": "duration",
+        "$value": "320ms"
+      },
+      "reveal": {
+        "$type": "duration",
+        "$value": "900ms"
+      }
+    },
+    "easing": {
+      "standard": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      "enter": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.05,
+          0.7,
+          0.1,
+          1
+        ]
+      },
+      "exit": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.3,
+          0,
+          1,
+          1
+        ]
+      }
+    }
+  }
+}

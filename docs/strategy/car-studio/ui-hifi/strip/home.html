@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Inter+Tight:wght@600&family=Martian+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=block" rel="stylesheet">
+<style>
+:root{--void:#050506;--carbon:#0E0F11;--graphite:#2A2C30;--alloy:#8B8F96;--bone:#E6E7E9;--datum:#FF4F12}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:390px;height:844px;background:var(--void);color:var(--bone);overflow:hidden;font-family:'Inter Tight',sans-serif;font-weight:600}
+.mono{font-family:'Martian Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--alloy);font-weight:400}
+.bc{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase}
+.num{font-family:'Barlow Condensed';font-weight:800;font-style:italic}
+.status{height:47px;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font-size:16px;font-family:'Inter Tight';color:var(--bone)}
+.abs{position:absolute}
+.tk{position:absolute;width:5px;height:5px;border:1px solid var(--bone)}
+.sprk{position:absolute;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,var(--graphite) 0 4px,transparent 4px 12px)}
+.tape{position:relative;height:44px;background:
+ repeating-linear-gradient(90deg,var(--alloy) 0 1px,transparent 1px 8px) bottom/100% 8px no-repeat,
+ repeating-linear-gradient(90deg,var(--bone) 0 1px,transparent 1px 40px) bottom/100% 16px no-repeat}
+.dash{border-top:1px dashed var(--graphite)}
+.tb{position:absolute;left:16px;right:16px;height:56px;display:flex;border:1px solid var(--bone)}
+.tb .d{flex:6;display:flex;align-items:center;padding-left:22px;position:relative;color:var(--bone)}
+.tb .a{flex:4;background:var(--bone);color:#050506;display:flex;align-items:center;justify-content:center;gap:8px;font-size:22px;border-left:1px solid var(--bone)}
+</style></head><body><div id="ph" style="position:relative;width:390px;height:844px;overflow:hidden">
+<div class="status"><span>9:41</span><span class="mono" style="color:var(--bone)">LTE · 100%</span></div>
+<div class="abs" style="top:58px;left:16px;right:16px">
+ <div class="mono">CAR STUDIO</div>
+ <div class="bc" style="font-size:40px;line-height:1;margin-top:6px"><span id="cnt"></span> <span style="color:var(--alloy)">PROJECTS</span></div>
+</div>
+<!-- strip -->
+<div class="abs" style="top:214px;left:0;width:0;height:0;background:transparent">
+ 
+</div>
+<div id="frames"></div>
+<!-- selected frame meta -->
+<div class="abs" style="top:618px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-end">
+ <div><div style="font-size:15px">Sedan, front three-quarter</div><div class="mono" style="margin-top:8px">SCENE WHITE WALL · EDITED 2H AGO</div></div>
+ <div class="num" style="font-size:56px;line-height:.8">02</div>
+</div>
+<div class="abs mono" style="top:704px;left:16px;right:16px;display:flex;justify-content:space-between;font-size:8px;border-top:1px dashed #2A2C30;padding-top:12px"><span>F01 F02 F03 F04</span><span>SWIPE STRIP · TAP TO OPEN</span></div>
+<div class="tb" style="top:768px">
+ <div class="d mono" style="font-size:10px">F05 · CAMERA OR LIBRARY</div>
+ <div class="a bc">NEW PHOTO <span>+</span></div>
+</div>
+<script>
+const imgs=['rear34','hero-front34','side-red','revealed-side'],W=250,G=24,c0=195-W/2-(W+G);
+imgs.forEach((n,i)=>{const x=c0+i*(W+G),s=i==1;const d=document.createElement('div');d.className='abs';d.style.cssText=`left:${x}px;top:176px;width:${W}px;height:420px;overflow:hidden;opacity:${s?1:.35};filter:${s?"none":"grayscale(1) brightness(.5)"}`;d.innerHTML=s?`<div style="position:absolute;inset:0;background:#2A2C30"></div><div style="position:absolute;left:0;right:0;top:300px;bottom:0;background:#0E0F11;border-top:1px dashed #8B8F96"></div><div style="position:absolute;left:8px;top:308px" class="mono">GROUND Y 0</div><div style="position:absolute;left:0px;width:${W}px;top:284px;height:26px;background:radial-gradient(closest-side,rgba(5,5,6,.9),rgba(5,5,6,0))"></div><img src="../../img/cutout-front34.png" style="position:absolute;left:6px;width:${W-12}px;top:150px;height:150px;object-fit:contain;object-position:50% 100%">`:`<img src="../../img/${n}.png" style="width:100%;height:100%;object-fit:cover">`;document.getElementById('ph').appendChild(d);
+const l=document.createElement('div');l.className='abs mono';l.style.cssText=`left:${x}px;top:158px;font-size:8px;color:${s?'#E6E7E9':'#8B8F96'}`;l.textContent='F0'+(i+1)+(s?'  · OPEN':'');document.getElementById('ph').appendChild(l);
+if(s){[[0,0],[1,0],[0,1],[1,1]].forEach(([a,b])=>{const t=document.createElement('div');t.className='tk';t.style.cssText=`left:${x-3+a*W}px;top:${173+b*420}px`;document.getElementById('ph').appendChild(t)})}});
+document.getElementById("cnt").textContent=String(imgs.length).padStart(2,"0");
+</script>
+</div></body></html>

@@ -1,0 +1,10 @@
+flowchart TD
+  A[Launch] --> B["S-01 · hero = newest entry = open entry"]
+  B -->|tap row| C{Entry state}
+  C -->|processing| D[S-06 processing mode]
+  C -->|draft| E[S-06 · pending restored]
+  C -->|applied / exported| F[S-06 at last revision]
+  B -->|long-press row| G[S-11 Rename · Duplicate · Delete]
+  G -->|Delete| H["Row removed · title block: 0041 DELETED | UNDO · 6 s"]
+  G -->|Duplicate| I[New entry, same photo and settings]
+  G -->|Rename| J["Rename field · 40 chars · V-10"]

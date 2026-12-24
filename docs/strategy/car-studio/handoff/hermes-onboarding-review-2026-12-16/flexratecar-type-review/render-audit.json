@@ -1,0 +1,1128 @@
+[
+  {
+    "file": "01-launch.html",
+    "info": {
+      "title": "\ud83d\udc34 Launch",
+      "fonts": "loaded",
+      "images": [],
+      "elements": []
+    }
+  },
+  {
+    "file": "02-ident.html",
+    "info": {
+      "title": "\ud83d\udc34 Ident",
+      "fonts": "loaded",
+      "images": [],
+      "elements": []
+    }
+  },
+  {
+    "file": "03-photo.html",
+    "info": {
+      "title": "\ud83d\udc34 Your photo",
+      "fonts": "loaded",
+      "images": [
+        {
+          "src": "img/hero-front34.png",
+          "ok": true
+        }
+      ],
+      "elements": [
+        {
+          "sel": "top m",
+          "text": "CAR STUDIO\nSKIP",
+          "size": "12px",
+          "sw": 368,
+          "cw": 368,
+          "sh": 44,
+          "ch": 44,
+          "rect": [
+            16,
+            44,
+            368,
+            44
+          ]
+        },
+        {
+          "sel": "sk",
+          "text": "SKIP",
+          "size": "12px",
+          "sw": 57,
+          "cw": 57,
+          "sh": 44,
+          "ch": 44,
+          "rect": [
+            326.546875,
+            44,
+            57.453125,
+            44
+          ]
+        },
+        {
+          "sel": "rail m",
+          "text": "AS SHOT\nSC\n\u2014\n\u00b7 SH\n\u2014\n\u00b7 LT\n\u2014",
+          "size": "12px",
+          "sw": 390,
+          "cw": 390,
+          "sh": 22,
+          "ch": 22,
+          "rect": [
+            0,
+            88,
+            390,
+            24
+          ]
+        },
+        {
+          "sel": "hl",
+          "text": "ONE PHOTO.\nAS YOU SHOT IT.",
+          "size": "46px",
+          "sw": 358,
+          "cw": 358,
+          "sh": 90,
+          "ch": 84,
+          "rect": [
+            16,
+            516,
+            358,
+            84
+          ]
+        },
+        {
+          "sel": "d m",
+          "text": "ENTRY\u00a0\n0001\n\u00a0\u00b7\u00a0AS\u00a0SHOT",
+          "size": "12px",
+          "sw": 206,
+          "cw": 206,
+          "sh": 54,
+          "ch": 54,
+          "rect": [
+            17,
+            693,
+            206.46875,
+            54
+          ]
+        },
+        {
+          "sel": "a",
+          "text": "CUT IT OUT\n\u2192",
+          "size": "24px",
+          "sw": 150,
+          "cw": 150,
+          "sh": 54,
+          "ch": 54,
+          "rect": [
+            223.46875,
+            693,
+            149.515625,
+            54
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "04-cutout.html",
+    "info": {
+      "title": "\ud83d\udc34 Cutout",
+      "fonts": "loaded",
+      "images": [
+        {
+          "src": "img/cutout-front34.png",
+          "ok": true
+        }
+      ],
+      "elements": [
+        {
+          "sel": "top m",
+          "text": "CAR STUDIO\nSKIP",
+          "size": "12px",
+          "sw": 368,
+          "cw": 368,
+          "sh": 44,
+          "ch": 44,
+          "rect": [
+            16,
+            44,
+            368,
+            44
+          ]
+        },
+        {
+          "sel": "sk",
+          "text": "SKIP",
+          "size": "12px",
+          "sw": 57,
+          "cw": 57,
+          "sh": 44,
+          "ch": 44,
+          "rect": [
+            326.546875,
+            44,
+            57.453125,
+            44
+          ]
+        },
+        {
+          "sel": "rail m",
+          "text": "CUTOUT\nSC\n5600K\n\u00b7 SH\n64\n\u00b7 LT\n\u2014",
+          "size": "12px",
+          "sw": 390,
+          "cw": 390,
+          "sh": 22,
+          "ch": 22,
+          "rect": [
+            0,
+            88,
+            390,
+            24
+          ]
+        },
+        {
+          "sel": "cap m",
+          "text": "HOLD\u00a0\u00b7\u00a0AS SHOT",
+          "size": "12px",
+          "sw": 131,
+          "cw": 131,
+          "sh": 14,
+          "ch": 14,
+          "rect": [
+            24,
+            468,
+            131.0625,
+            14
+          ]
+        },
+        {
+          "sel": "words",
+          "text": "BACKGROUND. REMOVED.",
+          "size": "30px",
+          "sw": 358,
+          "cw": 358,
+          "sh": 33,
+          "ch": 30,
+          "rect": [
+            16,
+            508,
+            358,
+            30
+          ]
+        },
+        {
+          "sel": "d m",
+          "text": "KEY\u00a0\nOFF\n\u00a0\u00b7\u00a0TARGET\u00a0\n34\u00b0",
+          "size": "12px",
+          "sw": 206,
+          "cw": 206,
+          "sh": 54,
+          "ch": 54,
+          "rect": [
+            17,
+            693,
+            206.46875,
+            54
+          ]
+        },
+        {
+          "sel": "a",
+          "text": "LIGHT IT\n\u2192",
+          "size": "24px",
+          "sw": 150,
+          "cw": 150,
+          "sh": 54,
+          "ch": 54,
+          "rect": [
+            223.46875,
+            693,
+            149.515625,
+            54
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "05-drag.html",
+    "info": {
+      "title": "\ud83d\udc34 Key light \u00b7 dragging",
+      "fonts": "loaded",
+      "images": [
+        {
+          "src": "img/cutout-front34.png",
+          "ok": true
+        },
+        {
+          "src": "img/cutout-front34.png",
+          "ok": true
+        },
+        {
+          "src": "img/cutout-front34.png",
+          "ok": true
+        }
+      ],
+      "elements": [
+        {
+          "sel": "top m",
+          "text": "CAR STUDIO\nSKIP",
+          "size": "12px",
+          "sw": 368,
+          "cw": 368,
+          "sh": 44,
+          "ch": 44,
+          "rect": [
+            16,
+            44,
+            368,
+            44
+          ]
+        },
+        {
+          "sel": "sk",
+          "text": "SKIP",
+          "size": "12px",
+          "sw": 57,
+          "cw": 57,
+          "sh": 44,
+          "ch": 44,
+          "rect": [
+            326.546875,
+            44,
+            57.453125,
+            44
+          ]
+        },
+        {
+          "sel": "rail m",
+          "text": "LIGHT\nSC\n5600K\n\u00b7 SH\n64\n\u00b7 LT\n18\u00b0",
+          "size": "12px",
+          "sw": 390,
+          "cw": 390,
+          "sh": 22,
+          "ch": 22,
+          "rect": [
+            0,
+            88,
+            390,
+            24
+          ]
+        },
+        {
+          "sel": "words",
+          "text": "KEY LIGHT. ELEVATION.",
+          "size": "30px",
+          "sw": 358,
+          "cw": 358,
+          "sh": 33,
+          "ch": 30,
+          "rect": [
+            16,
+            508,
+            358,
+            30
+          ]
+        },
+        {
+          "sel": "d m",
+          "text": "KEY\u00a0\n18\u00b0\n\u00a0\u00b7\u00a0TARGET\u00a0\n34\u00b0",
+          "size": "12px",
+          "sw": 206,
+          "cw": 206,
+          "sh": 54,
+          "ch": 54,
+          "rect": [
+            17,
+            693,
+            206.46875,
+            54
+          ]
+        },
+        {
+          "sel": "a",
+          "text": "LIGHT IT\n\u2192",
+          "size": "24px",
+          "sw": 150,
+          "cw": 150,
+          "sh": 54,
+          "ch": 54,
+          "rect": [
+            223.46875,
+            693,
+            149.515625,
+            54
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "06-lit.html",
+    "info": {
+      "title": "\ud83d\udc34 Calibrated",
+      "fonts": "loaded",
+      "images": [
+        {
+          "src": "img/cutout-front34.png",
+          "ok": true
+        },
+        {
+          "src": "img/cutout-front34.png",
+          "ok": true
+        },
+        {
+          "src": "img/cutout-front34.png",
+          "ok": true
+        }
+      ],
+      "elements": [
+        {
+          "sel": "top m",
+          "text": "CAR STUDIO\nSKIP",
+          "size": "12px",
+          "sw": 368,
+          "cw": 368,
+          "sh": 44,
+          "ch": 44,
+          "rect": [
+            16,
+            44,
+            368,
+            44
+          ]
+        },
+        {
+          "sel": "sk",
+          "text": "SKIP",
+          "size": "12px",
+          "sw": 57,
+          "cw": 57,
+          "sh": 44,
+          "ch": 44,
+          "rect": [
+            326.546875,
+            44,
+            57.453125,
+            44
+          ]
+        },
+        {
+          "sel": "rail m",
+          "text": "STUDIO\nSC\n5600K\n\u00b7 SH\n64\n\u00b7 LT\n34\u00b0",
+          "size": "12px",
+          "sw": 390,
+          "cw": 390,
+          "sh": 22,
+          "ch": 22,
+          "rect": [
+            0,
+            88,
+            390,
+            24
+          ]
+        },
+        {
+          "sel": "words",
+          "text": "EDITING IS CALIBRATION.",
+          "size": "30px",
+          "sw": 358,
+          "cw": 358,
+          "sh": 33,
+          "ch": 30,
+          "rect": [
+            16,
+            508,
+            358,
+            30
+          ]
+        },
+        {
+          "sel": "d m",
+          "text": "KEY\u00a0\n34\u00b0\n\u00a0\u00b7\u00a0SET",
+          "size": "12px",
+          "sw": 206,
+          "cw": 206,
+          "sh": 54,
+          "ch": 54,
+          "rect": [
+            17,
+            693,
+            206.46875,
+            54
+          ]
+        },
+        {
+          "sel": "a",
+          "text": "YOUR CAR\n\u2192",
+          "size": "24px",
+          "sw": 150,
+          "cw": 150,
+          "sh": 54,
+          "ch": 54,
+          "rect": [
+            223.46875,
+            693,
+            149.515625,
+            54
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "07-next.html",
+    "info": {
+      "title": "\ud83d\udc34 Your car is next",
+      "fonts": "loaded",
+      "images": [],
+      "elements": [
+        {
+          "sel": "top m",
+          "text": "CAR STUDIO",
+          "size": "12px",
+          "sw": 368,
+          "cw": 368,
+          "sh": 44,
+          "ch": 44,
+          "rect": [
+            16,
+            44,
+            368,
+            44
+          ]
+        },
+        {
+          "sel": "rail m",
+          "text": "0000\nNO\u00a0ENTRIES",
+          "size": "12px",
+          "sw": 390,
+          "cw": 390,
+          "sh": 22,
+          "ch": 22,
+          "rect": [
+            0,
+            88,
+            390,
+            24
+          ]
+        },
+        {
+          "sel": "cap m",
+          "text": "NO ENTRIES \u00b7 PLATE 00",
+          "size": "12px",
+          "sw": 197,
+          "cw": 197,
+          "sh": 14,
+          "ch": 14,
+          "rect": [
+            16,
+            124,
+            196.578125,
+            14
+          ]
+        },
+        {
+          "sel": "hl",
+          "text": "YOUR CAR\nIS NEXT.",
+          "size": "46px",
+          "sw": 358,
+          "cw": 358,
+          "sh": 90,
+          "ch": 84,
+          "rect": [
+            16,
+            516,
+            358,
+            84
+          ]
+        },
+        {
+          "sel": "d m",
+          "text": "NEXT\u00a0\u00b7\u00a0\n0001",
+          "size": "12px",
+          "sw": 206,
+          "cw": 206,
+          "sh": 54,
+          "ch": 54,
+          "rect": [
+            17,
+            693,
+            206.46875,
+            54
+          ]
+        },
+        {
+          "sel": "a",
+          "text": "NEW ENTRY\n+",
+          "size": "24px",
+          "sw": 150,
+          "cw": 150,
+          "sh": 54,
+          "ch": 54,
+          "rect": [
+            223.46875,
+            693,
+            149.515625,
+            54
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "08-settle.html",
+    "info": {
+      "title": "\ud83d\udc34 Settle",
+      "fonts": "loaded",
+      "images": [],
+      "elements": [
+        {
+          "sel": "c",
+          "text": "00\nentries",
+          "size": "13px",
+          "sw": 41,
+          "cw": 41,
+          "sh": 46,
+          "ch": 46,
+          "rect": [
+            333.46875,
+            102,
+            40.53125,
+            46
+          ]
+        },
+        {
+          "sel": "rail m",
+          "text": "0000\nNO\u00a0ENTRIES",
+          "size": "12px",
+          "sw": 390,
+          "cw": 390,
+          "sh": 22,
+          "ch": 22,
+          "rect": [
+            0,
+            131.1875,
+            390,
+            24
+          ]
+        },
+        {
+          "sel": "cap m",
+          "text": "NO ENTRIES \u00b7 PLATE 00",
+          "size": "12px",
+          "sw": 197,
+          "cw": 197,
+          "sh": 14,
+          "ch": 14,
+          "rect": [
+            16,
+            167.1875,
+            196.578125,
+            14
+          ]
+        },
+        {
+          "sel": "hl",
+          "text": "YOUR CAR\nIS NEXT.",
+          "size": "46px",
+          "sw": 358,
+          "cw": 358,
+          "sh": 90,
+          "ch": 84,
+          "rect": [
+            16,
+            524,
+            358,
+            84
+          ]
+        },
+        {
+          "sel": "d m",
+          "text": "NEXT\u00a0\u00b7\u00a0\n0001",
+          "size": "12px",
+          "sw": 206,
+          "cw": 206,
+          "sh": 54,
+          "ch": 54,
+          "rect": [
+            17,
+            693,
+            206.46875,
+            54
+          ]
+        },
+        {
+          "sel": "a",
+          "text": "NEW ENTRY\n+",
+          "size": "24px",
+          "sw": 150,
+          "cw": 150,
+          "sh": 54,
+          "ch": 54,
+          "rect": [
+            223.46875,
+            693,
+            149.515625,
+            54
+          ]
+        },
+        {
+          "sel": "l",
+          "text": "Studio",
+          "size": "13px",
+          "sw": 97,
+          "cw": 97,
+          "sh": 16,
+          "ch": 16,
+          "rect": [
+            16,
+            813,
+            97,
+            16
+          ]
+        },
+        {
+          "sel": "l",
+          "text": "Edit",
+          "size": "13px",
+          "sw": 97,
+          "cw": 97,
+          "sh": 16,
+          "ch": 16,
+          "rect": [
+            146,
+            813,
+            97,
+            16
+          ]
+        },
+        {
+          "sel": "l",
+          "text": "Scenes",
+          "size": "13px",
+          "sw": 98,
+          "cw": 98,
+          "sh": 16,
+          "ch": 16,
+          "rect": [
+            276,
+            813,
+            98,
+            16
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "09-studio.html",
+    "info": {
+      "title": "\ud83d\udc34 Studio empty",
+      "fonts": "loaded",
+      "images": [],
+      "elements": [
+        {
+          "sel": "c",
+          "text": "00\nentries",
+          "size": "13px",
+          "sw": 41,
+          "cw": 41,
+          "sh": 46,
+          "ch": 46,
+          "rect": [
+            333.46875,
+            102,
+            40.53125,
+            46
+          ]
+        },
+        {
+          "sel": "rh m",
+          "text": "0000\nNO\u00a0ENTRIES",
+          "size": "12px",
+          "sw": 390,
+          "cw": 390,
+          "sh": 22,
+          "ch": 22,
+          "rect": [
+            0,
+            160,
+            390,
+            24
+          ]
+        },
+        {
+          "sel": "cap m",
+          "text": "NO ENTRIES \u00b7 PLATE 00",
+          "size": "12px",
+          "sw": 197,
+          "cw": 197,
+          "sh": 14,
+          "ch": 14,
+          "rect": [
+            16,
+            196,
+            196.578125,
+            14
+          ]
+        },
+        {
+          "sel": "m",
+          "text": "YOUR FIRST ENTRY",
+          "size": "12px",
+          "sw": 157,
+          "cw": 157,
+          "sh": 14,
+          "ch": 14,
+          "rect": [
+            216.546875,
+            468,
+            157.453125,
+            14
+          ]
+        },
+        {
+          "sel": "line",
+          "text": "Photograph a car. We do the studio.",
+          "size": "16px",
+          "sw": 358,
+          "cw": 358,
+          "sh": 38,
+          "ch": 38,
+          "rect": [
+            16,
+            512,
+            358,
+            39
+          ]
+        },
+        {
+          "sel": "d m",
+          "text": "NEXT\u00a0\u00b7\u00a0\n0001",
+          "size": "12px",
+          "sw": 206,
+          "cw": 206,
+          "sh": 54,
+          "ch": 54,
+          "rect": [
+            17,
+            693,
+            206.46875,
+            54
+          ]
+        },
+        {
+          "sel": "a",
+          "text": "NEW ENTRY\n+",
+          "size": "24px",
+          "sw": 150,
+          "cw": 150,
+          "sh": 54,
+          "ch": 54,
+          "rect": [
+            223.46875,
+            693,
+            149.515625,
+            54
+          ]
+        },
+        {
+          "sel": "l",
+          "text": "Studio",
+          "size": "13px",
+          "sw": 97,
+          "cw": 97,
+          "sh": 16,
+          "ch": 16,
+          "rect": [
+            16,
+            803,
+            97,
+            16
+          ]
+        },
+        {
+          "sel": "l",
+          "text": "Edit",
+          "size": "13px",
+          "sw": 97,
+          "cw": 97,
+          "sh": 16,
+          "ch": 16,
+          "rect": [
+            146,
+            803,
+            97,
+            16
+          ]
+        },
+        {
+          "sel": "l",
+          "text": "Scenes",
+          "size": "13px",
+          "sw": 98,
+          "cw": 98,
+          "sh": 16,
+          "ch": 16,
+          "rect": [
+            276,
+            803,
+            98,
+            16
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "10-returning.html",
+    "info": {
+      "title": "\ud83d\udc34 Ledger \u00b7 Studio",
+      "fonts": "loaded",
+      "images": [
+        {
+          "src": "img/cutout-front34.png",
+          "ok": true
+        },
+        {
+          "src": "img/cutout-front34.png",
+          "ok": true
+        },
+        {
+          "src": "img/cutout-side-red.png",
+          "ok": true
+        },
+        {
+          "src": "img/cutout-side-red.png",
+          "ok": true
+        }
+      ],
+      "elements": [
+        {
+          "sel": "c",
+          "text": "42\nentries \u00b7 Dec",
+          "size": "13px",
+          "sw": 73,
+          "cw": 73,
+          "sh": 46,
+          "ch": 46,
+          "rect": [
+            301.171875,
+            102,
+            72.828125,
+            46
+          ]
+        },
+        {
+          "sel": "rh m",
+          "text": "0042\nSC\n5600K\n\u00b7 SH\n64\n\u00b7 LT\n34\u00b0\n\u00b7 RF\n12",
+          "size": "12px",
+          "sw": 390,
+          "cw": 390,
+          "sh": 22,
+          "ch": 22,
+          "rect": [
+            0,
+            160,
+            390,
+            24
+          ]
+        },
+        {
+          "sel": "m",
+          "text": "SEDAN \u00b7 STUDIO 04",
+          "size": "11px",
+          "sw": 138,
+          "cw": 138,
+          "sh": 14,
+          "ch": 14,
+          "rect": [
+            235.609375,
+            468,
+            138.390625,
+            14
+          ]
+        },
+        {
+          "sel": "hdr m",
+          "text": "NO\nENTRY\nDATE\nPLATE",
+          "size": "11px",
+          "sw": 390,
+          "cw": 390,
+          "sh": 22,
+          "ch": 22,
+          "rect": [
+            0,
+            488,
+            390,
+            24
+          ]
+        },
+        {
+          "sel": "",
+          "text": "SALT FLAT \u00b7 3 EDITS",
+          "size": "11px",
+          "sw": 172,
+          "cw": 172,
+          "sh": 14,
+          "ch": 14,
+          "rect": [
+            68,
+            542.5,
+            171.65625,
+            14
+          ]
+        },
+        {
+          "sel": "dt",
+          "text": "Dec 14",
+          "size": "13px",
+          "sw": 50,
+          "cw": 50,
+          "sh": 16,
+          "ch": 16,
+          "rect": [
+            239.65625,
+            531.5,
+            50.34375,
+            16
+          ]
+        },
+        {
+          "sel": "",
+          "text": "CONCRETE \u00b7 7 EDITS",
+          "size": "11px",
+          "sw": 172,
+          "cw": 172,
+          "sh": 14,
+          "ch": 14,
+          "rect": [
+            68,
+            598.5,
+            171.640625,
+            14
+          ]
+        },
+        {
+          "sel": "dt",
+          "text": "Dec 12",
+          "size": "13px",
+          "sw": 50,
+          "cw": 50,
+          "sh": 16,
+          "ch": 16,
+          "rect": [
+            239.640625,
+            587.5,
+            50.359375,
+            16
+          ]
+        },
+        {
+          "sel": "",
+          "text": "DUSK \u00b7 EXPORTED",
+          "size": "11px",
+          "sw": 172,
+          "cw": 172,
+          "sh": 14,
+          "ch": 14,
+          "rect": [
+            68,
+            654.5,
+            171.640625,
+            14
+          ]
+        },
+        {
+          "sel": "dt",
+          "text": "Dec 09",
+          "size": "13px",
+          "sw": 50,
+          "cw": 50,
+          "sh": 16,
+          "ch": 16,
+          "rect": [
+            239.640625,
+            643.5,
+            50.359375,
+            16
+          ]
+        },
+        {
+          "sel": "d m",
+          "text": "NEXT\u00a0\u00b7\u00a0\n0043",
+          "size": "12px",
+          "sw": 206,
+          "cw": 206,
+          "sh": 54,
+          "ch": 54,
+          "rect": [
+            17,
+            693,
+            206.46875,
+            54
+          ]
+        },
+        {
+          "sel": "a b",
+          "text": "NEW ENTRY\n+",
+          "size": "24px",
+          "sw": 150,
+          "cw": 150,
+          "sh": 54,
+          "ch": 54,
+          "rect": [
+            223.46875,
+            693,
+            149.515625,
+            54
+          ]
+        },
+        {
+          "sel": "l",
+          "text": "Studio",
+          "size": "13px",
+          "sw": 97,
+          "cw": 97,
+          "sh": 16,
+          "ch": 16,
+          "rect": [
+            16,
+            803,
+            97,
+            16
+          ]
+        },
+        {
+          "sel": "l",
+          "text": "Edit",
+          "size": "13px",
+          "sw": 97,
+          "cw": 97,
+          "sh": 16,
+          "ch": 16,
+          "rect": [
+            146,
+            803,
+            97,
+            16
+          ]
+        },
+        {
+          "sel": "l",
+          "text": "Scenes",
+          "size": "13px",
+          "sw": 98,
+          "cw": 98,
+          "sh": 16,
+          "ch": 16,
+          "rect": [
+            276,
+            803,
+            98,
+            16
+          ]
+        }
+      ]
+    }
+  }
+]

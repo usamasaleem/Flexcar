@@ -1,0 +1,75 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=390"><title>Ledger · Studio</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Inter+Tight:wght@600&family=Martian+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=block');
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:390px;height:844px;background:#050506;color:#E6E7E9;overflow:hidden}
+body{position:relative;font-family:'Inter Tight',sans-serif;font-weight:600}
+.b{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase}
+.n{font-family:'Barlow Condensed';font-weight:800;font-style:italic}
+.m{font-family:'Martian Mono';font-weight:400;text-transform:uppercase;letter-spacing:.12em}
+.alloy{color:#8B8F96}.graph{color:#2A2C30}
+.sb{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 32px;font-size:15px;font-family:-apple-system,'Inter Tight';font-weight:600}
+.sb i{display:inline-block;width:24px;height:11px;border:1px solid #E6E7E9;border-radius:3px;position:relative}
+.sb i:after{content:'';position:absolute;inset:1.5px;background:#E6E7E9;border-radius:1px}
+.rule{border-top:1px solid #2A2C30}
+.dash{border-top:1px dashed #2A2C30}
+.tk{position:absolute;width:5px;height:5px;background:#E6E7E9}
+.crop{position:absolute;width:12px;height:12px;border-color:#E6E7E9;border-style:solid;opacity:.85}
+.c1{top:10px;left:10px;border-width:1px 0 0 1px}.c2{top:10px;right:10px;border-width:1px 1px 0 0}
+.c3{bottom:10px;left:10px;border-width:0 0 1px 1px}.c4{bottom:10px;right:10px;border-width:0 1px 1px 0}
+.idx{position:absolute;left:0;right:0;bottom:0;height:82px;background:#050506;border-top:1px solid #2A2C30;display:grid;grid-template-columns:1fr 1fr 1fr}
+.idx a{display:block;padding:12px 16px 0;height:58px;color:#8B8F96;text-decoration:none;border-right:1px solid #2A2C30;position:relative}
+.idx a:last-child{border-right:0}
+.idx a .n{font-size:22px;line-height:1;display:block;color:#2A2C30;-webkit-text-stroke:1px #8B8F96;color:transparent}
+.idx a .l{font-size:12px;letter-spacing:.02em;margin-top:4px;display:block}
+.idx a.on{color:#E6E7E9}
+.idx a.on .n{color:#E6E7E9;-webkit-text-stroke:0}
+.idx a.on:before{content:'';position:absolute;left:0;right:0;top:-1px;height:2px;background:#E6E7E9}
+.home{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#E6E7E9}
+.rh{height:24px;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:9px;color:#8B8F96;border-top:1px solid #2A2C30;border-bottom:1px solid #2A2C30;white-space:nowrap}
+.rh b{font-weight:500;color:#E6E7E9}.rh i{flex:1;border-top:1px dashed #2A2C30;font-style:normal}
+.tb{display:grid;grid-template-columns:58% 42%;height:56px;border:1px solid #E6E7E9;position:relative}
+.tb .d{display:flex;align-items:center;justify-content:center;font-size:10.5px;position:relative}
+.tb .d .dt{position:absolute;top:7px;left:7px;width:6px;height:6px;background:#FF4F12}
+.tb .a{background:#E6E7E9;color:#050506;display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;letter-spacing:.02em}
+.tb .t1{position:absolute;top:-3px;left:-3px;width:5px;height:5px;background:#E6E7E9}
+.tb .t2{position:absolute;bottom:-3px;right:-3px;width:5px;height:5px;background:#E6E7E9}
+
+.mast{padding:10px 16px 12px;display:flex;justify-content:space-between;align-items:flex-end}
+.mast h1{font-family:'Barlow Condensed';font-weight:700;font-size:54px;line-height:.9;text-transform:uppercase;letter-spacing:-.005em}
+.mast .c{text-align:right;font-size:12px;color:#8B8F96;line-height:1.5}
+.mast .c .n{font-size:30px;color:#E6E7E9;display:block;line-height:1}
+.lead{position:relative;margin-top:0;height:226px;overflow:hidden;background:#0E0F11}
+.lead img{position:absolute;left:6px;top:46px;width:378px;z-index:2}
+.lfl{position:absolute;left:0;right:0;top:200px;bottom:0;background:#2A2C30;opacity:.55;border-top:1px dashed rgba(230,231,233,.28)}
+.lsh{position:absolute;left:10px;width:380px;top:180px;height:34px;border-radius:50%;background:#000;filter:blur(14px);opacity:.75}
+.lsh2{position:absolute;left:44px;width:320px;top:194px;height:9px;border-radius:50%;background:#000;filter:blur(3px);z-index:1}
+.lm{display:flex;justify-content:space-between;align-items:flex-end;padding:10px 16px 0}
+.lm .n{font-size:46px;line-height:.85}
+.lm .m{font-size:9px;color:#8B8F96}
+.lm .ser{font-family:Instrument Serif;font-style:italic;font-size:18px;color:#E6E7E9}
+.lead .meta{position:absolute;left:16px;right:16px;bottom:12px;display:flex;justify-content:space-between;align-items:flex-end}
+.lead .meta .n{font-size:46px;line-height:.85}
+.lead .meta .m{font-size:9px}
+.lead .ser{font-family:'Instrument Serif';font-style:italic;font-size:20px;position:absolute;right:18px;top:14px;color:#E6E7E9}
+.hdr{display:grid;grid-template-columns:62px 70px 1fr auto;padding:12px 16px 6px;font-size:9px;color:#8B8F96;border-bottom:1px solid #2A2C30;margin:0 0}
+.lst{padding:0 16px}
+.r{display:grid;grid-template-columns:62px 70px 1fr auto;align-items:center;height:60px;border-bottom:1px solid #2A2C30}
+.r .no{font-size:22px;color:#E6E7E9}
+.r .th{width:58px;height:40px;overflow:hidden;position:relative;background:#0E0F11}
+.r .th img{position:absolute;width:100%;height:100%;object-fit:cover;filter:none}
+.r .nm{font-size:14px}
+.r .nm small{display:block;font-size:12px;color:#8B8F96;margin-top:3px}
+.r .dt{font-size:12px;color:#8B8F96;text-align:right}
+.new{margin:14px 16px 0}
+</style></head><body><div class="sb"><span>9:41</span><span style="display:flex;gap:6px;align-items:center"><svg width="17" height="11"><rect x="0" y="7" width="3" height="4" fill="#E6E7E9"/><rect x="4.5" y="5" width="3" height="6" fill="#E6E7E9"/><rect x="9" y="2.5" width="3" height="8.5" fill="#E6E7E9"/><rect x="13.5" y="0" width="3" height="11" fill="#E6E7E9"/></svg><i></i></span></div>
+<div class="mast"><h1>Studio<br><span class="alloy">ledger</span></h1><div class="c"><span class="n">42</span>entries · Dec</div></div>
+<div class="rh m"><b>0042</b><i></i>SC <b>5600K</b> · SH <b>64</b> · LT <b>34°</b> · RF <b>12</b></div><div class="lead">
+ <div class="lfl"></div><div class="lsh"></div><div class="lsh2"></div><img src="../../img/cutout-front34.png" alt="">
+ <span class="crop c1"></span><span class="crop c2"></span><span class="crop c3"></span><span class="crop c4"></span>
+ </div>
+<div class="lm"><span class="n">0042</span><span style="text-align:right"><span class="ser">in progress</span><br><span class="m">Sedan · Studio 04 · Shadow 64%</span></span></div>
+<div class="hdr m"><span>No.</span><span>Plate</span><span>Entry</span><span>Date</span></div>
+<div class="lst"><div class="r"><span class="n no">0041</span><span class="th"><img src="../../img/rear34.png"></span><span class="nm">Coupe · rear ¾<small>Salt flat · 3 edits</small></span><span class="dt">Dec 14</span></div><div class="r"><span class="n no">0040</span><span class="th"><img src="../../img/side-red.png"></span><span class="nm">Hatch · profile<small>Concrete · 7 edits</small></span><span class="dt">Dec 12</span></div><div class="r"><span class="n no">0039</span><span class="th"><img src="../../img/revealed-side.png"></span><span class="nm">Tourer · profile<small>Dusk · exported</small></span><span class="dt">Dec 09</span></div></div>
+<div class="new"><div class="tb"><span class="t1"></span><span class="t2"></span><div class="d m" style="color:#8B8F96">Next · 0043</div><div class="a b">New entry <span style="font-family:Inter Tight">+</span></div></div></div>
+<nav class="idx"><a class="on"><span class="n">01</span><span class="l">Studio</span></a><a class=""><span class="n">02</span><span class="l">Edit</span></a><a class=""><span class="n">03</span><span class="l">Scenes</span></a></nav><div class="home"></div>
+</body></html>

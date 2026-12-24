@@ -1,0 +1,12 @@
+flowchart TD
+  A[Photo chosen] --> B["Entry created at once<br/>S-06 in processing mode · ST-07<br/>photo shown as shot · steps + elapsed time in rail"]
+  B -->|Back| S["S-01 · row: CUTOUT · 00:14"]
+  B -->|CANCEL| K["Entry kept as ORIGINAL ONLY"]
+  B --> C{Cutout}
+  C -->|done| D["Defaults applied automatically<br/>first finished result in S-06"]
+  C -->|failed / timeout / offline| X["ST-09 Couldn't cut out the car<br/>Try again · Choose another photo · Keep original"]
+  D --> R{"Engine flags a problem?<br/>UNKNOWN"}
+  R -->|no flag or no detector| E[Ready to tune or export]
+  R -->|flag| F["Rail CUTOUT cell reads CHECK · user may open S-05"]
+  F --> E
+  E -.->|first result only| H["One-time rail hint TAP CUTOUT TO CHECK"]

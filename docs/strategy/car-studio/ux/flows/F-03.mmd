@@ -1,0 +1,15 @@
+flowchart TD
+  A[S-06 Editor] -->|row 01 or index 03| L[S-07 Library · tap = live preview]
+  L -->|USE SCENE| V[New revision · back to S-06]
+  L -->|Back| A
+  A -->|row 02–04| R["Row active · ruler + was marker"]
+  R --> P["Drag / tap ±1 · live preview<br/>title block pending · orange datum"]
+  P -->|double-tap readout| W[That parameter back to was]
+  P -->|other rows| R
+  P -->|APPLY| V
+  V --> A
+  A -->|Undo| U["Revert last group<br/>title block UNDONE · n CHANGES | RESTORE · 6 s"]
+  U -->|RESTORE| A
+  U --> A
+  A -->|hold photo| O[Original photo while held]
+  O --> A

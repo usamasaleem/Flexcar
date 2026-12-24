@@ -1,0 +1,10 @@
+flowchart TD
+  A[Launch] --> B["S-01 empty · ST-01<br/>Photograph a car. We do the studio.<br/>NEXT · 0001 | NEW ENTRY +"]
+  B -->|NEW ENTRY| C[S-03 Import sheet]
+  C -->|Photos| D[System photo picker]
+  C -->|Camera| E{Camera allowed?}
+  E -->|yes| F[System camera]
+  E -->|no| G["ST-04 Camera is off · Open Settings · Use Photos"]
+  G --> D
+  D --> H[F-02]
+  F --> H

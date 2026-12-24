@@ -1,0 +1,62 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=390"><title>Ident</title><style>
+@import url('fonts.css');
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:390px;height:844px;background:#050506;color:#E6E7E9;overflow:hidden}
+body{position:relative;font-family:'Inter Tight',sans-serif;font-weight:600}
+.m{font-family:'Martian Mono';font-weight:400;text-transform:uppercase;letter-spacing:.12em}
+.n{font-family:'Barlow Condensed';font-weight:800;font-style:italic;font-variant-numeric:tabular-nums lining-nums}
+.sb{position:absolute;top:0;left:0;right:0;z-index:30;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 32px;font-size:15px;font-family:-apple-system,'Inter Tight';font-weight:600}
+.sb i{display:inline-block;width:24px;height:11px;border:1px solid #E6E7E9;border-radius:3px;position:relative}
+.sb i:after{content:'';position:absolute;inset:1.5px;background:#E6E7E9;border-radius:1px}
+.home{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#E6E7E9;z-index:30}
+.tq{position:absolute;width:4px;height:4px;background:#E6E7E9;z-index:8}
+.top{position:absolute;left:16px;right:6px;top:44px;height:44px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#8B8F96;z-index:12}
+.top .sk{height:44px;padding:0 10px;display:flex;align-items:center;color:#E6E7E9}
+.rail{position:absolute;left:0;right:0;height:24px;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:13px;color:#8B8F96;border-top:.5px solid #2A2C30;border-bottom:.5px solid #2A2C30;white-space:nowrap;z-index:10;background:#050506}
+.rail b{font-weight:500;color:#E6E7E9}.rail i{flex:1;border-top:.5px dashed #2A2C30;font-style:normal}
+.pl{position:absolute;left:0;width:390px;overflow:hidden;background:#0E0F11}
+.pl .fl{position:absolute;left:0;right:0;bottom:0;background:#16171A;border-top:.5px solid #2A2C30}
+.pl .print{position:absolute;left:16px;width:358px;height:346px;overflow:hidden;z-index:3}
+.pl .print img{width:358px;height:358px;display:block}
+.pl .car{position:absolute;left:24px;width:342px;z-index:4}
+.cap{position:absolute;font-size:13px;color:#8B8F96;z-index:9;white-space:nowrap}
+.cap b{color:#E6E7E9;font-weight:500}
+.hl{position:absolute;left:16px;right:16px;font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;font-size:42px;line-height:40px;letter-spacing:-.005em;z-index:7}
+.hl span{display:block}.hl .a{color:#8B8F96}
+.words{position:absolute;left:16px;right:16px;top:508px;font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;font-size:28px;line-height:28px;z-index:7;white-space:nowrap}
+.words .a{color:#8B8F96}
+.ro{position:absolute;left:0;right:0;top:544px;height:80px;overflow:hidden;z-index:6}
+.tbw{position:absolute;left:16px;right:16px;top:692px;z-index:12}
+.tb{display:grid;height:56px;border:.5px solid #E6E7E9;position:relative}
+.tb .d{display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.16em;color:#8B8F96;position:relative;white-space:nowrap}
+.tb .d b{color:#E6E7E9;font-weight:500}
+.tb .a{background:#E6E7E9;color:#050506;display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;letter-spacing:.02em;font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;white-space:nowrap}
+.t1{position:absolute;top:-3px;left:-3px;width:5px;height:5px;background:#E6E7E9;z-index:3}
+.t2{position:absolute;bottom:-3px;right:-3px;width:5px;height:5px;background:#E6E7E9;z-index:3}
+.mast{position:absolute;left:16px;right:16px;top:44px;height:116px;padding-top:8px;display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:12px;z-index:11}
+.mast h1{font-family:'Barlow Condensed';font-weight:700;font-size:52px;line-height:48px;text-transform:uppercase}
+.mast .c{text-align:right;font-size:12px;color:#8B8F96;line-height:16px}
+.mast .c .n{font-size:32px;line-height:28px;color:#E6E7E9;display:block;margin-bottom:2px}
+.line{position:absolute;left:16px;right:16px;top:512px;font-size:15px;line-height:20px;color:#8B8F96;border-top:.5px solid #2A2C30;padding-top:16px;z-index:6}
+.line span{color:#E6E7E9}
+.idx{position:absolute;left:0;right:0;top:764px;height:80px;background:#050506;border-top:.5px solid #2A2C30;display:grid;grid-template-columns:1fr 1fr 1fr;z-index:12}
+.idx a{display:block;padding:12px 16px 0;height:58px;color:#8B8F96;border-right:.5px solid #2A2C30;position:relative}
+.idx a:last-child{border-right:0}
+.idx a .n{font-size:22px;line-height:1;display:block;color:transparent;-webkit-text-stroke:1px #8B8F96}
+.idx a .l{font-size:12px;letter-spacing:.02em;margin-top:4px;display:block}
+.idx a.on{color:#E6E7E9}.idx a.on .n{color:#E6E7E9;-webkit-text-stroke:0}
+.idx a.on:before{content:'';position:absolute;left:0;right:0;top:-1px;height:2px;background:#E6E7E9}
+.idx a.off{color:#2A2C30}.idx a.off .n{-webkit-text-stroke:1px #2A2C30}
+</style><style id="type-review-v2">
+/* Typography-only review: fixed 390 × 844 frame and state geometry retained. */
+.top { font-size:12px; letter-spacing:.08em; }
+.rail, .rh { font-size:12px; letter-spacing:.045em; gap:5px; }
+.cap { font-size:12px; letter-spacing:.08em; }
+.hl { font-size:46px; line-height:42px; }
+.words { font-size:30px; line-height:30px; }
+.tb .d { font-size:12px; letter-spacing:.04em; }
+.tb .a { font-size:24px; }
+.mast .c { font-size:13px; }
+.line { font-size:16px; line-height:22px; }
+.idx a .l { font-size:13px; }
+</style></head><body><div class="sb"><span>9:41</span><span style="display:flex;gap:6px;align-items:center"><svg width="17" height="11"><rect x="0" y="7" width="3" height="4" fill="#E6E7E9"/><rect x="4.5" y="5" width="3" height="6" fill="#E6E7E9"/><rect x="9" y="2.5" width="3" height="8.5" fill="#E6E7E9"/><rect x="13.5" y="0" width="3" height="11" fill="#E6E7E9"/></svg><i></i></span></div><svg style="position:absolute;left:0;top:0;z-index:9" width="390" height="844"><g stroke="#E6E7E9" stroke-width="1.5" fill="none"><path d="M55.86 227.56V211.56H71.86"/><path d="M318.14 211.56H334.14V227.56"/><path d="M55.86 470.12V486.12H71.86"/><path d="M334.14 470.12V486.12H318.14"/></g><line x1="75.9" y1="447.5" x2="314.1" y2="447.5" stroke="#E6E7E9" stroke-width=".75"/></svg><span class="tq" style="left:65.86px;top:221.56px"></span><span class="tq" style="left:320.14px;top:221.56px"></span><span class="tq" style="left:65.86px;top:472.12px"></span><span class="tq" style="left:320.14px;top:472.12px"></span><div class="m" style="position:absolute;left:0;right:0;top:772px;text-align:center;font-size:13px;color:#8B8F96;opacity:0.38">Car studio</div><div class="home"></div></body></html>

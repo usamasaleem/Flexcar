@@ -1,0 +1,7 @@
+flowchart TD
+  A[Editor header Export] --> B["S-09 sheet · formats<br/>01 Original · 02 Square 1:1 · 03 Portrait 4:5 · 04 Story 9:16<br/>rail: INCLUDES 2 PENDING when relevant"]
+  B -->|"SAVE →"| C[ST-15 Saving]
+  C -->|ok| D["ST-16 Saved to Photos · Share<br/>pending committed as a revision"]
+  C -->|fail| E["ST-17 Not saved · reason · Try again · Save smaller"]
+  D -->|Share| F[S-10 system share sheet]
+  D -->|Done| G["S-06 · entry marked EXPORTED"]

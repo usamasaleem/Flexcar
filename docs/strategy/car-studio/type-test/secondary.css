@@ -1,0 +1,9 @@
+[data-face="3"]{--face:"Inter Tight";--sz:14px;--small:12px;--data:18px;--tracking:.01em;--caps:.045em}
+.new :is(.status,.tools span,.stats,.tags){font-family:var(--face),sans-serif;font-stretch:normal;font-size:var(--sz);font-weight:600;letter-spacing:var(--tracking);color:#c6c9ce}
+.new .status{font-size:var(--small);top:90px}
+.new .tags{font-size:var(--small);letter-spacing:var(--caps);color:#d7d9dc}
+.new .a .tags{font-size:var(--sz)}
+.new b{font:600 var(--data) var(--face),sans-serif;font-variant-numeric:tabular-nums;vertical-align:baseline;letter-spacing:0;margin-left:5px}
+.new .tools span:nth-child(3){color:white}
+.new .tools span:nth-child(3):after{margin-top:5px}
+.new .tools svg{margin-bottom:4px}

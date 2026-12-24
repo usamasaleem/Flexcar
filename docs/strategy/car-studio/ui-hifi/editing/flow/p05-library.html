@@ -1,0 +1,131 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=390"><title>p05 · Scene library · pending preview</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Inter+Tight:wght@600&family=Martian+Mono:wght@400;500&display=block');
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:390px;height:844px;background:#050506;color:#E6E7E9;overflow:hidden}
+body{position:relative;font-family:'Inter Tight',sans-serif;font-weight:600}
+.b{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase}
+.n{font-family:'Barlow Condensed';font-weight:800;font-style:italic}
+.m{font-family:'Martian Mono';font-weight:400;text-transform:uppercase;letter-spacing:.12em}
+.alloy{color:#8B8F96}.graph{color:#2A2C30}
+.sb{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 32px;font-size:15px;font-family:-apple-system,'Inter Tight';font-weight:600}
+.sb i{display:inline-block;width:24px;height:11px;border:1px solid #E6E7E9;border-radius:3px;position:relative}
+.sb i:after{content:'';position:absolute;inset:1.5px;background:#E6E7E9;border-radius:1px}
+.rule{border-top:1px solid #2A2C30}
+.dash{border-top:1px dashed #2A2C30}
+.tk{position:absolute;width:5px;height:5px;background:#E6E7E9}
+.crop{position:absolute;width:12px;height:12px;border-color:#E6E7E9;border-style:solid;opacity:.85}
+.c1{top:10px;left:10px;border-width:1px 0 0 1px}.c2{top:10px;right:10px;border-width:1px 1px 0 0}
+.c3{bottom:10px;left:10px;border-width:0 0 1px 1px}.c4{bottom:10px;right:10px;border-width:0 1px 1px 0}
+.idx{position:absolute;left:0;right:0;bottom:0;height:82px;background:#050506;border-top:1px solid #2A2C30;display:grid;grid-template-columns:1fr 1fr 1fr}
+.idx a{display:block;padding:12px 16px 0;height:58px;color:#8B8F96;text-decoration:none;border-right:1px solid #2A2C30;position:relative}
+.idx a:last-child{border-right:0}
+.idx a .n{font-size:22px;line-height:1;display:block;color:#2A2C30;-webkit-text-stroke:1px #8B8F96;color:transparent}
+.idx a .l{font-size:12px;letter-spacing:.02em;margin-top:4px;display:block}
+.idx a.on{color:#E6E7E9}
+.idx a.on .n{color:#E6E7E9;-webkit-text-stroke:0}
+.idx a.on:before{content:'';position:absolute;left:0;right:0;top:-1px;height:2px;background:#E6E7E9}
+.home{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#E6E7E9}
+.rh{height:24px;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:9px;color:#8B8F96;border-top:1px solid #2A2C30;border-bottom:1px solid #2A2C30;white-space:nowrap}
+.rh b{font-weight:500;color:#E6E7E9}.rh i{flex:1;border-top:1px dashed #2A2C30;font-style:normal}
+.tb{display:grid;grid-template-columns:58% 42%;height:56px;border:1px solid #E6E7E9;position:relative}
+.tb .d{display:flex;align-items:center;justify-content:center;font-size:10.5px;position:relative}
+.tb .d .dt{position:absolute;top:7px;left:7px;width:6px;height:6px;background:#FF4F12}
+.tb .a{background:#E6E7E9;color:#050506;display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;letter-spacing:.02em}
+.tb .t1{position:absolute;top:-3px;left:-3px;width:5px;height:5px;background:#E6E7E9}
+.tb .t2{position:absolute;bottom:-3px;right:-3px;width:5px;height:5px;background:#E6E7E9}
+
+.hd{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.hd .t,.hd .x{min-height:44px;display:flex;align-items:center;gap:4px}
+.hd .t{font-size:18px}
+.prev{position:relative;height:206px;overflow:hidden}
+.prev .sky{position:absolute;inset:0;background:url(../../../img/offer-dusk.png) 0% 0%/260% auto no-repeat;filter:grayscale(.3) brightness(.55) blur(2px)}
+.prev .floor{position:absolute;left:0;right:0;bottom:0;height:62px;background:#2A2C30;opacity:.7}
+.prev .sh{position:absolute;left:40px;width:310px;bottom:50px;height:22px;border-radius:50%;background:#000;filter:blur(9px);opacity:.85}
+.prev .sh2{position:absolute;left:64px;width:270px;bottom:56px;height:8px;border-radius:50%;background:#000;filter:blur(2px);z-index:1}
+.prev .car{position:absolute;left:30px;width:330px;bottom:50px;z-index:2}
+.prev .gl{position:absolute;left:0;right:0;bottom:62px;border-top:1px dashed rgba(230,231,233,.3)}
+.prev .m{position:absolute;left:30px;top:16px;z-index:3;font-size:9px}
+.sp{padding:0 16px}
+.s{display:grid;grid-template-columns:62px 1fr 92px;align-items:center;height:62px;border-bottom:1px solid #2A2C30;position:relative}
+.s .no{font-size:36px;line-height:1;color:transparent;-webkit-text-stroke:1px #8B8F96}
+.s .nm{font-family:'Barlow Condensed';font-weight:700;font-size:22px;text-transform:uppercase;line-height:1}
+.s .nm small{display:block;font-family:'Inter Tight';font-weight:600;font-size:12px;text-transform:none;color:#8B8F96;margin-top:5px;letter-spacing:0}
+.s .sw .hz{position:absolute;left:0;right:0;bottom:16px;border-top:1px dashed rgba(230,231,233,.35)}
+.s .sw{background-repeat:no-repeat!important;width:92px;height:48px;overflow:hidden;position:relative}
+.s .sw img{position:absolute;width:260%;max-width:none;filter:grayscale(.25) brightness(.8)}
+.s.on .no{color:#E6E7E9;-webkit-text-stroke:0}
+.s.on .nm:after{content:'';position:absolute;left:62px;top:8px;width:6px;height:6px;background:#FF4F12}
+.s.on:before{content:'';position:absolute;left:-16px;top:0;bottom:-1px;width:3px;background:#E6E7E9}
+.s.on .sw:after{content:'';position:absolute;inset:0;border:1px solid #E6E7E9}
+.cnt{display:flex;justify-content:space-between;padding:12px 16px 8px;font-size:12px;color:#8B8F96;border-bottom:1px solid #2A2C30}
+</style><style id="refined">.rule{border-top:.5px solid #2A2C30!important}.dash{border-top:.5px dashed #2A2C30!important}.n,.b{font-variant-numeric:tabular-nums lining-nums}.th{background:#0E0F11!important;outline:.5px solid #2A2C30}.th img{filter:grayscale(1) contrast(1.05);object-fit:contain!important}.lm .n,.lead .meta .n{font-size:58px!important;letter-spacing:-.02em}.prev img,.hero img{filter:contrast(1.08) saturate(1.05)}</style><style id="final">
+/* Final pass: 56pt rows, 4pt grid, one orange (title block datum) */
+.prev{height:200px;background:#0E0F11}
+.prev .sky{filter:grayscale(.35) brightness(.5) blur(2px)}
+.prev .floor{height:44px;opacity:1;background:#141518}
+.prev .gl{bottom:44px;border-top:.5px dashed rgba(139,143,150,.45)}
+.prev .car{left:45px;width:300px;bottom:38px;filter:contrast(1.08) saturate(1.05)}
+.prev .sh{left:56px;width:278px;bottom:30px;height:20px;filter:blur(8px);opacity:.9}
+.prev .sh2{left:84px;width:224px;bottom:37px;height:5px;filter:blur(1.5px);opacity:1}
+.prev .tk{z-index:3}
+.prev .cap{position:absolute;left:20px;top:16px;font-size:9px;color:#8B8F96;z-index:3}
+.prev .cap b{font-weight:500;color:#E6E7E9}
+.prev .cap2{position:absolute;right:16px;bottom:14px;font-size:9px;color:#8B8F96;z-index:3}
+.cnt{height:32px;align-items:center;padding:0 16px;border-bottom:.5px solid #2A2C30}
+.s{grid-template-columns:32px 1fr 84px;column-gap:16px;height:56px;border-bottom:.5px solid #2A2C30}
+.s .no{font-size:28px;letter-spacing:-.01em}
+.s .nm{font-size:20px}
+.s .nm small{margin-top:4px}
+.s .sw{width:84px;height:40px;outline:.5px solid #2A2C30}
+.s .sw .hz{bottom:14px;border-top:.5px dashed rgba(139,143,150,.5)}
+.s.on{background:#0E0F11;margin:0 -16px;padding:0 16px;grid-template-columns:32px 1fr 84px}
+.s.on:before{left:0}
+.s.on .nm:after{display:none}
+.s.on .sw{outline:1px solid #E6E7E9}
+.s.on .sel{position:absolute;right:116px;top:50%;transform:translateY(-50%);font-size:8px;color:#E6E7E9;letter-spacing:.14em}
+.tbw{position:absolute;left:16px;right:16px;top:692px}
+.tb{border-width:.5px}
+.tb .d{font-size:10px;letter-spacing:.1em;gap:6px}
+.tb .d b{font-weight:500;color:#E6E7E9}
+.tb .a{font-size:22px}
+
+/* Round 2 · shared row grammar + grid lock */
+.idx{height:80px}
+.nc{font-family:'Barlow Condensed';font-weight:800;font-style:italic;font-size:22px;line-height:1;color:#8B8F96;-webkit-text-stroke:0;font-variant-numeric:tabular-nums lining-nums;letter-spacing:0}
+span.nc.no{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-size:22px;line-height:1;color:#8B8F96;-webkit-text-stroke:0;letter-spacing:0;font-variant-numeric:tabular-nums lining-nums}
+span.nc.no.on{color:#E6E7E9}
+.tq{position:absolute;width:4px;height:4px;background:#E6E7E9;z-index:4}
+.q1{top:10px;left:10px}.q2{top:10px;right:10px}.q3{bottom:10px;left:10px}.q4{bottom:10px;right:10px}
+
+.s,.s.on{grid-template-columns:52px 1fr 84px;column-gap:0}
+.prev .tk{display:none}
+
+/* Round 3 · one row-title style: Inter Tight 600 15 mixed case bone; sub-line Martian Mono 9 Alloy */
+.rt{font-family:'Inter Tight';font-weight:600;font-size:15px;line-height:18px;color:#E6E7E9;text-transform:none;letter-spacing:0}
+span.nm.rt small,span.lb.rt small{display:block;font-family:'Martian Mono';font-weight:400;font-size:9px;line-height:12px;letter-spacing:.12em;text-transform:uppercase;color:#8B8F96;margin-top:4px}
+span.rt small b{font-weight:500;color:#E6E7E9}
+
+.prev{height:208px}
+.lh{height:24px;display:grid;grid-template-columns:52px 1fr auto;align-items:center;padding:0 16px;font-size:9px;color:#8B8F96;border-bottom:.5px solid #2A2C30}
+.s .nm.rt{font-family:'Inter Tight';font-size:15px;text-transform:none}
+.s.on .sw{outline:0}
+.s.on .sw:after{inset:0;border:1px solid #E6E7E9}
+
+.rh{font-size:11px}
+.lh{font-size:10px}
+.prev .cap,.prev .cap2{font-size:11px}
+span.nm.rt small{font-size:11px;line-height:14px;margin-top:3px}
+.s.cur .sw{outline:.5px dashed #8B8F96;outline-offset:-.5px}
+.s .sw .iu{position:absolute;left:0;right:0;top:13px;text-align:center;font-size:11px;line-height:14px;color:#E6E7E9;letter-spacing:.12em}
+</style><style id="d16">/* D16: row mark on the previewed (pending) scene */
+span.nc.no.pd{position:relative}
+span.nc.no.pd:before{content:'';position:absolute;left:-9px;top:50%;margin-top:-3px;width:5px;height:5px;background:#FF4F12}
+</style></head><body><div class="sb"><span>9:41</span><span style="display:flex;gap:6px;align-items:center"><svg width="17" height="11"><rect x="0" y="7" width="3" height="4" fill="#E6E7E9"/><rect x="4.5" y="5" width="3" height="6" fill="#E6E7E9"/><rect x="9" y="2.5" width="3" height="8.5" fill="#E6E7E9"/><rect x="13.5" y="0" width="3" height="11" fill="#E6E7E9"/></svg><i></i></span></div>
+<div class="hd"><span class="b t">‹ 0042 · Scene</span><span></span></div>
+<div class="rh m"><b>0042</b><i></i>SC <b>5600→3200K</b> · RF <b>12→18</b></div><div class="prev"><div class="sky"></div><div class="floor"></div><div class="gl"></div><div class="sh"></div><div class="sh2"></div><img class="car" src="../../../img/cutout-front34.png">
+<span class="tq q1"></span><span class="tq q2"></span><span class="tq q3"></span><span class="tq q4"></span><span class="m cap">Preview · <b>01 Dusk forecourt</b></span></div>
+<div class="lh m"><span>No</span><span>Scene</span><span>06 · Kelvin ↑</span></div>
+<div class="sp"><div class="s on"><span class="nc on no pd">01</span><span class="nm rt">Dusk forecourt<small>3200 K · Refl 18%</small></span><span class="sw" style="background:url(../../../img/offer-dusk.png) 0% 0%/260% auto"><span class="hz"></span></span></div><div class="s"><span class="nc no">02</span><span class="nm rt">Wet asphalt<small>4100 K · Refl 42%</small></span><span class="sw" style="background:linear-gradient(rgba(5,5,6,.45),rgba(5,5,6,.45)),url(../../../img/rain-overhead.png) 80% 10%/300% auto"><span class="hz"></span></span></div><div class="s"><span class="nc no">03</span><span class="nm rt">Mist hall<small>4800 K · Refl 6%</small></span><span class="sw" style="background:#35383C;box-shadow:inset 0 14px 0 #4A4D52"><span class="hz"></span></span></div><div class="s"><span class="nc no">04</span><span class="nm rt">Concrete bay<small>5000 K · Refl 9%</small></span><span class="sw" style="background:#55585D;box-shadow:inset 0 -14px 0 #45484D"><span class="hz"></span></span></div><div class="s cur"><span class="nc no">05</span><span class="nm rt">Graphite cyc<small>5600 K · Refl 12%</small></span><span class="sw" style="background:#222326;box-shadow:inset 0 -14px 0 #18191B"><span class="hz"></span><span class="m iu">In use</span></span></div><div class="s"><span class="nc no">06</span><span class="nm rt">Salt flat<small>6500 K · Refl 3%</small></span><span class="sw" style="background:#6E7176;box-shadow:inset 0 -14px 0 #5C5F64"><span class="hz"></span></span></div></div>
+<div class="tbw"><div class="tb"><span class="t1"></span><span class="t2"></span><div class="d m" style="color:#8B8F96"><span class="dt"></span>SC <b>5600 → 3200K</b></div><div class="a b">Use scene <span style="font-family:Inter Tight">→</span></div></div></div>
+<nav class="idx"><a class=""><span class="n">01</span><span class="l">Studio</span></a><a class=""><span class="n">02</span><span class="l">Edit</span></a><a class="on"><span class="n">03</span><span class="l">Scenes</span></a></nav><div class="home"></div>
+</body></html>
